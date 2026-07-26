@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Dieta Settimanale v8</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;color:#2d3748;padding:20px}
+  h1{text-align:center;margin-bottom:6px;color:#1a202c;font-size:1.6em}
+  .subtitle{text-align:center;color:#718096;margin-bottom:4px;font-size:.95em}
+  .data-note{text-align:center;color:#38a169;font-size:.78em;margin-bottom:16px}
+  .kcal-banner{display:flex;justify-content:center;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+  .kcal-box{background:white;border-radius:12px;padding:12px 24px;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:center}
+  .kcal-box .num{font-size:1.5em;font-weight:700}
+  .kcal-box .lbl{font-size:.78em;color:#718096}
+  .kcal-box.allenamento .num{color:#e53e3e}
+  .kcal-box.riposo .num{color:#3182ce}
+  .days-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .day-btn{padding:10px 18px;border:none;border-radius:30px;cursor:pointer;font-size:.9em;font-weight:600;transition:all .2s;background:white;color:#4a5568;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+  .day-btn:hover{transform:translateY(-2px)}
+  .day-btn.active{color:white;transform:translateY(-2px)}
+  .day-btn.allenamento{border-left:4px solid #e53e3e}
+  .day-btn.riposo{border-left:4px solid #3182ce}
+  .day-btn.allenamento.active{background:linear-gradient(135deg,#e53e3e,#fc8181)}
+  .day-btn.riposo.active{background:linear-gradient(135deg,#3182ce,#63b3ed)}
+  .day-panel{display:none}
+  .day-panel.active{display:block}
+  .day-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .day-header h2{font-size:1.3em}
+  .badge{padding:4px 12px;border-radius:20px;font-size:.78em;font-weight:700;color:white}
+  .badge.allenamento{background:#e53e3e}
+  .badge.riposo{background:#3182ce}
+  .macros-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+  .macro{flex:1;min-width:75px;background:white;border-radius:10px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center}
+  .macro .val{font-size:1.05em;font-weight:700}
+  .macro .lbl{font-size:.66em;color:#718096;margin-top:2px}
+  .meals{display:grid;gap:14px}
+  .meal-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .meal-header{padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+  .meal-icon{font-size:1.4em}
+  .meal-title{font-weight:700;font-size:.95em;flex:1}
+  .meal-kcal{font-size:.78em;color:#718096;white-space:nowrap}
+  .meal-arrow{font-size:.9em;color:#a0aec0;transition:transform .2s}
+  .meal-card.open .meal-arrow{transform:rotate(180deg)}
+  .meal-body{display:none;padding:0 16px 14px}
+  .meal-card.open .meal-body{display:block}
+  table{width:100%;border-collapse:collapse;font-size:.81em}
+  th{text-align:left;color:#718096;font-weight:600;padding:6px 4px;border-bottom:2px solid #e2e8f0;font-size:.75em}
+  td{padding:6px 4px;border-bottom:1px solid #f7fafc;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td.num{text-align:right;white-space:nowrap}
+  td.food{font-weight:500}
+  td.dose{color:#718096;font-size:.79em;white-space:nowrap}
+  .total-row td{font-weight:700;border-top:2px solid #e2e8f0!important;background:#f7fafc}
+  .real-data{color:#38a169;font-weight:700}
+  .est-data{color:#e67e22;font-weight:700}
+  .note-box{background:#fffbeb;border-left:4px solid #d69e2e;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.83em;color:#744210}
+  .alt-box{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:.83em;color:#2c5282}
+  .alt-box strong{display:block;margin-bottom:4px}
+  .legend{display:flex;gap:16px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;font-size:.80em}
+  .integrators{margin-top:24px;background:white;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .integrators h3{margin-bottom:12px;font-size:1em}
+  .integ-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+  .integ-icon{font-size:1.3em}
+  .integ-info .name{font-weight:700;font-size:.9em}
+  .integ-info .desc{font-size:.8em;color:#718096}
+  .note{font-size:.75em;color:#a0aec0;text-align:center;margin-top:20px}
+  @media(max-width:500px){
+    .day-btn{padding:8px 10px;font-size:.8em}
+    h1{font-size:1.2em}
+    table{font-size:.73em}
+  }
+
+  .sab-tabs{display:flex;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+  .sab-tab{padding:8px 16px;border:none;border-radius:20px;cursor:pointer;font-size:.88em;font-weight:600;transition:all .2s;background:#e2e8f0;color:#4a5568}
+  .sab-tab:hover{background:#cbd5e0}
+  .sab-tab.active{background:linear-gradient(135deg,#e53e3e,#fc8181);color:white}
+  .sab-option{margin-top:0}
+</style>
+</head>
+<body>
+<h1>Piano Dieta Settimanale</h1>
+
+
+
+
+
+<div class="days-nav">
+  <button class="day-btn allenamento active" onclick="showDay('lun',this)">Lun</button>
+  <button class="day-btn riposo" onclick="showDay('mar',this)">Mar</button>
+  <button class="day-btn allenamento" onclick="showDay('mer',this)">Mer</button>
+  <button class="day-btn riposo" onclick="showDay('gio',this)">Gio</button>
+  <button class="day-btn riposo" onclick="showDay('ven',this)">Ven</button>
+  <button class="day-btn allenamento" onclick="showDay('sab',this)">Sab</button>
+  <button class="day-btn riposo" onclick="showDay('dom',this)">Dom</button>
+</div>
+
+<div class="day-panel active" id="day-lun">
+  <div class="day-header"><h2>Lunedì</h2><span class="badge allenamento">🏋️ Allenamento 18-21</span></div>
+  <div class="macros-bar">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2470</div><div class="lbl">Kcal / 2400</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#38a169">183.3g</div><div class="lbl">Prot / 185g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:99%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">285.3g</div><div class="lbl">Carbo / 255g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#d69e2e">64.2g</div><div class="lbl">Grassi / 71g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:90%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">23.9g</div><div class="lbl">Fibre</div></div>
+  </div>
+  <div class="meals">
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🌅</span>
+        <span class="meal-title">Colazione</span>
+        <span class="meal-kcal">~636 kcal · 38.4g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90.0</td><td class="num">16.5g</td><td class="num">6.0g</td><td class="num">0.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Granola bio Verso Natura Conad</td><td><span class="real-data">✓</span></td><td class="dose">50g</td><td class="num">234.5</td><td class="num">5.5g</td><td class="num">27.5g</td><td class="num">10.5g</td><td class="num">4.0g</td></tr>
+<tr><td class="food">Miele di acacia bio Conad</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">33.4</td><td class="num">0.1g</td><td class="num">8.3g</td><td class="num">0.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Banana</td><td><span class="est-data">~</span></td><td class="dose">120g</td><td class="num">106.8</td><td class="num">1.3g</td><td class="num">27.6g</td><td class="num">0.4g</td><td class="num">3.1g</td></tr>
+<tr><td class="food">Uova intere</td><td><span class="est-data">~</span></td><td class="dose">2 uova (~120g)</td><td class="num">171.6</td><td class="num">15.0g</td><td class="num">0.8g</td><td class="num">11.4g</td><td class="num">0.0g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>636.3</strong></td><td class="num"><strong>38.4g</strong></td><td class="num"><strong>70.2g</strong></td><td class="num"><strong>22.3g</strong></td><td class="num"><strong>7.1g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🍎</span>
+        <span class="meal-title">Spuntino mattina</span>
+        <span class="meal-kcal">~458 kcal · 36.2g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Fiocchi di latte 3% Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">166.0</td><td class="num">26.0g</td><td class="num">2.0g</td><td class="num">4.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Crackers fiori d'acqua</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">122.7</td><td class="num">3.3g</td><td class="num">21.9g</td><td class="num">2.1g</td><td class="num">1.6g</td></tr>
+<tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>458.5</strong></td><td class="num"><strong>36.2g</strong></td><td class="num"><strong>29.6g</strong></td><td class="num"><strong>19.0g</strong></td><td class="num"><strong>4.0g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🍽️</span>
+        <span class="meal-title">Pranzo</span>
+        <span class="meal-kcal">~686 kcal · 56.7g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">100g</td><td class="num">354.0</td><td class="num">9.1g</td><td class="num">72.5g</td><td class="num">2.4g</td><td class="num">2.5g</td></tr>
+<tr><td class="food">Merluzzo surgelato Conad</td><td><span class="real-data">✓</span></td><td class="dose">250g</td><td class="num">190.0</td><td class="num">42.5g</td><td class="num">0.0g</td><td class="num">2.2g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Spinaci surgelati bio Verso Natura</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">52.5</td><td class="num">5.1g</td><td class="num">4.3g</td><td class="num">1.0g</td><td class="num">2.8g</td></tr>
+<tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0.0g</td><td class="num">0.0g</td><td class="num">10.0g</td><td class="num">0.0g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>686.5</strong></td><td class="num"><strong>56.7g</strong></td><td class="num"><strong>76.8g</strong></td><td class="num"><strong>15.6g</strong></td><td class="num"><strong>5.3g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">⚡</span>
+        <span class="meal-title">Pre-allenamento (ore 17)</span>
+        <span class="meal-kcal">~168 kcal · 16.9g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90.0</td><td class="num">16.5g</td><td class="num">6.0g</td><td class="num">0.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Mela</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">78.0</td><td class="num">0.4g</td><td class="num">21.0g</td><td class="num">0.3g</td><td class="num">3.6g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>168.0</strong></td><td class="num"><strong>16.9g</strong></td><td class="num"><strong>27.0g</strong></td><td class="num"><strong>0.3g</strong></td><td class="num"><strong>3.6g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🌙</span>
+        <span class="meal-title">Cena — Post-workout (fisso)</span>
+        <span class="meal-kcal">~521 kcal · 35.1g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body"><div class="note-box">🔁 <strong>Pasto fisso post-allenamento</strong> — uguale per tutti i giorni di palestra.<br>Sciogli la whey nella crema calda, aggiungi banana a fette e mandorle come topping.</div>
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Crema di riso Mellin</td><td><span class="real-data">✓</span></td><td class="dose">70g</td><td class="num">270.9</td><td class="num">5.4g</td><td class="num">60.2g</td><td class="num">0.8g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">HTP Whey Idrolizzate</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">120.6</td><td class="num">26.7g</td><td class="num">0.9g</td><td class="num">1.0g</td><td class="num">0.6g</td></tr>
+<tr><td class="food">Banana</td><td><span class="est-data">~</span></td><td class="dose">80g</td><td class="num">71.2</td><td class="num">0.9g</td><td class="num">18.4g</td><td class="num">0.2g</td><td class="num">2.1g</td></tr>
+<tr><td class="food">Mandorle (topping)</td><td><span class="est-data">~</span></td><td class="dose">10g</td><td class="num">57.9</td><td class="num">2.1g</td><td class="num">2.2g</td><td class="num">5.0g</td><td class="num">1.2g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>520.6</strong></td><td class="num"><strong>35.1g</strong></td><td class="num"><strong>81.7g</strong></td><td class="num"><strong>7.0g</strong></td><td class="num"><strong>3.9g</strong></td></tr>
+</table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="day-panel" id="day-mar">
+  <div class="day-header"><h2>Martedì</h2><span class="badge riposo">🏃 Riposo + Corsa 30 min</span></div>
+  <div class="macros-bar">
+    <div class="macro kcal"><div class="val" style="color:#d69e2e">2117</div><div class="lbl">Kcal / 2000</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#38a169">171.2g</div><div class="lbl">Prot / 175g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:98%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">207.0g</div><div class="lbl">Carbo / 195g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#38a169">62.0g</div><div class="lbl">Grassi / 58g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">29.3g</div><div class="lbl">Fibre</div></div>
+  </div>
+  <div class="meals">
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌅</span><span class="meal-title">Colazione</span><span class="meal-kcal">~512.8 kcal · 36.6g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90.0</td><td class="num">16.5g</td><td class="num">6.0g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Granola bio Verso Natura Conad</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">187.6</td><td class="num">4.4g</td><td class="num">22.0g</td><td class="num">8.4g</td><td class="num">3.2g</td></tr>
+          <tr><td class="food">Miele di acacia bio Conad</td><td><span class="real-data">✓</span></td><td class="dose">8g</td><td class="num">26.7</td><td class="num">0g</td><td class="num">6.6g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Kiwi</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">91.5</td><td class="num">1.7g</td><td class="num">22.5g</td><td class="num">0.8g</td><td class="num">4.5g</td></tr>
+          <tr><td class="food">Uovo intero</td><td><span class="est-data">~</span></td><td class="dose">1 uovo (~60g)</td><td class="num">85.8</td><td class="num">7.5g</td><td class="num">0.4g</td><td class="num">5.7g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">2 albumi (~60g)</td><td class="num">31.2</td><td class="num">6.5g</td><td class="num">0.4g</td><td class="num">0.1g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>512.8</strong></td><td class="num"><strong>36.6g</strong></td><td class="num"><strong>57.9g</strong></td><td class="num"><strong>15.0g</strong></td><td class="num"><strong>7.7g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍎</span><span class="meal-title">Spuntino mattina</span><span class="meal-kcal">~288.7 kcal · 29.3g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Fiocchi di latte 3% Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">166.0</td><td class="num">26.0g</td><td class="num">2.0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Crackers fiori d'acqua</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">122.7</td><td class="num">3.3g</td><td class="num">21.9g</td><td class="num">2.1g</td><td class="num">1.6g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>288.7</strong></td><td class="num"><strong>29.3g</strong></td><td class="num"><strong>23.9g</strong></td><td class="num"><strong>6.1g</strong></td><td class="num"><strong>1.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍽️</span><span class="meal-title">Pranzo</span><span class="meal-kcal">~579.8 kcal · 50.4g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">80g</td><td class="num">283.2</td><td class="num">7.3g</td><td class="num">58.0g</td><td class="num">1.9g</td><td class="num">2.0g</td></tr>
+          <tr><td class="food">Minestrone Alce Nero</td><td><span class="real-data">✓</span></td><td class="dose">350g</td><td class="num">108.5</td><td class="num">3.9g</td><td class="num">12.6g</td><td class="num">3.5g</td><td class="num">6.0g</td></tr>
+          <tr><td class="food">Sgombro al naturale Delicius</td><td><span class="real-data">✓</span></td><td class="dose">125g</td><td class="num">141.3</td><td class="num">29.4g</td><td class="num">0g</td><td class="num">2.6g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">3 albumi (~90g)</td><td class="num">46.8</td><td class="num">9.8g</td><td class="num">0.6g</td><td class="num">0.2g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>579.8</strong></td><td class="num"><strong>50.4g</strong></td><td class="num"><strong>71.2g</strong></td><td class="num"><strong>8.2g</strong></td><td class="num"><strong>8.0g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍊</span><span class="meal-title">Spuntino pomeriggio</span><span class="meal-kcal">~128 kcal · 7.4g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Parmareggio Snack</td><td><span class="real-data">✓</span></td><td class="dose">20g (1 barretta)</td><td class="num">80.4</td><td class="num">6.4g</td><td class="num">0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Fragole</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">48.0</td><td class="num">1.0g</td><td class="num">11.6g</td><td class="num">0.4g</td><td class="num">3.0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>128.4</strong></td><td class="num"><strong>7.4g</strong></td><td class="num"><strong>11.6g</strong></td><td class="num"><strong>4.4g</strong></td><td class="num"><strong>3.0g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌙</span><span class="meal-title">Cena</span><span class="meal-kcal">~607.8 kcal · 47.5g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Hamburger di vitello</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">279.0</td><td class="num">37.5g</td><td class="num">0g</td><td class="num">14.3g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Fagiolini primavera Findus</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">68.0</td><td class="num">3.4g</td><td class="num">9.4g</td><td class="num">1.0g</td><td class="num">8.2g</td></tr>
+          <tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0g</td><td class="num">0g</td><td class="num">10.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Piadina fresca a spicchi Conad</td><td><span class="real-data">✓</span></td><td class="dose">65g</td><td class="num">170.9</td><td class="num">5.1g</td><td class="num">31.9g</td><td class="num">2.7g</td><td class="num">1.0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>607.9</strong></td><td class="num"><strong>46.0g</strong></td><td class="num"><strong>41.3g</strong></td><td class="num"><strong>28.0g</strong></td><td class="num"><strong>9.2g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="day-panel" id="day-mer">
+  <div class="day-header"><h2>Mercoledì</h2><span class="badge allenamento">🏋️ Allenamento 18-21</span></div>
+  <div class="macros-bar">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2309</div><div class="lbl">Kcal / 2400</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:96%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#38a169">182.0g</div><div class="lbl">Prot / 185g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:98%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">276.8g</div><div class="lbl">Carbo / 255g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#d69e2e">56.2g</div><div class="lbl">Grassi / 71g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:79%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">19.2g</div><div class="lbl">Fibre</div></div>
+  </div>
+  <div class="meals">
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🌅</span>
+        <span class="meal-title">Colazione</span>
+        <span class="meal-kcal">~468 kcal · 28.4g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Pancake Piacersi Conad</td><td><span class="real-data">✓</span></td><td class="dose">100g</td><td class="num">215.0</td><td class="num">12.3g</td><td class="num">36.0g</td><td class="num">5.8g</td><td class="num">1.8g</td></tr>
+<tr><td class="food">Miele di acacia bio Conad</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">33.4</td><td class="num">0.1g</td><td class="num">8.3g</td><td class="num">0.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Fragole</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">48.0</td><td class="num">1.0g</td><td class="num">11.6g</td><td class="num">0.4g</td><td class="num">3.0g</td></tr>
+<tr><td class="food">Uova intere</td><td><span class="est-data">~</span></td><td class="dose">2 uova (~120g)</td><td class="num">171.6</td><td class="num">15.0g</td><td class="num">0.8g</td><td class="num">11.4g</td><td class="num">0.0g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>468.0</strong></td><td class="num"><strong>28.4g</strong></td><td class="num"><strong>56.7g</strong></td><td class="num"><strong>17.6g</strong></td><td class="num"><strong>4.8g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🍎</span>
+        <span class="meal-title">Spuntino mattina</span>
+        <span class="meal-kcal">~289 kcal · 29.3g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Fiocchi di latte 3% Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">166.0</td><td class="num">26.0g</td><td class="num">2.0g</td><td class="num">4.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Crackers fiori d'acqua</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">122.7</td><td class="num">3.3g</td><td class="num">21.9g</td><td class="num">2.1g</td><td class="num">1.6g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>288.7</strong></td><td class="num"><strong>29.3g</strong></td><td class="num"><strong>23.9g</strong></td><td class="num"><strong>6.1g</strong></td><td class="num"><strong>1.6g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🍽️</span>
+        <span class="meal-title">Pranzo</span>
+        <span class="meal-kcal">~748 kcal · 68.2g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">100g</td><td class="num">354.0</td><td class="num">9.1g</td><td class="num">72.5g</td><td class="num">2.4g</td><td class="num">2.5g</td></tr>
+<tr><td class="food">Petto di pollo (paprica, curcuma, aglio, sale)</td><td><span class="est-data">~</span></td><td class="dose">200g</td><td class="num">220.0</td><td class="num">46.0g</td><td class="num">0.0g</td><td class="num">5.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Contorno misto Orogel</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">37.5</td><td class="num">3.3g</td><td class="num">4.5g</td><td class="num">0.0g</td><td class="num">3.3g</td></tr>
+<tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0.0g</td><td class="num">0.0g</td><td class="num">10.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">3 albumi (~90g)</td><td class="num">46.8</td><td class="num">9.8g</td><td class="num">0.6g</td><td class="num">0.2g</td><td class="num">0.0g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>748.3</strong></td><td class="num"><strong>68.2g</strong></td><td class="num"><strong>77.6g</strong></td><td class="num"><strong>17.6g</strong></td><td class="num"><strong>5.8g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">⚡</span>
+        <span class="meal-title">Pre-allenamento (ore 17)</span>
+        <span class="meal-kcal">~197 kcal · 17.8g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body">
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90.0</td><td class="num">16.5g</td><td class="num">6.0g</td><td class="num">0.0g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">Banana</td><td><span class="est-data">~</span></td><td class="dose">120g</td><td class="num">106.8</td><td class="num">1.3g</td><td class="num">27.6g</td><td class="num">0.4g</td><td class="num">3.1g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>196.8</strong></td><td class="num"><strong>17.8g</strong></td><td class="num"><strong>33.6g</strong></td><td class="num"><strong>0.4g</strong></td><td class="num"><strong>3.1g</strong></td></tr>
+</table>
+      </div>
+    </div>
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)">
+        <span class="meal-icon">🌙</span>
+        <span class="meal-title">Cena — Post-workout (fisso)</span>
+        <span class="meal-kcal">~521 kcal · 35.1g prot</span>
+        <span class="meal-arrow">▼</span>
+      </div>
+      <div class="meal-body"><div class="note-box">🔁 <strong>Pasto fisso post-allenamento</strong> — uguale per tutti i giorni di palestra.<br>Sciogli la whey nella crema calda, aggiungi banana a fette e mandorle come topping.</div>
+        <table>
+          <tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Crema di riso Mellin</td><td><span class="real-data">✓</span></td><td class="dose">70g</td><td class="num">270.9</td><td class="num">5.4g</td><td class="num">60.2g</td><td class="num">0.8g</td><td class="num">0.0g</td></tr>
+<tr><td class="food">HTP Whey Idrolizzate</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">120.6</td><td class="num">26.7g</td><td class="num">0.9g</td><td class="num">1.0g</td><td class="num">0.6g</td></tr>
+<tr><td class="food">Banana</td><td><span class="est-data">~</span></td><td class="dose">80g</td><td class="num">71.2</td><td class="num">0.9g</td><td class="num">18.4g</td><td class="num">0.2g</td><td class="num">2.1g</td></tr>
+<tr><td class="food">Mandorle (topping)</td><td><span class="est-data">~</span></td><td class="dose">25g</td><td class="num">144.8</td><td class="num">5.3g</td><td class="num">5.5g</td><td class="num">12.5g</td><td class="num">3.1g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>520.6</strong></td><td class="num"><strong>35.1g</strong></td><td class="num"><strong>81.7g</strong></td><td class="num"><strong>7.0g</strong></td><td class="num"><strong>3.9g</strong></td></tr>
+</table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="day-panel" id="day-gio">
+  <div class="day-header"><h2>Giovedì</h2><span class="badge riposo">🔵 Riposo</span></div>
+  <div class="macros-bar">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2181</div><div class="lbl">Kcal / 2000</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#38a169">178.4g</div><div class="lbl">Prot / 175g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">214.0g</div><div class="lbl">Carbo / 195g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#38a169">61.8g</div><div class="lbl">Grassi / 58g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">27.9g</div><div class="lbl">Fibre</div></div>
+  </div>
+  <div class="meals">
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌅</span><span class="meal-title">Colazione</span><span class="meal-kcal">~479.8 kcal · 36.3g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90.0</td><td class="num">16.5g</td><td class="num">6.0g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Granola bio Verso Natura Conad</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">187.6</td><td class="num">4.4g</td><td class="num">22.0g</td><td class="num">8.4g</td><td class="num">3.2g</td></tr>
+          <tr><td class="food">Miele di acacia bio Conad</td><td><span class="real-data">✓</span></td><td class="dose">8g</td><td class="num">26.7</td><td class="num">0g</td><td class="num">6.6g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Pesca</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">58.5</td><td class="num">1.4g</td><td class="num">15.0g</td><td class="num">0.4g</td><td class="num">2.3g</td></tr>
+          <tr><td class="food">Uovo intero</td><td><span class="est-data">~</span></td><td class="dose">1 uovo (~60g)</td><td class="num">85.8</td><td class="num">7.5g</td><td class="num">0.4g</td><td class="num">5.7g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">2 albumi (~60g)</td><td class="num">31.2</td><td class="num">6.5g</td><td class="num">0.4g</td><td class="num">0.1g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>479.8</strong></td><td class="num"><strong>36.3g</strong></td><td class="num"><strong>50.4g</strong></td><td class="num"><strong>14.6g</strong></td><td class="num"><strong>5.5g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍎</span><span class="meal-title">Spuntino mattina</span><span class="meal-kcal">~336.8 kcal · 33.9g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Fiocchi di latte 3% Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">166.0</td><td class="num">26.0g</td><td class="num">2.0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>335.8</strong></td><td class="num"><strong>32.9g</strong></td><td class="num"><strong>7.7g</strong></td><td class="num"><strong>16.9g</strong></td><td class="num"><strong>2.4g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍽️</span><span class="meal-title">Pranzo</span><span class="meal-kcal">~568.0 kcal · 43.0g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">70g</td><td class="num">247.8</td><td class="num">6.4g</td><td class="num">50.8g</td><td class="num">1.7g</td><td class="num">1.8g</td></tr>
+          <tr><td class="food">Sgombro al naturale Delicius</td><td><span class="real-data">✓</span></td><td class="dose">125g</td><td class="num">141.3</td><td class="num">29.4g</td><td class="num">0g</td><td class="num">2.6g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Spinaci surgelati bio Verso Natura</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">52.5</td><td class="num">5.1g</td><td class="num">4.4g</td><td class="num">1.1g</td><td class="num">2.9g</td></tr>
+          <tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0g</td><td class="num">0g</td><td class="num">10.0g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>531.6</strong></td><td class="num"><strong>40.9g</strong></td><td class="num"><strong>55.2g</strong></td><td class="num"><strong>15.4g</strong></td><td class="num"><strong>4.7g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍊</span><span class="meal-title">Spuntino pomeriggio</span><span class="meal-kcal">~158 kcal · 6.7g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Parmareggio Snack</td><td><span class="real-data">✓</span></td><td class="dose">20g (1 barretta)</td><td class="num">80.4</td><td class="num">6.4g</td><td class="num">0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Mela</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">78.0</td><td class="num">0.3g</td><td class="num">21.0g</td><td class="num">0.3g</td><td class="num">3.6g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>158.4</strong></td><td class="num"><strong>6.7g</strong></td><td class="num"><strong>21.0g</strong></td><td class="num"><strong>4.3g</strong></td><td class="num"><strong>3.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌙</span><span class="meal-title">Cena</span><span class="meal-kcal">~660.6 kcal · 58.3g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Petto di pollo (paprica, curcuma, aglio, sale)</td><td><span class="est-data">~</span></td><td class="dose">207g</td><td class="num">227.7</td><td class="num">47.6g</td><td class="num">0g</td><td class="num">5.2g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Vellutata zucca/lenticchie/curcuma Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">350g</td><td class="num">154.0</td><td class="num">6.3g</td><td class="num">19.6g</td><td class="num">3.5g</td><td class="num">9.8g</td></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">83g</td><td class="num">293.8</td><td class="num">7.6g</td><td class="num">60.2g</td><td class="num">2.0g</td><td class="num">2.1g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>675.5</strong></td><td class="num"><strong>61.5g</strong></td><td class="num"><strong>79.8g</strong></td><td class="num"><strong>10.7g</strong></td><td class="num"><strong>11.9g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="day-panel" id="day-ven">
+  <div class="day-header"><h2>Venerdì</h2><span class="badge riposo">🏃 Riposo + Corsa 30 min</span></div>
+  <div class="macros-bar">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2080</div><div class="lbl">Kcal / 2000</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#38a169">165.0g</div><div class="lbl">Prot / 175g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:94%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">213.9g</div><div class="lbl">Carbo / 195g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#38a169">60.7g</div><div class="lbl">Grassi / 58g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">24.0g</div><div class="lbl">Fibre</div></div>
+  </div>
+  <div class="meals">
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌅</span><span class="meal-title">Colazione</span><span class="meal-kcal">~413 kcal · 27.5g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Pancake Piacersi Conad</td><td><span class="real-data">✓</span></td><td class="dose">100g</td><td class="num">215.0</td><td class="num">12.3g</td><td class="num">36.0g</td><td class="num">5.8g</td><td class="num">1.8g</td></tr>
+          <tr><td class="food">Miele di acacia bio Conad</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">33.4</td><td class="num">0.1g</td><td class="num">8.3g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Fragole</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">48.0</td><td class="num">1.1g</td><td class="num">11.6g</td><td class="num">0.5g</td><td class="num">3.0g</td></tr>
+          <tr><td class="food">Uovo intero</td><td><span class="est-data">~</span></td><td class="dose">1 uovo (~60g)</td><td class="num">85.8</td><td class="num">7.5g</td><td class="num">0.4g</td><td class="num">5.7g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">2 albumi (~60g)</td><td class="num">31.2</td><td class="num">6.5g</td><td class="num">0.4g</td><td class="num">0.1g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>413.4</strong></td><td class="num"><strong>27.5g</strong></td><td class="num"><strong>56.7g</strong></td><td class="num"><strong>12.1g</strong></td><td class="num"><strong>4.8g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍎</span><span class="meal-title">Spuntino mattina</span><span class="meal-kcal">~330 kcal · 30.4g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Fiocchi di latte 3% Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">166.0</td><td class="num">26.0g</td><td class="num">2.0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Crackers fiori d'acqua</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">163.6</td><td class="num">4.4g</td><td class="num">29.2g</td><td class="num">2.8g</td><td class="num">2.2g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>329.6</strong></td><td class="num"><strong>30.4g</strong></td><td class="num"><strong>31.2g</strong></td><td class="num"><strong>6.8g</strong></td><td class="num"><strong>2.2g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍽️</span><span class="meal-title">Pranzo</span><span class="meal-kcal">~497 kcal · 40.9g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">90g</td><td class="num">318.6</td><td class="num">8.2g</td><td class="num">65.3g</td><td class="num">2.2g</td><td class="num">2.3g</td></tr>
+          <tr><td class="food">Contorno misto Orogel</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">37.5</td><td class="num">3.3g</td><td class="num">4.5g</td><td class="num">0g</td><td class="num">3.3g</td></tr>
+          <tr><td class="food">Sgombro al naturale Delicius</td><td><span class="real-data">✓</span></td><td class="dose">125g</td><td class="num">141.3</td><td class="num">29.4g</td><td class="num">0g</td><td class="num">2.6g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>497.4</strong></td><td class="num"><strong>40.9g</strong></td><td class="num"><strong>69.8g</strong></td><td class="num"><strong>4.8g</strong></td><td class="num"><strong>5.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍊</span><span class="meal-title">Spuntino pomeriggio</span><span class="meal-kcal">~139 kcal · 7.8g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Parmareggio Snack</td><td><span class="real-data">✓</span></td><td class="dose">20g (1 barretta)</td><td class="num">80.4</td><td class="num">6.4g</td><td class="num">0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Pesca</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">58.5</td><td class="num">1.4g</td><td class="num">15.0g</td><td class="num">0.4g</td><td class="num">2.3g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>138.9</strong></td><td class="num"><strong>7.8g</strong></td><td class="num"><strong>15.0g</strong></td><td class="num"><strong>4.4g</strong></td><td class="num"><strong>2.3g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌙</span><span class="meal-title">Cena</span><span class="meal-kcal">~701 kcal · 58.5g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Hamburger di vitello</td><td><span class="est-data">~</span></td><td class="dose">200g</td><td class="num">372.0</td><td class="num">50.0g</td><td class="num">0g</td><td class="num">19.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Fagiolini primavera Findus</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">68.0</td><td class="num">3.4g</td><td class="num">9.4g</td><td class="num">1.0g</td><td class="num">8.2g</td></tr>
+          <tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0g</td><td class="num">0g</td><td class="num">10.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Piadina fresca a spicchi Conad</td><td><span class="real-data">✓</span></td><td class="dose">65g</td><td class="num">170.9</td><td class="num">5.1g</td><td class="num">31.9g</td><td class="num">2.7g</td><td class="num">1.0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>700.9</strong></td><td class="num"><strong>58.5g</strong></td><td class="num"><strong>41.3g</strong></td><td class="num"><strong>32.7g</strong></td><td class="num"><strong>9.2g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="day-panel" id="day-sab">
+  <div class="day-header"><h2>Sabato</h2><span class="badge allenamento">🏋️ Allenamento 6:30-9:30</span></div>
+  <div class="sab-tabs">
+    <button class="sab-tab active" onclick="switchSabTab('a', this)">🍕 Opzione A — Piadine sera</button>
+    <button class="sab-tab" onclick="switchSabTab('b', this)">🍳 Opzione B — Cucino a casa</button>
+  </div>
+
+  <div id="sab-opt-a" class="sab-option">
+    <div class="macros-bar" style="margin-top:12px">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2661</div><div class="lbl">Kcal / 2400</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#d69e2e">142.9g</div><div class="lbl">Prot / 185g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:77%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">253.3g</div><div class="lbl">Carbo / 255g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:99%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#38a169">74.3g</div><div class="lbl">Grassi / 71g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">18.5g</div><div class="lbl">Fibre</div></div>
+  </div>
+    <div class="meals">
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">⚡</span><span class="meal-title">Colazione pre-allenamento (ore 6:00) — Leggero</span><span class="meal-kcal">~447 kcal · 27.8g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <div class="note-box">💡 Colazione leggera pre-allenamento. BBmix Proteico garantisce energia stabile senza appesantire.</div>
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90</td><td class="num">16.5g</td><td class="num">6g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr><td class="food">Granola bio Verso Natura Conad</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">187.6</td><td class="num">4.4g</td><td class="num">22g</td><td class="num">8.4g</td><td class="num">3.2g</td></tr>
+<tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>447.4</strong></td><td class="num"><strong>27.8g</strong></td><td class="num"><strong>33.7g</strong></td><td class="num"><strong>21.3g</strong></td><td class="num"><strong>5.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍽️</span><span class="meal-title">Pranzo — Post-workout (fisso) ~10:30</span><span class="meal-kcal">~561 kcal · 44.0g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <div class="note-box">🔁 <strong>Pasto fisso post-allenamento</strong> — uguale per tutti i giorni di palestra. Sciogli la whey nella crema calda, aggiungi banana a fette e mandorle come topping.</div>
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Crema di riso Mellin</td><td><span class="real-data">✓</span></td><td class="dose">70g</td><td class="num">270.9</td><td class="num">5.4g</td><td class="num">60.2g</td><td class="num">0.8g</td><td class="num">0g</td></tr>
+<tr><td class="food">HTP Whey Idrolizzate</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">160.8</td><td class="num">35.6g</td><td class="num">1.2g</td><td class="num">1.3g</td><td class="num">0.8g</td></tr>
+<tr><td class="food">Banana</td><td><span class="est-data">~</span></td><td class="dose">80g</td><td class="num">71.2</td><td class="num">0.9g</td><td class="num">18.4g</td><td class="num">0.2g</td><td class="num">2.1g</td></tr>
+<tr><td class="food">Mandorle (topping)</td><td><span class="est-data">~</span></td><td class="dose">10g</td><td class="num">57.9</td><td class="num">2.1g</td><td class="num">2.2g</td><td class="num">5.0g</td><td class="num">1.2g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>560.8</strong></td><td class="num"><strong>44.0g</strong></td><td class="num"><strong>82.0g</strong></td><td class="num"><strong>7.3g</strong></td><td class="num"><strong>4.1g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍊</span><span class="meal-title">Spuntino pomeriggio</span><span class="meal-kcal">~248 kcal · 7.2g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+<tr><td class="food">Mela</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">78</td><td class="num">0.3g</td><td class="num">21g</td><td class="num">0.3g</td><td class="num">3.6g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>247.8</strong></td><td class="num"><strong>7.2g</strong></td><td class="num"><strong>26.7g</strong></td><td class="num"><strong>13.2g</strong></td><td class="num"><strong>6.0g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌙</span><span class="meal-title">Cena — Piadine ordinate 🍕</span><span class="meal-kcal">~1.405 kcal · ~64g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <div class="note-box">📦 Piadina integrale s/strutto: crudo + stracchino + rucola<br>📦 Crescione integrale s/strutto: pomodoro + mozzarella<br>🍺 1x Du Demon 33cl 12° + 1x Beck's 33cl</div>
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Piadina integrale: crudo, stracchino, rucola</td><td><span class="est-data">~</span></td><td class="dose">1 piadina</td><td class="num">~560</td><td class="num">~35g</td><td class="num">~45g</td><td class="num">~18g</td><td class="num">~3g</td></tr>
+<tr><td class="food">Crescione integrale: pomodoro, mozzarella</td><td><span class="est-data">~</span></td><td class="dose">1 crescione</td><td class="num">~480</td><td class="num">~27g</td><td class="num">~42g</td><td class="num">~15g</td><td class="num">~3g</td></tr>
+<tr><td class="food">Du Demon 33cl 12°</td><td><span class="est-data">~</span></td><td class="dose">330ml</td><td class="num">~220</td><td class="num">~1g</td><td class="num">~13g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr><td class="food">Beck's 33cl</td><td><span class="est-data">~</span></td><td class="dose">330ml</td><td class="num">~145</td><td class="num">~1g</td><td class="num">~11g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale cena (stima)</strong></td><td class="num"><strong>~1.405</strong></td><td class="num"><strong>~64g</strong></td><td class="num"><strong>~111g</strong></td><td class="num"><strong>~33g</strong></td><td class="num"><strong>~6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div id="sab-opt-b" class="sab-option" style="display:none">
+    <div class="macros-bar" style="margin-top:12px">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2510</div><div class="lbl">Kcal / 2400</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#38a169">181.5g</div><div class="lbl">Prot / 185g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:98%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">242.3g</div><div class="lbl">Carbo / 255g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:95%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#d69e2e">60.9g</div><div class="lbl">Grassi / 71g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:86%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">24.9g</div><div class="lbl">Fibre</div></div>
+  </div>
+    <div class="meals">
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">⚡</span><span class="meal-title">Colazione pre-allenamento (ore 6:00) — Leggero</span><span class="meal-kcal">~447 kcal · 27.8g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <div class="note-box">💡 Colazione leggera pre-allenamento. BBmix Proteico garantisce energia stabile senza appesantire.</div>
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90</td><td class="num">16.5g</td><td class="num">6g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr><td class="food">Granola bio Verso Natura Conad</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">187.6</td><td class="num">4.4g</td><td class="num">22g</td><td class="num">8.4g</td><td class="num">3.2g</td></tr>
+<tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>447.4</strong></td><td class="num"><strong>27.8g</strong></td><td class="num"><strong>33.7g</strong></td><td class="num"><strong>21.3g</strong></td><td class="num"><strong>5.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍽️</span><span class="meal-title">Pranzo — Post-workout (fisso) ~10:30</span><span class="meal-kcal">~503 kcal · 41.9g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <div class="note-box">🔁 <strong>Pasto fisso post-allenamento</strong> — uguale per tutti i giorni di palestra. Sciogli la whey nella crema calda, aggiungi banana a fette e mandorle come topping.</div>
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Crema di riso Mellin</td><td><span class="real-data">✓</span></td><td class="dose">70g</td><td class="num">270.9</td><td class="num">5.4g</td><td class="num">60.2g</td><td class="num">0.8g</td><td class="num">0g</td></tr>
+<tr><td class="food">HTP Whey Idrolizzate</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">160.8</td><td class="num">35.6g</td><td class="num">1.2g</td><td class="num">1.3g</td><td class="num">0.8g</td></tr>
+<tr><td class="food">Banana</td><td><span class="est-data">~</span></td><td class="dose">80g</td><td class="num">71.2</td><td class="num">0.9g</td><td class="num">18.4g</td><td class="num">0.2g</td><td class="num">2.1g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>502.9</strong></td><td class="num"><strong>41.9g</strong></td><td class="num"><strong>79.8g</strong></td><td class="num"><strong>2.3g</strong></td><td class="num"><strong>2.9g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍊</span><span class="meal-title">Spuntino pomeriggio</span><span class="meal-kcal">~338 kcal · 23.7g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90</td><td class="num">16.5g</td><td class="num">6g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+<tr><td class="food">Mela</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">78</td><td class="num">0.3g</td><td class="num">21g</td><td class="num">0.3g</td><td class="num">3.6g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>337.8</strong></td><td class="num"><strong>23.7g</strong></td><td class="num"><strong>32.7g</strong></td><td class="num"><strong>13.2g</strong></td><td class="num"><strong>6.0g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+      
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍳</span><span class="meal-title">Cena — Cucino a casa</span><span class="meal-kcal">~1.242 kcal · 84.1g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Ceci (secchi)</td><td><span class="real-data">✓</span></td><td class="dose">80g secchi<br>~200g cotti</td><td class="num">284</td><td class="num">16.8g</td><td class="num">37.6g</td><td class="num">5g</td><td class="num">11.2g</td></tr>
+<tr><td class="food">Petto di pollo (paprica, curcuma, aglio, sale)</td><td><span class="est-data">~</span></td><td class="dose">200g</td><td class="num">220</td><td class="num">46g</td><td class="num">0g</td><td class="num">5g</td><td class="num">0g</td></tr>
+<tr><td class="food">Spinaci surgelati bio Verso Natura</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">52.5</td><td class="num">5.1g</td><td class="num">4.4g</td><td class="num">1.1g</td><td class="num">2.9g</td></tr>
+<tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90</td><td class="num">0g</td><td class="num">0g</td><td class="num">10g</td><td class="num">0g</td></tr>
+<tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">3 albumi (~90g)</td><td class="num">46.8</td><td class="num">9.8g</td><td class="num">0.6g</td><td class="num">0.2g</td><td class="num">0g</td></tr>
+<tr><td class="food">Crackers fiori d'acqua</td><td><span class="real-data">✓</span></td><td class="dose">40g</td><td class="num">163.6</td><td class="num">4.4g</td><td class="num">29.2g</td><td class="num">2.8g</td><td class="num">2.2g</td></tr>
+<tr><td class="food">Du Demon 33cl 12°</td><td><span class="est-data">~</span></td><td class="dose">330ml</td><td class="num">~220</td><td class="num">~1g</td><td class="num">~13g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr><td class="food">Beck's 33cl</td><td><span class="est-data">~</span></td><td class="dose">330ml</td><td class="num">~145</td><td class="num">~1g</td><td class="num">~11g</td><td class="num">0g</td><td class="num">0g</td></tr>
+<tr class="total-row"><td colspan="3"><strong>Totale cena</strong></td><td class="num"><strong>~1.242</strong></td><td class="num"><strong>~84.1g</strong></td><td class="num"><strong>~95.8g</strong></td><td class="num"><strong>~24.1g</strong></td><td class="num"><strong>~16.3g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<div class="day-panel" id="day-dom">
+  <div class="day-header"><h2>Domenica</h2><span class="badge riposo">🔵 Riposo — Giorno libero</span></div>
+  <div class="macros-bar">
+    <div class="macro kcal"><div class="val" style="color:#38a169">2073</div><div class="lbl">Kcal / 2000</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro prot"><div class="val" style="color:#d69e2e">154.5g</div><div class="lbl">Prot / 175g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:88%;background:#d69e2e;border-radius:2px"></div></div></div>
+    <div class="macro carb"><div class="val" style="color:#38a169">216.3g</div><div class="lbl">Carbo / 195g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fat"><div class="val" style="color:#38a169">62.0g</div><div class="lbl">Grassi / 58g</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:4px"><div style="height:4px;width:100%;background:#38a169;border-radius:2px"></div></div></div>
+    <div class="macro fibre"><div class="val">36.9g</div><div class="lbl">Fibre</div></div>
+  </div>
+  <div class="meals">
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌅</span><span class="meal-title">Colazione</span><span class="meal-kcal">~413 kcal · 27.5g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Pancake Piacersi Conad</td><td><span class="real-data">✓</span></td><td class="dose">100g</td><td class="num">215.0</td><td class="num">12.3g</td><td class="num">36.0g</td><td class="num">5.8g</td><td class="num">1.8g</td></tr>
+          <tr><td class="food">Miele di acacia bio Conad</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">33.4</td><td class="num">0.1g</td><td class="num">8.3g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Fragole</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">48.0</td><td class="num">1.1g</td><td class="num">11.6g</td><td class="num">0.5g</td><td class="num">3.0g</td></tr>
+          <tr><td class="food">Uovo intero</td><td><span class="est-data">~</span></td><td class="dose">1 uovo (~60g)</td><td class="num">85.8</td><td class="num">7.5g</td><td class="num">0.4g</td><td class="num">5.7g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Albumi d'uovo</td><td><span class="est-data">~</span></td><td class="dose">2 albumi (~60g)</td><td class="num">31.2</td><td class="num">6.5g</td><td class="num">0.4g</td><td class="num">0.1g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>413.4</strong></td><td class="num"><strong>27.5g</strong></td><td class="num"><strong>56.7g</strong></td><td class="num"><strong>12.1g</strong></td><td class="num"><strong>4.8g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍎</span><span class="meal-title">Spuntino mattina</span><span class="meal-kcal">~336 kcal · 32.9g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Fiocchi di latte 3% Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">200g</td><td class="num">166.0</td><td class="num">26.0g</td><td class="num">2.0g</td><td class="num">4.0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">BBmix Proteico Ventura</td><td><span class="real-data">✓</span></td><td class="dose">30g</td><td class="num">169.8</td><td class="num">6.9g</td><td class="num">5.7g</td><td class="num">12.9g</td><td class="num">2.4g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>335.8</strong></td><td class="num"><strong>32.9g</strong></td><td class="num"><strong>7.7g</strong></td><td class="num"><strong>16.9g</strong></td><td class="num"><strong>2.4g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍽️</span><span class="meal-title">Pranzo</span><span class="meal-kcal">~600 kcal · 46.8g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Riso basmati integrale Scotti (crudo)</td><td><span class="real-data">✓</span></td><td class="dose">90g</td><td class="num">318.6</td><td class="num">8.2g</td><td class="num">65.3g</td><td class="num">2.2g</td><td class="num">2.3g</td></tr>
+          <tr><td class="food">Petto di pollo (paprica, curcuma, aglio, sale)</td><td><span class="est-data">~</span></td><td class="dose">170g</td><td class="num">187.0</td><td class="num">39.1g</td><td class="num">0g</td><td class="num">4.3g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Fagiolini primavera Findus</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">51.0</td><td class="num">2.6g</td><td class="num">7.1g</td><td class="num">0.8g</td><td class="num">6.2g</td></tr>
+          <tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0g</td><td class="num">0g</td><td class="num">10.0g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>646.6</strong></td><td class="num"><strong>49.9g</strong></td><td class="num"><strong>72.4g</strong></td><td class="num"><strong>17.3g</strong></td><td class="num"><strong>8.5g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🍊</span><span class="meal-title">Spuntino pomeriggio</span><span class="meal-kcal">~168 kcal · 16.8g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Yogurt greco 0% Mevgal</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">90.0</td><td class="num">16.5g</td><td class="num">6.0g</td><td class="num">0g</td><td class="num">0g</td></tr>
+          <tr><td class="food">Mela</td><td><span class="est-data">~</span></td><td class="dose">150g</td><td class="num">78.0</td><td class="num">0.3g</td><td class="num">21.0g</td><td class="num">0.3g</td><td class="num">3.6g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>168.0</strong></td><td class="num"><strong>16.8g</strong></td><td class="num"><strong>27.0g</strong></td><td class="num"><strong>0.3g</strong></td><td class="num"><strong>3.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="meal-card open">
+      <div class="meal-header" onclick="toggleMeal(this)"><span class="meal-icon">🌙</span><span class="meal-title">Cena</span><span class="meal-kcal">~509 kcal · 27.5g prot</span><span class="meal-arrow">▼</span></div>
+      <div class="meal-body">
+        <table><tr><th>Alimento</th><th></th><th>Dose</th><th>Kcal</th><th>P</th><th>C</th><th>G</th><th>F</th></tr>
+          <tr><td class="food">Lenticchie Bio Conad (secche)</td><td><span class="real-data">✓</span></td><td class="dose">70g secche<br>~175g cotte</td><td class="num">212.8</td><td class="num">16.1g</td><td class="num">28.7g</td><td class="num">1.1g</td><td class="num">11.9g</td></tr>
+          <tr><td class="food">Vellutata zucca/lenticchie/curcuma Piacersi</td><td><span class="real-data">✓</span></td><td class="dose">350g</td><td class="num">154.0</td><td class="num">6.3g</td><td class="num">19.6g</td><td class="num">3.5g</td><td class="num">9.8g</td></tr>
+          <tr><td class="food">Spinaci surgelati bio Verso Natura</td><td><span class="real-data">✓</span></td><td class="dose">150g</td><td class="num">52.5</td><td class="num">5.1g</td><td class="num">4.4g</td><td class="num">1.1g</td><td class="num">2.9g</td></tr>
+          <tr><td class="food">Olio EVO (a crudo)</td><td><span class="real-data">✓</span></td><td class="dose">10g</td><td class="num">90.0</td><td class="num">0g</td><td class="num">0g</td><td class="num">10.0g</td><td class="num">0g</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Totale pasto</strong></td><td class="num"><strong>509.3</strong></td><td class="num"><strong>27.5g</strong></td><td class="num"><strong>52.7g</strong></td><td class="num"><strong>15.7g</strong></td><td class="num"><strong>24.6g</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="integrators">
+  <h3>💊 Integratori consigliati</h3>
+  <div class="integ-item"><span class="integ-icon">✅</span><div class="integ-info"><div class="name">Multicentrum — già assunto</div><div class="desc">1 compressa al giorno con un pasto</div></div></div>
+  <div class="integ-item"><span class="integ-icon">✅</span><div class="integ-info"><div class="name">Omega-3 Norosan — già assunto</div><div class="desc">4 capsule = 1.500 mg al giorno</div></div></div>
+  <div class="integ-item"><span class="integ-icon">✅</span><div class="integ-info"><div class="name">HTP Whey Idrolizzate — già assunte</div><div class="desc">30g nel post-workout fisso (crema di riso) — lunedì, mercoledì, sabato</div></div></div>
+  <div class="integ-item"><span class="integ-icon">💪</span><div class="integ-info"><div class="name">Creatina Monoidrato — consigliato</div><div class="desc">3-5g al giorno, anche nei giorni di riposo, con un pasto</div></div></div>
+  <div class="integ-item"><span class="integ-icon">☀️</span><div class="integ-info"><div class="name">Vitamina D3 + K2 — consigliato</div><div class="desc">2.000-4.000 UI D3 + 100mcg K2, mattina con pasto grasso. Importante da ottobre ad aprile.</div></div></div>
+  <div class="integ-item"><span class="integ-icon">😴</span><div class="integ-info"><div class="name">Magnesio Bisglicinato — consigliato</div><div class="desc">300mg la sera. Recupero muscolare e qualità del sonno.</div></div></div>
+  <div class="integ-item"><span class="integ-icon">🍊</span><div class="integ-info"><div class="name">Vitamina C — consigliato</div><div class="desc">500mg la mattina. Migliora l'assorbimento del ferro da legumi e spinaci.</div></div></div>
+</div>
+
+<div class="kcal-banner">
+  <div class="kcal-box allenamento"><div class="num">2.400 kcal</div><div class="lbl">🔴 Target giorni allenamento</div></div>
+  <div class="kcal-box riposo"><div class="num">2.000 kcal</div><div class="lbl">🔵 Target giorni riposo</div></div>
+</div>
+<p class="note">⚠️ Consigli a scopo informativo. Per piani personalizzati consulta un medico o nutrizionista.<br>~ Petto di pollo e hamburger di vitello: valori stimati.</p>
+<script>
+function showDay(day,btn){
+  document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+day).classList.add('active');
+  btn.classList.add('active');
+}
+
+function switchSabTab(opt, btn) {
+  document.querySelectorAll('.sab-option').forEach(o => o.style.display = 'none');
+  document.querySelectorAll('.sab-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('sab-opt-' + opt).style.display = 'block';
+  btn.classList.add('active');
+}
+
+function toggleMeal(h){h.parentElement.classList.toggle('open')}
+</script>
+</body>
+</html>
