@@ -1,0 +1,2339 @@
+{
+  "prodotti": [
+    {
+      "id": "PRD0001",
+      "nome": "Fragole",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0021"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0002",
+      "nome": "Ciliegie",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "mag",
+        "giu",
+        "lug"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0003",
+      "nome": "Albicocche",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "giu",
+        "lug"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0004",
+      "nome": "Kiwi",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0018"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0005",
+      "nome": "Lamponi",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "giu",
+        "lug",
+        "ago"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0006",
+      "nome": "Arance",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0007",
+      "nome": "Limoni",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar",
+        "apr"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0008",
+      "nome": "Pesche",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0028"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0009",
+      "nome": "Melone",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0010",
+      "nome": "Anguria",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0011",
+      "nome": "Fichi",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ago",
+        "set",
+        "ott"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0012",
+      "nome": "More",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0013",
+      "nome": "Mirtilli",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0014",
+      "nome": "Prugne",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0015",
+      "nome": "Uva",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ago",
+        "set",
+        "ott"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0016",
+      "nome": "Mele",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0014"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0017",
+      "nome": "Pere",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ago",
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0018",
+      "nome": "Melograno",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0019",
+      "nome": "Kaki",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0020",
+      "nome": "Mandarini",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic",
+        "gen"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0021",
+      "nome": "Pompelmo",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0022",
+      "nome": "Clementine",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic",
+        "gen"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0023",
+      "nome": "Banana",
+      "categoria": "frutta",
+      "macro": "fibre",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0004"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0024",
+      "nome": "Mandorle fresche",
+      "categoria": "frutta_secca",
+      "macro": "grassi",
+      "mesi": [
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0025",
+      "nome": "Noci",
+      "categoria": "frutta_secca",
+      "macro": "grassi",
+      "mesi": [
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0026",
+      "nome": "Nocciole",
+      "categoria": "frutta_secca",
+      "macro": "grassi",
+      "mesi": [
+        "ago",
+        "set",
+        "ott"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0027",
+      "nome": "Mandorle",
+      "categoria": "frutta_secca",
+      "macro": "grassi",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0017"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0028",
+      "nome": "Asparagi",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0029",
+      "nome": "Piselli",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0030",
+      "nome": "Fave",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0031",
+      "nome": "Carciofi",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag",
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0032",
+      "nome": "Spinaci",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag",
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0012"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0033",
+      "nome": "Lattuga",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0034",
+      "nome": "Ravanelli",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag",
+        "set",
+        "ott"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0035",
+      "nome": "Agretti",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0036",
+      "nome": "Rucola",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0037",
+      "nome": "Bietole",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag",
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0038",
+      "nome": "Pomodori",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0039",
+      "nome": "Zucchine",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0040",
+      "nome": "Melanzane",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0041",
+      "nome": "Peperoni",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0042",
+      "nome": "Cetrioli",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "giu",
+        "lug",
+        "ago"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0043",
+      "nome": "Fagiolini",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0024"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0058",
+      "nome": "Branzino",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0045",
+      "nome": "Mais",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0046",
+      "nome": "Radicchio",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0047",
+      "nome": "Zucca",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0048",
+      "nome": "Broccoli",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0049",
+      "nome": "Cavolfiore",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0050",
+      "nome": "Cavolo",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0051",
+      "nome": "Funghi",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0052",
+      "nome": "Porri",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0053",
+      "nome": "Finocchi",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0054",
+      "nome": "Cavolo nero",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0055",
+      "nome": "Verza",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0056",
+      "nome": "Cardi",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0057",
+      "nome": "Contorno misto",
+      "categoria": "verdura",
+      "macro": "fibre",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0027"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0058",
+      "nome": "Branzino",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0059",
+      "nome": "Orata",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0060",
+      "nome": "Trota",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0061",
+      "nome": "Gamberi",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0062",
+      "nome": "Sogliola",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0063",
+      "nome": "Salmone",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0064",
+      "nome": "Sgombro",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0020"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0065",
+      "nome": "Sardine",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0066",
+      "nome": "Calamari",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0067",
+      "nome": "Polpo",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0068",
+      "nome": "Tonno",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0069",
+      "nome": "Vongole",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar",
+        "apr"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0070",
+      "nome": "Cozze",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar",
+        "apr"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0071",
+      "nome": "Seppie",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0072",
+      "nome": "Merluzzo",
+      "categoria": "pesce",
+      "macro": "proteine",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb",
+        "mar"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0011"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0073",
+      "nome": "Riso basmati integrale",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0010"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0074",
+      "nome": "Pasta integrale",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0034"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0075",
+      "nome": "Farro perlato",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0076",
+      "nome": "Orzo perlato",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0077",
+      "nome": "Quinoa",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0078",
+      "nome": "Couscous integrale",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0079",
+      "nome": "Patate",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0080",
+      "nome": "Patate dolci",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen",
+        "feb"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0081",
+      "nome": "Castagne",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "set",
+        "ott",
+        "nov"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0082",
+      "nome": "Crema di riso",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0015"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0083",
+      "nome": "Crackers integrali",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0008"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0084",
+      "nome": "Gallette di riso",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0085",
+      "nome": "Pane integrale",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0086",
+      "nome": "Toast integrale",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0087",
+      "nome": "Piadina integrale",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0025"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0088",
+      "nome": "Fette biscottate integrali",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0089",
+      "nome": "Pancake",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0032",
+        "ART0033"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0090",
+      "nome": "Granola",
+      "categoria": "prodotti_da_forno",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0002"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0091",
+      "nome": "Yogurt greco",
+      "categoria": "latticini",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0001"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0092",
+      "nome": "Fiocchi di latte",
+      "categoria": "latticini",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0007"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0093",
+      "nome": "Formaggio stagionato",
+      "categoria": "latticini",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0022"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0094",
+      "nome": "Uova intere",
+      "categoria": "uova",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0005"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0095",
+      "nome": "Albumi",
+      "categoria": "uova",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0006"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0096",
+      "nome": "Petto di pollo",
+      "categoria": "carne",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0026"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0097",
+      "nome": "Hamburger di vitello",
+      "categoria": "carne",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0023"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0098",
+      "nome": "Lenticchie",
+      "categoria": "legumi",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0030"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0099",
+      "nome": "Ceci",
+      "categoria": "legumi",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0031"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0100",
+      "nome": "Fagioli",
+      "categoria": "legumi",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0101",
+      "nome": "Olio EVO",
+      "categoria": "condimenti",
+      "macro": "grassi",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0013"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0102",
+      "nome": "Miele",
+      "categoria": "condimenti",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0003"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0103",
+      "nome": "Proteine whey",
+      "categoria": "integratori",
+      "macro": "proteine",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0016"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0104",
+      "nome": "Mix proteico frutta secca",
+      "categoria": "integratori",
+      "macro": "grassi",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [
+        "ART0009"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0105",
+      "nome": "Minestrone",
+      "categoria": "piatti_pronti",
+      "macro": "fibre",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0019"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PRD0106",
+      "nome": "Vellutata zucca e lenticchie",
+      "categoria": "piatti_pronti",
+      "macro": "fibre",
+      "mesi": [
+        "set",
+        "ott",
+        "nov",
+        "dic",
+        "gen"
+      ],
+      "tipo": [
+        "acquistabile",
+        "preparabile"
+      ],
+      "articoli_collegati": [
+        "ART0029"
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    }
+  ]
+}

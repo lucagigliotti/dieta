@@ -1,0 +1,22 @@
+{
+  "fonte_dati": [
+    {
+      "nome": "etichetta",
+      "label": "Etichetta",
+      "simbolo": "✓",
+      "note": "Valori letti dall'etichetta del prodotto"
+    },
+    {
+      "nome": "standard",
+      "label": "Standard",
+      "simbolo": "~",
+      "note": "Valori da fonti standard (INRAN, USDA)"
+    },
+    {
+      "nome": "calcolato",
+      "label": "Calcolato",
+      "simbolo": "∑",
+      "note": "Valori calcolati dalla somma degli ingredienti"
+    }
+  ]
+}

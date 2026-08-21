@@ -1,0 +1,40 @@
+{
+  "momenti_pasto": [
+    {
+      "nome": "colazione",
+      "label": "Colazione",
+      "icona": "🌅",
+      "ordine": 1
+    },
+    {
+      "nome": "spuntino_mattina",
+      "label": "Spuntino mattina",
+      "icona": "🍎",
+      "ordine": 2
+    },
+    {
+      "nome": "pranzo",
+      "label": "Pranzo",
+      "icona": "🍽️",
+      "ordine": 3
+    },
+    {
+      "nome": "pre_allenamento",
+      "label": "Pre-allenamento",
+      "icona": "⚡",
+      "ordine": 4
+    },
+    {
+      "nome": "spuntino_pomeriggio",
+      "label": "Spuntino pomeriggio",
+      "icona": "🍊",
+      "ordine": 5
+    },
+    {
+      "nome": "cena",
+      "label": "Cena",
+      "icona": "🌙",
+      "ordine": 6
+    }
+  ]
+}

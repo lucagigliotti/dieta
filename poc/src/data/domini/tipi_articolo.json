@@ -1,0 +1,14 @@
+{
+  "tipi_articolo": [
+    {
+      "nome": "comprato",
+      "label": "Comprato",
+      "icona": "🛒"
+    },
+    {
+      "nome": "homemade",
+      "label": "Home made",
+      "icona": "🏠"
+    }
+  ]
+}

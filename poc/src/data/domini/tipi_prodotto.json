@@ -1,0 +1,14 @@
+{
+  "tipi_prodotto": [
+    {
+      "nome": "acquistabile",
+      "label": "Acquistabile",
+      "icona": "🛒"
+    },
+    {
+      "nome": "preparabile",
+      "label": "Preparabile",
+      "icona": "🍳"
+    }
+  ]
+}

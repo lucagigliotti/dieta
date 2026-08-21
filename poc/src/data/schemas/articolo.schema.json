@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Articolo",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "tipo",
+    "prodotto_ref",
+    "fonte_dati",
+    "valori_per_100g",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ART[0-9]{4}$"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "comprato",
+        "homemade"
+      ]
+    },
+    "prodotto_ref": {
+      "type": "string",
+      "pattern": "^PRD[0-9]{4}$"
+    },
+    "fonte_dati": {
+      "type": "string",
+      "enum": [
+        "etichetta",
+        "standard",
+        "calcolato"
+      ]
+    },
+    "brand": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stato": {
+      "type": "string",
+      "enum": [
+        "attivo",
+        "discontinued"
+      ]
+    },
+    "valori_per_100g": {
+      "type": "object",
+      "required": [
+        "kcal",
+        "proteine",
+        "carboidrati",
+        "grassi",
+        "fibre"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kcal": {
+          "type": "number"
+        },
+        "proteine": {
+          "type": "number"
+        },
+        "carboidrati": {
+          "type": "number"
+        },
+        "grassi": {
+          "type": "number"
+        },
+        "fibre": {
+          "type": "number"
+        }
+      }
+    },
+    "ingredienti": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "articolo_ref",
+          "quantita_g"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "articolo_ref": {
+            "type": "string",
+            "pattern": "^ART[0-9]{4}$"
+          },
+          "quantita_g": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "ricetta": {
+      "type": "object",
+      "required": [
+        "porzioni",
+        "passi"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "porzioni": {
+          "type": "integer"
+        },
+        "passi": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "if": {
+    "properties": {
+      "tipo": {
+        "const": "homemade"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "ingredienti"
+    ]
+  }
+}

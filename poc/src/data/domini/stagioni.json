@@ -1,0 +1,44 @@
+{
+  "stagioni": [
+    {
+      "nome": "primavera",
+      "label": "Primavera",
+      "icona": "🌸",
+      "mesi": [
+        "mar",
+        "apr",
+        "mag"
+      ]
+    },
+    {
+      "nome": "estate",
+      "label": "Estate",
+      "icona": "☀️",
+      "mesi": [
+        "giu",
+        "lug",
+        "ago"
+      ]
+    },
+    {
+      "nome": "autunno",
+      "label": "Autunno",
+      "icona": "🍂",
+      "mesi": [
+        "set",
+        "ott",
+        "nov"
+      ]
+    },
+    {
+      "nome": "inverno",
+      "label": "Inverno",
+      "icona": "❄️",
+      "mesi": [
+        "dic",
+        "gen",
+        "feb"
+      ]
+    }
+  ]
+}

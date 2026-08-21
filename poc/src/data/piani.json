@@ -1,0 +1,238 @@
+{
+  "piani": [
+    {
+      "id": "PLN0001",
+      "nome": "Piano Estate 2025",
+      "stagione": "estate",
+      "versione": "1.0",
+      "target": {
+        "allenamento": {
+          "kcal": 2400,
+          "proteine_g": 185,
+          "carboidrati_g": 255,
+          "grassi_g": 71
+        },
+        "riposo": {
+          "kcal": 2000,
+          "proteine_g": 175,
+          "carboidrati_g": 195,
+          "grassi_g": 58
+        }
+      },
+      "giorni": [
+        {
+          "giorno": "lunedi",
+          "tipo": "allenamento",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0001"
+            },
+            {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0002"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": "PAS0003"
+            },
+            {
+              "momento": "pre_allenamento",
+              "pasto_ref": "PAS0004"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0005"
+            }
+          ],
+          "totale": {
+            "kcal": 2470,
+            "proteine_g": 183
+          }
+        },
+        {
+          "giorno": "martedi",
+          "tipo": "riposo_corsa",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0006"
+            },
+            {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0007"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": "PAS0008"
+            },
+            {
+              "momento": "spuntino_pomeriggio",
+              "pasto_ref": "PAS0009"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0010"
+            }
+          ],
+          "totale": {
+            "kcal": 2117,
+            "proteine_g": 171
+          }
+        },
+        {
+          "giorno": "mercoledi",
+          "tipo": "allenamento",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0011"
+            },
+            {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0007"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": "PAS0012"
+            },
+            {
+              "momento": "pre_allenamento",
+              "pasto_ref": "PAS0013"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0005"
+            }
+          ],
+          "totale": {
+            "kcal": 2309,
+            "proteine_g": 182
+          }
+        },
+        {
+          "giorno": "giovedi",
+          "tipo": "riposo",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0014"
+            },
+            {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0015"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": "PAS0016"
+            },
+            {
+              "momento": "spuntino_pomeriggio",
+              "pasto_ref": "PAS0017"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0018"
+            }
+          ],
+          "totale": {
+            "kcal": 2181,
+            "proteine_g": 178
+          }
+        },
+        {
+          "giorno": "venerdi",
+          "tipo": "riposo_corsa",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0019"
+            },
+            {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0020"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": "PAS0021"
+            },
+            {
+              "momento": "spuntino_pomeriggio",
+              "pasto_ref": "PAS0022"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0010"
+            }
+          ],
+          "totale": {
+            "kcal": 2080,
+            "proteine_g": 165
+          }
+        },
+        {
+          "giorno": "sabato",
+          "tipo": "allenamento",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0023"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": "PAS0005"
+            },
+            {
+              "momento": "spuntino_pomeriggio",
+              "pasto_ref": "PAS0024"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0025",
+              "opzioni": [
+                "PAS0025"
+              ]
+            }
+          ],
+          "totale": {
+            "kcal": 2661,
+            "proteine_g": 143
+          }
+        },
+        {
+          "giorno": "domenica",
+          "tipo": "riposo",
+          "pasti": [
+            {
+              "momento": "colazione",
+              "pasto_ref": "PAS0019"
+            },
+            {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0026"
+            },
+            {
+              "momento": "pranzo",
+              "pasto_ref": null,
+              "note": "Pranzo libero — privilegia proteine e verdure"
+            },
+            {
+              "momento": "spuntino_pomeriggio",
+              "pasto_ref": "PAS0027"
+            },
+            {
+              "momento": "cena",
+              "pasto_ref": "PAS0028"
+            }
+          ],
+          "totale": {
+            "kcal": 2073,
+            "proteine_g": 155
+          }
+        }
+      ],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    }
+  ]
+}

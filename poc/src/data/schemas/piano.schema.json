@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Piano",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "stagione",
+    "versione",
+    "target",
+    "giorni",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "target_g": {
+      "type": "object",
+      "required": [
+        "kcal",
+        "proteine_g",
+        "carboidrati_g",
+        "grassi_g"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kcal": {
+          "type": "number"
+        },
+        "proteine_g": {
+          "type": "number"
+        },
+        "carboidrati_g": {
+          "type": "number"
+        },
+        "grassi_g": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PLN[0-9]{4}$"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "stagione": {
+      "type": "string",
+      "enum": [
+        "primavera",
+        "estate",
+        "autunno",
+        "inverno"
+      ]
+    },
+    "versione": {
+      "type": "string"
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "allenamento",
+        "riposo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "allenamento": {
+          "$ref": "#/definitions/target_g"
+        },
+        "riposo": {
+          "$ref": "#/definitions/target_g"
+        }
+      }
+    },
+    "giorni": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "giorno",
+          "tipo",
+          "pasti"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "giorno": {
+            "type": "string",
+            "enum": [
+              "lunedi",
+              "martedi",
+              "mercoledi",
+              "giovedi",
+              "venerdi",
+              "sabato",
+              "domenica"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "allenamento",
+              "riposo",
+              "riposo_corsa"
+            ]
+          },
+          "pasti": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "momento",
+                "pasto_ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "momento": {
+                  "type": "string"
+                },
+                "pasto_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "opzioni": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "totale": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kcal": {
+                "type": "number"
+              },
+              "proteine_g": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "macronutrienti": [
+    {
+      "nome": "proteine",
+      "label": "Proteine",
+      "icona": "💪"
+    },
+    {
+      "nome": "carboidrati",
+      "label": "Carboidrati",
+      "icona": "🌾"
+    },
+    {
+      "nome": "grassi",
+      "label": "Grassi",
+      "icona": "🥑"
+    },
+    {
+      "nome": "fibre",
+      "label": "Fibre",
+      "icona": "🥬"
+    }
+  ]
+}

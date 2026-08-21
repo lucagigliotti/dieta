@@ -1,0 +1,900 @@
+{
+  "pasti": [
+    {
+      "id": "PAS0001",
+      "nome": "Colazione allenamento — yogurt granola uova",
+      "tempo_prep_min": 5,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0090",
+          "articolo_ref": "ART0002",
+          "quantita_g": 50
+        },
+        {
+          "prodotto_ref": "PRD0102",
+          "articolo_ref": "ART0003",
+          "quantita_g": 10
+        },
+        {
+          "prodotto_ref": "PRD0023",
+          "articolo_ref": "ART0004",
+          "quantita_g": 120
+        },
+        {
+          "prodotto_ref": "PRD0094",
+          "articolo_ref": "ART0005",
+          "quantita_g": 120
+        }
+      ],
+      "valori_totali": {
+        "kcal": 636,
+        "proteine": 38,
+        "carboidrati": 70,
+        "grassi": 22,
+        "fibre": 7
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0002",
+      "nome": "Spuntino mattina allenamento — fiocchi crackers BBmix",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0092",
+          "articolo_ref": "ART0007",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0083",
+          "articolo_ref": "ART0008",
+          "quantita_g": 30
+        },
+        {
+          "prodotto_ref": "PRD0104",
+          "articolo_ref": "ART0009",
+          "quantita_g": 30
+        }
+      ],
+      "valori_totali": {
+        "kcal": 458,
+        "proteine": 36,
+        "carboidrati": 30,
+        "grassi": 19,
+        "fibre": 4
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0003",
+      "nome": "Pranzo lunedì — riso merluzzo spinaci",
+      "tempo_prep_min": 15,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0073",
+          "articolo_ref": "ART0010",
+          "quantita_g": 100
+        },
+        {
+          "prodotto_ref": "PRD0072",
+          "articolo_ref": "ART0011",
+          "quantita_g": 250
+        },
+        {
+          "prodotto_ref": "PRD0032",
+          "articolo_ref": "ART0012",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0101",
+          "articolo_ref": "ART0013",
+          "quantita_g": 10
+        }
+      ],
+      "valori_totali": {
+        "kcal": 686,
+        "proteine": 57,
+        "carboidrati": 77,
+        "grassi": 16,
+        "fibre": 5
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0004",
+      "nome": "Pre-allenamento — yogurt mela",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0016",
+          "articolo_ref": "ART0014",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 168,
+        "proteine": 17,
+        "carboidrati": 27,
+        "grassi": 0,
+        "fibre": 4
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0005",
+      "nome": "Post-workout fisso — crema riso whey banana mandorle",
+      "tempo_prep_min": 5,
+      "note": "Pasto fisso post-allenamento per tutti i giorni di palestra",
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0082",
+          "articolo_ref": "ART0015",
+          "quantita_g": 70
+        },
+        {
+          "prodotto_ref": "PRD0103",
+          "articolo_ref": "ART0016",
+          "quantita_g": 40
+        },
+        {
+          "prodotto_ref": "PRD0023",
+          "articolo_ref": "ART0004",
+          "quantita_g": 80
+        },
+        {
+          "prodotto_ref": "PRD0027",
+          "articolo_ref": "ART0017",
+          "quantita_g": 10
+        }
+      ],
+      "valori_totali": {
+        "kcal": 521,
+        "proteine": 35,
+        "carboidrati": 82,
+        "grassi": 7,
+        "fibre": 4
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0006",
+      "nome": "Colazione riposo — yogurt granola kiwi uovo albumi",
+      "tempo_prep_min": 5,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0090",
+          "articolo_ref": "ART0002",
+          "quantita_g": 40
+        },
+        {
+          "prodotto_ref": "PRD0102",
+          "articolo_ref": "ART0003",
+          "quantita_g": 8
+        },
+        {
+          "prodotto_ref": "PRD0004",
+          "articolo_ref": "ART0018",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0094",
+          "articolo_ref": "ART0005",
+          "quantita_g": 60
+        },
+        {
+          "prodotto_ref": "PRD0095",
+          "articolo_ref": "ART0006",
+          "quantita_g": 60
+        }
+      ],
+      "valori_totali": {
+        "kcal": 513,
+        "proteine": 37,
+        "carboidrati": 58,
+        "grassi": 15,
+        "fibre": 8
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0007",
+      "nome": "Spuntino mattina riposo — fiocchi crackers",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0092",
+          "articolo_ref": "ART0007",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0083",
+          "articolo_ref": "ART0008",
+          "quantita_g": 30
+        }
+      ],
+      "valori_totali": {
+        "kcal": 289,
+        "proteine": 29,
+        "carboidrati": 24,
+        "grassi": 6,
+        "fibre": 2
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0008",
+      "nome": "Pranzo martedì — riso minestrone sgombro albumi",
+      "tempo_prep_min": 15,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0073",
+          "articolo_ref": "ART0010",
+          "quantita_g": 80
+        },
+        {
+          "prodotto_ref": "PRD0105",
+          "articolo_ref": "ART0019",
+          "quantita_g": 350
+        },
+        {
+          "prodotto_ref": "PRD0064",
+          "articolo_ref": "ART0020",
+          "quantita_g": 125
+        },
+        {
+          "prodotto_ref": "PRD0095",
+          "articolo_ref": "ART0006",
+          "quantita_g": 90
+        }
+      ],
+      "valori_totali": {
+        "kcal": 580,
+        "proteine": 50,
+        "carboidrati": 71,
+        "grassi": 8,
+        "fibre": 8
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0009",
+      "nome": "Spuntino pomeriggio — parmareggio fragole",
+      "tempo_prep_min": 1,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0093",
+          "articolo_ref": "ART0022",
+          "quantita_g": 20
+        },
+        {
+          "prodotto_ref": "PRD0001",
+          "articolo_ref": "ART0021",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 128,
+        "proteine": 7,
+        "carboidrati": 12,
+        "grassi": 4,
+        "fibre": 3
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0010",
+      "nome": "Cena — hamburger fagiolini olio piadina",
+      "tempo_prep_min": 15,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0097",
+          "articolo_ref": "ART0023",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0043",
+          "articolo_ref": "ART0024",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0101",
+          "articolo_ref": "ART0013",
+          "quantita_g": 10
+        },
+        {
+          "prodotto_ref": "PRD0087",
+          "articolo_ref": "ART0025",
+          "quantita_g": 65
+        }
+      ],
+      "valori_totali": {
+        "kcal": 608,
+        "proteine": 47,
+        "carboidrati": 41,
+        "grassi": 28,
+        "fibre": 9
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0011",
+      "nome": "Colazione pancake allenamento — pancake miele fragole uova",
+      "tempo_prep_min": 5,
+      "note": "Pancake da preparare in batch e scaldare dal congelatore",
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0089",
+          "articolo_ref": "ART0033",
+          "quantita_g": 100
+        },
+        {
+          "prodotto_ref": "PRD0102",
+          "articolo_ref": "ART0003",
+          "quantita_g": 10
+        },
+        {
+          "prodotto_ref": "PRD0001",
+          "articolo_ref": "ART0021",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0094",
+          "articolo_ref": "ART0005",
+          "quantita_g": 120
+        }
+      ],
+      "valori_totali": {
+        "kcal": 468,
+        "proteine": 28,
+        "carboidrati": 57,
+        "grassi": 18,
+        "fibre": 5
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0012",
+      "nome": "Pranzo mercoledì — riso pollo contorno albumi",
+      "tempo_prep_min": 15,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0073",
+          "articolo_ref": "ART0010",
+          "quantita_g": 100
+        },
+        {
+          "prodotto_ref": "PRD0096",
+          "articolo_ref": "ART0026",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0057",
+          "articolo_ref": "ART0027",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0101",
+          "articolo_ref": "ART0013",
+          "quantita_g": 10
+        },
+        {
+          "prodotto_ref": "PRD0095",
+          "articolo_ref": "ART0006",
+          "quantita_g": 90
+        }
+      ],
+      "valori_totali": {
+        "kcal": 748,
+        "proteine": 68,
+        "carboidrati": 78,
+        "grassi": 18,
+        "fibre": 6
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0013",
+      "nome": "Pre-allenamento mercoledì — yogurt banana",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0023",
+          "articolo_ref": "ART0004",
+          "quantita_g": 120
+        }
+      ],
+      "valori_totali": {
+        "kcal": 197,
+        "proteine": 18,
+        "carboidrati": 34,
+        "grassi": 0,
+        "fibre": 3
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0014",
+      "nome": "Colazione riposo pesca — yogurt granola pesca uovo albumi",
+      "tempo_prep_min": 5,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0090",
+          "articolo_ref": "ART0002",
+          "quantita_g": 40
+        },
+        {
+          "prodotto_ref": "PRD0102",
+          "articolo_ref": "ART0003",
+          "quantita_g": 8
+        },
+        {
+          "prodotto_ref": "PRD0008",
+          "articolo_ref": "ART0028",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0094",
+          "articolo_ref": "ART0005",
+          "quantita_g": 60
+        },
+        {
+          "prodotto_ref": "PRD0095",
+          "articolo_ref": "ART0006",
+          "quantita_g": 60
+        }
+      ],
+      "valori_totali": {
+        "kcal": 480,
+        "proteine": 36,
+        "carboidrati": 50,
+        "grassi": 15,
+        "fibre": 6
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0015",
+      "nome": "Spuntino mattina giovedì — fiocchi BBmix",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0092",
+          "articolo_ref": "ART0007",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0104",
+          "articolo_ref": "ART0009",
+          "quantita_g": 30
+        }
+      ],
+      "valori_totali": {
+        "kcal": 336,
+        "proteine": 33,
+        "carboidrati": 8,
+        "grassi": 17,
+        "fibre": 2
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0016",
+      "nome": "Pranzo giovedì — riso sgombro spinaci",
+      "tempo_prep_min": 15,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0073",
+          "articolo_ref": "ART0010",
+          "quantita_g": 70
+        },
+        {
+          "prodotto_ref": "PRD0064",
+          "articolo_ref": "ART0020",
+          "quantita_g": 125
+        },
+        {
+          "prodotto_ref": "PRD0032",
+          "articolo_ref": "ART0012",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0101",
+          "articolo_ref": "ART0013",
+          "quantita_g": 10
+        }
+      ],
+      "valori_totali": {
+        "kcal": 532,
+        "proteine": 41,
+        "carboidrati": 55,
+        "grassi": 15,
+        "fibre": 5
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0017",
+      "nome": "Spuntino pomeriggio — parmareggio mela",
+      "tempo_prep_min": 1,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0093",
+          "articolo_ref": "ART0022",
+          "quantita_g": 20
+        },
+        {
+          "prodotto_ref": "PRD0016",
+          "articolo_ref": "ART0014",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 158,
+        "proteine": 7,
+        "carboidrati": 21,
+        "grassi": 4,
+        "fibre": 4
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0018",
+      "nome": "Cena giovedì — pollo vellutata riso",
+      "tempo_prep_min": 20,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0096",
+          "articolo_ref": "ART0026",
+          "quantita_g": 207
+        },
+        {
+          "prodotto_ref": "PRD0106",
+          "articolo_ref": "ART0029",
+          "quantita_g": 350
+        },
+        {
+          "prodotto_ref": "PRD0073",
+          "articolo_ref": "ART0010",
+          "quantita_g": 83
+        }
+      ],
+      "valori_totali": {
+        "kcal": 676,
+        "proteine": 62,
+        "carboidrati": 80,
+        "grassi": 11,
+        "fibre": 12
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0019",
+      "nome": "Colazione pancake riposo — pancake miele fragole uovo albumi",
+      "tempo_prep_min": 5,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0089",
+          "articolo_ref": "ART0033",
+          "quantita_g": 100
+        },
+        {
+          "prodotto_ref": "PRD0102",
+          "articolo_ref": "ART0003",
+          "quantita_g": 10
+        },
+        {
+          "prodotto_ref": "PRD0001",
+          "articolo_ref": "ART0021",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0094",
+          "articolo_ref": "ART0005",
+          "quantita_g": 60
+        },
+        {
+          "prodotto_ref": "PRD0095",
+          "articolo_ref": "ART0006",
+          "quantita_g": 60
+        }
+      ],
+      "valori_totali": {
+        "kcal": 413,
+        "proteine": 27,
+        "carboidrati": 57,
+        "grassi": 12,
+        "fibre": 5
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0020",
+      "nome": "Spuntino mattina venerdì — fiocchi crackers 40g",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0092",
+          "articolo_ref": "ART0007",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0083",
+          "articolo_ref": "ART0008",
+          "quantita_g": 40
+        }
+      ],
+      "valori_totali": {
+        "kcal": 330,
+        "proteine": 30,
+        "carboidrati": 31,
+        "grassi": 7,
+        "fibre": 2
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0021",
+      "nome": "Pranzo venerdì — riso contorno sgombro",
+      "tempo_prep_min": 15,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0073",
+          "articolo_ref": "ART0010",
+          "quantita_g": 90
+        },
+        {
+          "prodotto_ref": "PRD0057",
+          "articolo_ref": "ART0027",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0064",
+          "articolo_ref": "ART0020",
+          "quantita_g": 125
+        }
+      ],
+      "valori_totali": {
+        "kcal": 497,
+        "proteine": 41,
+        "carboidrati": 70,
+        "grassi": 5,
+        "fibre": 6
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0022",
+      "nome": "Spuntino pomeriggio — parmareggio pesca",
+      "tempo_prep_min": 1,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0093",
+          "articolo_ref": "ART0022",
+          "quantita_g": 20
+        },
+        {
+          "prodotto_ref": "PRD0008",
+          "articolo_ref": "ART0028",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 139,
+        "proteine": 8,
+        "carboidrati": 15,
+        "grassi": 4,
+        "fibre": 2
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0023",
+      "nome": "Colazione sabato pre-allenamento — yogurt granola BBmix",
+      "tempo_prep_min": 3,
+      "note": "Colazione leggera pre-allenamento ore 6:00",
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0090",
+          "articolo_ref": "ART0002",
+          "quantita_g": 40
+        },
+        {
+          "prodotto_ref": "PRD0104",
+          "articolo_ref": "ART0009",
+          "quantita_g": 30
+        }
+      ],
+      "valori_totali": {
+        "kcal": 447,
+        "proteine": 28,
+        "carboidrati": 34,
+        "grassi": 21,
+        "fibre": 6
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0024",
+      "nome": "Spuntino sabato — BBmix mela",
+      "tempo_prep_min": 1,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0104",
+          "articolo_ref": "ART0009",
+          "quantita_g": 30
+        },
+        {
+          "prodotto_ref": "PRD0016",
+          "articolo_ref": "ART0014",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 248,
+        "proteine": 7,
+        "carboidrati": 27,
+        "grassi": 13,
+        "fibre": 6
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0025",
+      "nome": "Cena sabato — piadine ordinate",
+      "tempo_prep_min": 0,
+      "note": "Piadina integrale crudo stracchino rucola + crescione pomodoro mozzarella + Du Demon + Beck's",
+      "componenti": [],
+      "valori_totali": {
+        "kcal": 1405,
+        "proteine": 64,
+        "carboidrati": 111,
+        "grassi": 33,
+        "fibre": 6
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0026",
+      "nome": "Spuntino mattina domenica — fiocchi BBmix",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0092",
+          "articolo_ref": "ART0007",
+          "quantita_g": 200
+        },
+        {
+          "prodotto_ref": "PRD0104",
+          "articolo_ref": "ART0009",
+          "quantita_g": 30
+        }
+      ],
+      "valori_totali": {
+        "kcal": 336,
+        "proteine": 33,
+        "carboidrati": 8,
+        "grassi": 17,
+        "fibre": 2
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0027",
+      "nome": "Spuntino pomeriggio domenica — yogurt mela",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "articolo_ref": "ART0001",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0016",
+          "articolo_ref": "ART0014",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 168,
+        "proteine": 17,
+        "carboidrati": 27,
+        "grassi": 0,
+        "fibre": 4
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0028",
+      "nome": "Cena domenica — lenticchie vellutata spinaci",
+      "tempo_prep_min": 25,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0098",
+          "articolo_ref": "ART0030",
+          "quantita_g": 70
+        },
+        {
+          "prodotto_ref": "PRD0106",
+          "articolo_ref": "ART0029",
+          "quantita_g": 350
+        },
+        {
+          "prodotto_ref": "PRD0032",
+          "articolo_ref": "ART0012",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0101",
+          "articolo_ref": "ART0013",
+          "quantita_g": 10
+        }
+      ],
+      "valori_totali": {
+        "kcal": 509,
+        "proteine": 28,
+        "carboidrati": 53,
+        "grassi": 16,
+        "fibre": 25
+      },
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z"
+    }
+  ]
+}

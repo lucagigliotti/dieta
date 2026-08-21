@@ -1,0 +1,69 @@
+{
+  "categorie": [
+    {
+      "nome": "frutta",
+      "label": "Frutta",
+      "icona": "🍎"
+    },
+    {
+      "nome": "frutta_secca",
+      "label": "Frutta secca",
+      "icona": "🥜"
+    },
+    {
+      "nome": "verdura",
+      "label": "Verdura",
+      "icona": "🥦"
+    },
+    {
+      "nome": "pesce",
+      "label": "Pesce",
+      "icona": "🐟"
+    },
+    {
+      "nome": "cereali",
+      "label": "Cereali e tuberi",
+      "icona": "🌾"
+    },
+    {
+      "nome": "prodotti_da_forno",
+      "label": "Prodotti da forno",
+      "icona": "🍞"
+    },
+    {
+      "nome": "latticini",
+      "label": "Latticini",
+      "icona": "🥛"
+    },
+    {
+      "nome": "uova",
+      "label": "Uova",
+      "icona": "🥚"
+    },
+    {
+      "nome": "carne",
+      "label": "Carne",
+      "icona": "🍗"
+    },
+    {
+      "nome": "legumi",
+      "label": "Legumi",
+      "icona": "🫘"
+    },
+    {
+      "nome": "condimenti",
+      "label": "Condimenti",
+      "icona": "🫒"
+    },
+    {
+      "nome": "integratori",
+      "label": "Integratori",
+      "icona": "💊"
+    },
+    {
+      "nome": "piatti_pronti",
+      "label": "Piatti pronti",
+      "icona": "🥣"
+    }
+  ]
+}

@@ -1265,7 +1265,6 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
             </div>
             <div class="filt-footer">
               <button onclick="deselectAll('categoria')">Deseleziona tutto</button>
-              <button onclick="applyFilt('categoria')">Applica</button>
             </div>
           </div>
         </div>
@@ -1282,7 +1281,6 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
             </div>
             <div class="filt-footer">
               <button onclick="deselectAll('macro')">Deseleziona tutto</button>
-              <button onclick="applyFilt('macro')">Applica</button>
             </div>
           </div>
         </div>
@@ -1299,7 +1297,6 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
             </div>
             <div class="filt-footer">
               <button onclick="deselectAll('stagione')">Deseleziona tutto</button>
-              <button onclick="applyFilt('stagione')">Applica</button>
             </div>
           </div>
         </div>
@@ -1312,16 +1309,19 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
         </div>
       </div>
       <div class="filt-mid-row">
-        <span class="prod-count" id="prod-count"></span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="prod-count" id="prod-count"></span>
+          <button id="reset-filtri-btn" onclick="resetFiltri()" style="display:none;font-size:.72em;color:#e53e3e;background:none;border:none;cursor:pointer;font-weight:600;padding:0">✕ Reset filtri</button>
+        </div>
         <div class="filt-wrap" id="fw-raggrupp">
           <button class="filt-btn" id="fb-raggrupp" onclick="toggleDropdown('raggrupp')">
             Raggruppa: <strong id="raggrupp-label">Categoria</strong> ▾
           </button>
           <div class="filt-panel filt-panel-right" id="fp-raggrupp">
             <div class="filt-opts" id="fo-raggrupp">
-              <label class="rag-selected"><input type="radio" name="raggrupp" value="categoria" checked onchange="selectRaggrupp('categoria')"> Per categoria</label>
-              <label><input type="radio" name="raggrupp" value="macro" onchange="selectRaggrupp('macro')"> Per macro</label>
-              <label><input type="radio" name="raggrupp" value="nessuno" onchange="selectRaggrupp('nessuno')"> Nessuno</label>
+              <label class="rag-selected" data-val="categoria" onclick="selectRaggrupp('categoria')">🏷️ Per categoria</label>
+              <label data-val="macro" onclick="selectRaggrupp('macro')">💪 Per macro</label>
+              <label data-val="nessuno" onclick="selectRaggrupp('nessuno')">📋 Nessuno</label>
             </div>
           </div>
         </div>
@@ -1812,14 +1812,35 @@ function updateCount(id) {
   const btn = document.getElementById('fb-' + id);
   if (badge) { badge.textContent = checks.length; badge.classList.toggle('visible', checks.length > 0); }
   if (btn) btn.classList.toggle('active', checks.length > 0);
+  // Auto-apply
+  _filtSel[id] = checks.map(cb => cb.value);
+  aggiornaVistaProdotti();
 }
 function deselectAll(id) {
-  document.querySelectorAll('#fo-' + id + ' input').forEach(cb => cb.checked = false);
-  updateCount(id);
+  document.querySelectorAll('#fo-' + id + ' input[type=checkbox]').forEach(cb => cb.checked = false);
+  _filtSel[id] = [];
+  const badge = document.getElementById('fc-' + id);
+  const btn = document.getElementById('fb-' + id);
+  if (badge) { badge.textContent = '0'; badge.classList.remove('visible'); }
+  if (btn) btn.classList.remove('active');
+  aggiornaVistaProdotti();
 }
 function applyFilt(id) {
   _filtSel[id] = [...document.querySelectorAll('#fo-' + id + ' input:checked')].map(cb => cb.value);
   closeAllDropdowns();
+  aggiornaVistaProdotti();
+}
+function resetFiltri() {
+  ['categoria','macro','stagione'].forEach(id => {
+    document.querySelectorAll('#fo-' + id + ' input[type=checkbox]').forEach(cb => cb.checked = false);
+    _filtSel[id] = [];
+    const badge = document.getElementById('fc-' + id);
+    const btn = document.getElementById('fb-' + id);
+    if (badge) { badge.textContent = '0'; badge.classList.remove('visible'); }
+    if (btn) btn.classList.remove('active');
+  });
+  const toggle = document.getElementById('filtroNow');
+  if (toggle) toggle.checked = false;
   aggiornaVistaProdotti();
 }
 function selectRaggrupp(val) {
@@ -1828,82 +1849,97 @@ function selectRaggrupp(val) {
   const el = document.getElementById('raggrupp-label');
   if (el) el.textContent = labels[val];
   document.querySelectorAll('#fo-raggrupp label').forEach(l => {
-    l.classList.toggle('rag-selected', l.querySelector('input').value === val);
+    l.classList.toggle('rag-selected', l.dataset.val === val);
   });
   closeAllDropdowns();
-  aggiornaVistaProdotti();
+  const q = document.getElementById('stagSearch')?.value || '';
+  if (q.trim()) {
+    prodFiltra(q);
+  } else {
+    aggiornaVistaProdotti();
+  }
 }
 document.addEventListener('click', e => { if (!e.target.closest('.filt-wrap')) closeAllDropdowns(); });
 
-function renderGruppi(prodotti, groupKey, orderArr, infoObj) {
-  const gruppi = {};
-  prodotti.forEach(p => { const k = p[groupKey]; if (!gruppi[k]) gruppi[k] = []; gruppi[k].push(p); });
-  const leggenda = `<div class="stag-leggenda">
+function _leggenda() {
+  return `<div class="stag-leggenda">
     <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div>
     <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div>
     <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div>
     <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div>
     <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div>
   </div>`;
-  return orderArr.filter(k => gruppi[k]).map(k => {
-    const info = infoObj[k];
+}
+
+function renderProdotti(prodotti) {
+  if (!prodotti || prodotti.length === 0) return '<div class="no-results">Nessun prodotto trovato</div>';
+  if (_raggrupp === 'nessuno') {
+    return `<div class="stag-categoria"><div class="stag-products">${prodotti.map(p => renderChip(p)).join('')}</div></div>` + _leggenda();
+  }
+  const groupKey = _raggrupp === 'macro' ? 'macro' : 'categoria';
+  const infoObj  = _raggrupp === 'macro' ? MACRO_INFO : CAT_INFO;
+  const gruppi = {};
+  prodotti.forEach(p => {
+    const k = p[groupKey];
+    if (!gruppi[k]) gruppi[k] = [];
+    gruppi[k].push(p);
+  });
+  const chiavi = Object.keys(gruppi);
+  return chiavi.map(k => {
+    const info = infoObj[k] || {icon: '📦', label: k};
     return `<div class="stag-categoria">
       <div class="stag-cat-header"><span class="stag-cat-icon">${info.icon}</span><span class="stag-cat-title">${info.label}</span></div>
       <div class="stag-products">${gruppi[k].map(p => renderChip(p)).join('')}</div>
     </div>`;
-  }).join('') + leggenda;
+  }).join('') + _leggenda();
 }
 
-function aggiornaVistaProdotti() {
+function _applicaFiltri(prodotti) {
   const now = new Date().getMonth() + 1;
   const soloOra = document.getElementById('filtroNow')?.checked;
-  let prodotti = getProdFlat();
   if (_filtSel.stagione.length > 0) prodotti = prodotti.filter(p => p.stagioni.some(s => _filtSel.stagione.includes(s)));
   if (_filtSel.categoria.length > 0) prodotti = prodotti.filter(p => _filtSel.categoria.includes(p.categoria));
   if (_filtSel.macro.length > 0) prodotti = prodotti.filter(p => _filtSel.macro.includes(p.macro));
-  if (soloOra) prodotti = prodotti.filter(p => p.mesi.includes(now));
+  if (soloOra) prodotti = prodotti.filter(p => {
+    const nums = p.mesi.map(s => typeof s === 'string' ? MESI_NUM[s] : s);
+    return nums.includes(now);
+  });
+  return prodotti;
+}
+
+function aggiornaVistaProdotti() {
+  const prodotti = _applicaFiltri(getProdFlat());
   const countEl = document.getElementById('prod-count');
   if (countEl) countEl.textContent = prodotti.length + ' prodott' + (prodotti.length === 1 ? 'o' : 'i');
+  const hasFilters = _filtSel.categoria.length > 0 || _filtSel.macro.length > 0 || _filtSel.stagione.length > 0 || document.getElementById('filtroNow')?.checked;
+  const resetBtn = document.getElementById('reset-filtri-btn');
+  if (resetBtn) resetBtn.style.display = hasFilters ? 'inline' : 'none';
   const grid = document.getElementById('prod-grid');
-  if (!grid) return;
-  if (prodotti.length === 0) { grid.innerHTML = '<div class="no-results">Nessun prodotto trovato</div>'; return; }
-  if (_raggrupp === 'categoria') grid.innerHTML = renderGruppi(prodotti, 'categoria', CAT_ORDER, CAT_INFO);
-  else if (_raggrupp === 'macro') grid.innerHTML = renderGruppi(prodotti, 'macro', MACRO_ORDER, MACRO_INFO);
-  else grid.innerHTML = `<div class="stag-categoria"><div class="stag-products">${prodotti.map(p => renderChip(p)).join('')}</div></div>` + `<div class="stag-leggenda"><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div></div>`;
+  if (grid) grid.innerHTML = renderProdotti(prodotti);
 }
 
 function prodFiltra(q) {
   const bar = document.getElementById('stagSearchBar');
-  if(bar) bar.classList.toggle('has-text', q.length > 0);
+  if (bar) bar.classList.toggle('has-text', q.length > 0);
   const grid = document.getElementById('prod-grid');
   const results = document.getElementById('prod-search-results');
   if (!q.trim()) { prodClear(); return; }
-  if(grid) grid.style.display = 'none';
-  if(results) results.classList.add('active');
+  if (grid) grid.style.display = 'none';
+  if (results) results.classList.add('active');
   const qLow = q.toLowerCase();
-  let prodotti = getProdFlat().filter(p => p.nome.toLowerCase().includes(qLow));
-  const gruppi = {};
-  prodotti.forEach(p => { if (!gruppi[p.categoria]) gruppi[p.categoria] = []; gruppi[p.categoria].push(p); });
-  if(results) results.innerHTML = prodotti.length
-    ? ['frutta','verdura','pesce','carboidrati'].filter(cat => gruppi[cat]).map(cat => {
-        const info = CAT_INFO[cat];
-        return `<div class="search-group">
-          <div class="search-group-title">${info.icon} ${info.label}</div>
-          <div class="stag-products">${gruppi[cat].map(p => renderChip(p)).join('')}</div>
-        </div>`;
-      }).join('')
-    : '<div class="no-results">Nessun prodotto trovato</div>';
+  const trovati = _applicaFiltri(getProdFlat()).filter(p => p.nome.toLowerCase().includes(qLow));
+  if (results) results.innerHTML = renderProdotti(trovati);
 }
 
 function prodClear() {
   const el = document.getElementById('stagSearch');
-  if(el) el.value = '';
+  if (el) el.value = '';
   const bar = document.getElementById('stagSearchBar');
-  if(bar) bar.classList.remove('has-text');
+  if (bar) bar.classList.remove('has-text');
   const results = document.getElementById('prod-search-results');
-  if(results) results.classList.remove('active');
+  if (results) results.classList.remove('active');
   const grid = document.getElementById('prod-grid');
-  if(grid) grid.style.display = 'block';
+  if (grid) { grid.style.display = 'block'; aggiornaVistaProdotti(); }
 }
 
 function showProdDetail(pJson) {
@@ -1957,255 +1993,20 @@ function loadAutoDay() {
 // ── STAGIONALITÀ ─────────────────────────────────────────────────────────────
 const MESI_NOMI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 
-const STAGIONALE = {
-  primavera: {
-    label: '🌸 Primavera (Mar · Mag)',
-    prodotti: [
-      {nome:'Fragole', mesi:[4, 5, 6], categoria:'frutta', macro:'fibre'},
-      {nome:'Ciliegie', mesi:[5, 6, 7], categoria:'frutta', macro:'fibre'},
-      {nome:'Kiwi', mesi:[10, 11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Arance', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Limoni', mesi:[11, 12, 1, 2, 3, 4], categoria:'frutta', macro:'fibre'},
-      {nome:'Pompelmo', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Asparagi', mesi:[3, 4, 5], categoria:'verdura', macro:'fibre'},
-      {nome:'Piselli', mesi:[4, 5, 6], categoria:'verdura', macro:'fibre'},
-      {nome:'Fave', mesi:[3, 4, 5], categoria:'verdura', macro:'fibre'},
-      {nome:'Carciofi', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Spinaci', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Lattuga', mesi:[4, 5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Ravanelli', mesi:[3, 4, 5, 9, 10], categoria:'verdura', macro:'fibre'},
-      {nome:'Agretti', mesi:[3, 4, 5], categoria:'verdura', macro:'fibre'},
-      {nome:'Rucola', mesi:[4, 5, 6, 7, 8, 9, 10], categoria:'verdura', macro:'fibre'},
-      {nome:'Bietole', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Basilico', mesi:[5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sgombro', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Sardine', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Calamari', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Polpo', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Tonno', mesi:[5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Vongole', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
-      {nome:'Cozze', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
-      {nome:'Seppie', mesi:[2, 3, 4, 5, 9, 10, 11], categoria:'pesce', macro:'proteine'},
-      {nome:'Merluzzo', mesi:[9, 10, 11, 12, 1, 2, 3], categoria:'pesce', macro:'proteine'},
-      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-    ],
-  },
-  estate: {
-    label: '☀️ Estate (Giu · Ago)',
-    prodotti: [
-      {nome:'Fragole', mesi:[4, 5, 6], categoria:'frutta', macro:'fibre'},
-      {nome:'Ciliegie', mesi:[5, 6, 7], categoria:'frutta', macro:'fibre'},
-      {nome:'Albicocche', mesi:[6, 7], categoria:'frutta', macro:'fibre'},
-      {nome:'Lamponi', mesi:[6, 7, 8], categoria:'frutta', macro:'fibre'},
-      {nome:'Pesche', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Melone', mesi:[6, 7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Anguria', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Fichi', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
-      {nome:'More', mesi:[7, 8], categoria:'frutta', macro:'fibre'},
-      {nome:'Mirtilli', mesi:[7, 8], categoria:'frutta', macro:'fibre'},
-      {nome:'Prugne', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Uva', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
-      {nome:'Pere', mesi:[8, 9, 10, 11], categoria:'frutta', macro:'fibre'},
-      {nome:'Mandorle fresche', mesi:[8, 9], categoria:'frutta_secca', macro:'grassi'},
-      {nome:'Nocciole', mesi:[8, 9, 10], categoria:'frutta_secca', macro:'grassi'},
-      {nome:'Piselli', mesi:[4, 5, 6], categoria:'verdura', macro:'fibre'},
-      {nome:'Lattuga', mesi:[4, 5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Rucola', mesi:[4, 5, 6, 7, 8, 9, 10], categoria:'verdura', macro:'fibre'},
-      {nome:'Pomodori', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Zucchine', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Melanzane', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Peperoni', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Cetrioli', mesi:[6, 7, 8], categoria:'verdura', macro:'fibre'},
-      {nome:'Fagiolini', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Basilico', mesi:[5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Mais', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sgombro', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Sardine', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Calamari', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Polpo', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Tonno', mesi:[5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-    ],
-  },
-  autunno: {
-    label: '🍂 Autunno (Set · Nov)',
-    prodotti: [
-      {nome:'Kiwi', mesi:[10, 11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Arance', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Limoni', mesi:[11, 12, 1, 2, 3, 4], categoria:'frutta', macro:'fibre'},
-      {nome:'Pesche', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Melone', mesi:[6, 7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Anguria', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Fichi', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
-      {nome:'Prugne', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
-      {nome:'Uva', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
-      {nome:'Mele', mesi:[9, 10, 11, 12], categoria:'frutta', macro:'fibre'},
-      {nome:'Pere', mesi:[8, 9, 10, 11], categoria:'frutta', macro:'fibre'},
-      {nome:'Melograno', mesi:[9, 10, 11], categoria:'frutta', macro:'fibre'},
-      {nome:'Kaki', mesi:[10, 11, 12], categoria:'frutta', macro:'fibre'},
-      {nome:'Mandarini', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
-      {nome:'Pompelmo', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Clementine', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
-      {nome:'Mandorle fresche', mesi:[8, 9], categoria:'frutta_secca', macro:'grassi'},
-      {nome:'Noci', mesi:[9, 10, 11], categoria:'frutta_secca', macro:'grassi'},
-      {nome:'Nocciole', mesi:[8, 9, 10], categoria:'frutta_secca', macro:'grassi'},
-      {nome:'Carciofi', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Spinaci', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Lattuga', mesi:[4, 5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Ravanelli', mesi:[3, 4, 5, 9, 10], categoria:'verdura', macro:'fibre'},
-      {nome:'Rucola', mesi:[4, 5, 6, 7, 8, 9, 10], categoria:'verdura', macro:'fibre'},
-      {nome:'Bietole', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Pomodori', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Zucchine', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Melanzane', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Peperoni', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Fagiolini', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Basilico', mesi:[5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Mais', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
-      {nome:'Radicchio', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Zucca', mesi:[9, 10, 11, 12], categoria:'verdura', macro:'fibre'},
-      {nome:'Broccoli', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
-      {nome:'Cavolfiore', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
-      {nome:'Cavolo', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Funghi', mesi:[9, 10, 11], categoria:'verdura', macro:'fibre'},
-      {nome:'Porri', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Finocchi', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
-      {nome:'Cavolo nero', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Verza', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Cardi', mesi:[11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sgombro', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Sardine', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Calamari', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Polpo', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Tonno', mesi:[5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
-      {nome:'Vongole', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
-      {nome:'Cozze', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
-      {nome:'Seppie', mesi:[2, 3, 4, 5, 9, 10, 11], categoria:'pesce', macro:'proteine'},
-      {nome:'Merluzzo', mesi:[9, 10, 11, 12, 1, 2, 3], categoria:'pesce', macro:'proteine'},
-      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Patate dolci', mesi:[9, 10, 11, 12, 1, 2], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Castagne', mesi:[9, 10, 11], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-    ],
-  },
-  inverno: {
-    label: '❄️ Inverno (Dic · Feb)',
-    prodotti: [
-      {nome:'Kiwi', mesi:[10, 11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Arance', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Limoni', mesi:[11, 12, 1, 2, 3, 4], categoria:'frutta', macro:'fibre'},
-      {nome:'Mele', mesi:[9, 10, 11, 12], categoria:'frutta', macro:'fibre'},
-      {nome:'Kaki', mesi:[10, 11, 12], categoria:'frutta', macro:'fibre'},
-      {nome:'Mandarini', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
-      {nome:'Pompelmo', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
-      {nome:'Clementine', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
-      {nome:'Radicchio', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Zucca', mesi:[9, 10, 11, 12], categoria:'verdura', macro:'fibre'},
-      {nome:'Broccoli', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
-      {nome:'Cavolfiore', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
-      {nome:'Cavolo', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Porri', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Finocchi', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
-      {nome:'Cavolo nero', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Verza', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Cardi', mesi:[11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
-      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
-      {nome:'Vongole', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
-      {nome:'Cozze', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
-      {nome:'Seppie', mesi:[2, 3, 4, 5, 9, 10, 11], categoria:'pesce', macro:'proteine'},
-      {nome:'Merluzzo', mesi:[9, 10, 11, 12, 1, 2, 3], categoria:'pesce', macro:'proteine'},
-      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Patate dolci', mesi:[9, 10, 11, 12, 1, 2], categoria:'cereali', macro:'carboidrati'},
-      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
-    ],
-  },
-};
+const STAGIONALE = {"primavera": {"label": "🌸 Primavera (Mar · Mag)", "prodotti": [{"nome": "Fragole", "mesi": ["apr", "mag", "giu"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Ciliegie", "mesi": ["mag", "giu", "lug"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Kiwi", "mesi": ["ott", "nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Arance", "mesi": ["nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Limoni", "mesi": ["nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pompelmo", "mesi": ["nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Banana", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mandorle", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Asparagi", "mesi": ["mar", "apr", "mag"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Piselli", "mesi": ["apr", "mag", "giu"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Fave", "mesi": ["mar", "apr", "mag"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Carciofi", "mesi": ["mar", "apr", "mag", "set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Spinaci", "mesi": ["mar", "apr", "mag", "set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Lattuga", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Ravanelli", "mesi": ["mar", "apr", "mag", "set", "ott"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Agretti", "mesi": ["mar", "apr", "mag"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Rucola", "mesi": ["apr", "mag", "giu", "lug", "ago", "set", "ott"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Bietole", "mesi": ["mar", "apr", "mag", "set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Contorno misto", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Orata", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Trota", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Gamberi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sogliola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Salmone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sgombro", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sardine", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Calamari", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Polpo", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Tonno", "mesi": ["mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Vongole", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Cozze", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Seppie", "mesi": ["feb", "mar", "apr", "mag", "set", "ott", "nov"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Merluzzo", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Riso basmati integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Pasta integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Farro perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Orzo perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Quinoa", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Couscous integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Patate", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crema di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crackers integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Gallette di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pane integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Toast integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Piadina integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Fette biscottate integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pancake", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Granola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Yogurt greco", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Fiocchi di latte", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Formaggio stagionato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Uova intere", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Albumi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Petto di pollo", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Hamburger di vitello", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Lenticchie", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Ceci", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Fagioli", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Olio EVO", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "grassi"}, {"nome": "Miele", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "carboidrati"}, {"nome": "Proteine whey", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "proteine"}, {"nome": "Mix proteico frutta secca", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "grassi"}, {"nome": "Minestrone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "piatti_pronti", "macro": "fibre"}]}, "estate": {"label": "☀️ Estate (Giu · Ago)", "prodotti": [{"nome": "Fragole", "mesi": ["apr", "mag", "giu"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Ciliegie", "mesi": ["mag", "giu", "lug"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Albicocche", "mesi": ["giu", "lug"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Lamponi", "mesi": ["giu", "lug", "ago"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pesche", "mesi": ["lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Melone", "mesi": ["giu", "lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Anguria", "mesi": ["lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Fichi", "mesi": ["ago", "set", "ott"], "categoria": "frutta", "macro": "fibre"}, {"nome": "More", "mesi": ["lug", "ago"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mirtilli", "mesi": ["lug", "ago"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Prugne", "mesi": ["lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Uva", "mesi": ["ago", "set", "ott"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pere", "mesi": ["ago", "set", "ott", "nov"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Banana", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mandorle fresche", "mesi": ["ago", "set"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Nocciole", "mesi": ["ago", "set", "ott"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Mandorle", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Piselli", "mesi": ["apr", "mag", "giu"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Lattuga", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Rucola", "mesi": ["apr", "mag", "giu", "lug", "ago", "set", "ott"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Pomodori", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Zucchine", "mesi": ["giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Melanzane", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Peperoni", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cetrioli", "mesi": ["giu", "lug", "ago"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Fagiolini", "mesi": ["giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Mais", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Contorno misto", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Orata", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Trota", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Gamberi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sogliola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Salmone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sgombro", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sardine", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Calamari", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Polpo", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Tonno", "mesi": ["mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Riso basmati integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Pasta integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Farro perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Orzo perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Quinoa", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Couscous integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Patate", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crema di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crackers integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Gallette di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pane integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Toast integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Piadina integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Fette biscottate integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pancake", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Granola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Yogurt greco", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Fiocchi di latte", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Formaggio stagionato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Uova intere", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Albumi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Petto di pollo", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Hamburger di vitello", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Lenticchie", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Ceci", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Fagioli", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Olio EVO", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "grassi"}, {"nome": "Miele", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "carboidrati"}, {"nome": "Proteine whey", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "proteine"}, {"nome": "Mix proteico frutta secca", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "grassi"}, {"nome": "Minestrone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "piatti_pronti", "macro": "fibre"}]}, "autunno": {"label": "🍂 Autunno (Set · Nov)", "prodotti": [{"nome": "Kiwi", "mesi": ["ott", "nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Arance", "mesi": ["nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Limoni", "mesi": ["nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pesche", "mesi": ["lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Melone", "mesi": ["giu", "lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Anguria", "mesi": ["lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Fichi", "mesi": ["ago", "set", "ott"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Prugne", "mesi": ["lug", "ago", "set"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Uva", "mesi": ["ago", "set", "ott"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mele", "mesi": ["set", "ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pere", "mesi": ["ago", "set", "ott", "nov"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Melograno", "mesi": ["set", "ott", "nov"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Kaki", "mesi": ["ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mandarini", "mesi": ["ott", "nov", "dic", "gen"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pompelmo", "mesi": ["nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Clementine", "mesi": ["ott", "nov", "dic", "gen"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Banana", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mandorle fresche", "mesi": ["ago", "set"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Noci", "mesi": ["set", "ott", "nov"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Nocciole", "mesi": ["ago", "set", "ott"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Mandorle", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Carciofi", "mesi": ["mar", "apr", "mag", "set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Spinaci", "mesi": ["mar", "apr", "mag", "set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Lattuga", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Ravanelli", "mesi": ["mar", "apr", "mag", "set", "ott"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Rucola", "mesi": ["apr", "mag", "giu", "lug", "ago", "set", "ott"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Bietole", "mesi": ["mar", "apr", "mag", "set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Pomodori", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Zucchine", "mesi": ["giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Melanzane", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Peperoni", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Fagiolini", "mesi": ["giu", "lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Mais", "mesi": ["lug", "ago", "set"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Radicchio", "mesi": ["set", "ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Zucca", "mesi": ["set", "ott", "nov", "dic"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Broccoli", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cavolfiore", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cavolo", "mesi": ["ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Funghi", "mesi": ["set", "ott", "nov"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Porri", "mesi": ["set", "ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Finocchi", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cavolo nero", "mesi": ["ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Verza", "mesi": ["ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cardi", "mesi": ["nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Contorno misto", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Orata", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Trota", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Gamberi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sogliola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Salmone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sgombro", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sardine", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Calamari", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Polpo", "mesi": ["apr", "mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Tonno", "mesi": ["mag", "giu", "lug", "ago", "set"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Vongole", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Cozze", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Seppie", "mesi": ["feb", "mar", "apr", "mag", "set", "ott", "nov"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Merluzzo", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Riso basmati integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Pasta integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Farro perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Orzo perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Quinoa", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Couscous integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Patate", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Patate dolci", "mesi": ["set", "ott", "nov", "dic", "gen", "feb"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Castagne", "mesi": ["set", "ott", "nov"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crema di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crackers integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Gallette di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pane integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Toast integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Piadina integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Fette biscottate integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pancake", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Granola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Yogurt greco", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Fiocchi di latte", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Formaggio stagionato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Uova intere", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Albumi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Petto di pollo", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Hamburger di vitello", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Lenticchie", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Ceci", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Fagioli", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Olio EVO", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "grassi"}, {"nome": "Miele", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "carboidrati"}, {"nome": "Proteine whey", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "proteine"}, {"nome": "Mix proteico frutta secca", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "grassi"}, {"nome": "Minestrone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "piatti_pronti", "macro": "fibre"}, {"nome": "Vellutata zucca e lenticchie", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "piatti_pronti", "macro": "fibre"}]}, "inverno": {"label": "❄️ Inverno (Dic · Feb)", "prodotti": [{"nome": "Kiwi", "mesi": ["ott", "nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Arance", "mesi": ["nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Limoni", "mesi": ["nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mele", "mesi": ["set", "ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Kaki", "mesi": ["ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mandarini", "mesi": ["ott", "nov", "dic", "gen"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Pompelmo", "mesi": ["nov", "dic", "gen", "feb", "mar"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Clementine", "mesi": ["ott", "nov", "dic", "gen"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Banana", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta", "macro": "fibre"}, {"nome": "Mandorle", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "frutta_secca", "macro": "grassi"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Radicchio", "mesi": ["set", "ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Zucca", "mesi": ["set", "ott", "nov", "dic"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Broccoli", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cavolfiore", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cavolo", "mesi": ["ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Porri", "mesi": ["set", "ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Finocchi", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cavolo nero", "mesi": ["ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Verza", "mesi": ["ott", "nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Cardi", "mesi": ["nov", "dic", "gen", "feb"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Contorno misto", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "verdura", "macro": "fibre"}, {"nome": "Branzino", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Orata", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Trota", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Gamberi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Sogliola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Salmone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Vongole", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Cozze", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar", "apr"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Seppie", "mesi": ["feb", "mar", "apr", "mag", "set", "ott", "nov"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Merluzzo", "mesi": ["set", "ott", "nov", "dic", "gen", "feb", "mar"], "categoria": "pesce", "macro": "proteine"}, {"nome": "Riso basmati integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Pasta integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Farro perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Orzo perlato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Quinoa", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Couscous integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Patate", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Patate dolci", "mesi": ["set", "ott", "nov", "dic", "gen", "feb"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crema di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "cereali", "macro": "carboidrati"}, {"nome": "Crackers integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Gallette di riso", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pane integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Toast integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Piadina integrale", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Fette biscottate integrali", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Pancake", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Granola", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "prodotti_da_forno", "macro": "carboidrati"}, {"nome": "Yogurt greco", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Fiocchi di latte", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Formaggio stagionato", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "latticini", "macro": "proteine"}, {"nome": "Uova intere", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Albumi", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "uova", "macro": "proteine"}, {"nome": "Petto di pollo", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Hamburger di vitello", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "carne", "macro": "proteine"}, {"nome": "Lenticchie", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Ceci", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Fagioli", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "legumi", "macro": "proteine"}, {"nome": "Olio EVO", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "grassi"}, {"nome": "Miele", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "condimenti", "macro": "carboidrati"}, {"nome": "Proteine whey", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "proteine"}, {"nome": "Mix proteico frutta secca", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "integratori", "macro": "grassi"}, {"nome": "Minestrone", "mesi": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], "categoria": "piatti_pronti", "macro": "fibre"}, {"nome": "Vellutata zucca e lenticchie", "mesi": ["set", "ott", "nov", "dic", "gen"], "categoria": "piatti_pronti", "macro": "fibre"}]}};
+const CAT_INFO = {"frutta": {"icon": "🍎", "label": "Frutta"}, "frutta_secca": {"icon": "🥜", "label": "Frutta secca"}, "verdura": {"icon": "🥦", "label": "Verdura"}, "pesce": {"icon": "🐟", "label": "Pesce"}, "cereali": {"icon": "🌾", "label": "Cereali e tuberi"}, "prodotti_da_forno": {"icon": "🍞", "label": "Prodotti da forno"}, "latticini": {"icon": "🥛", "label": "Latticini"}, "uova": {"icon": "🥚", "label": "Uova"}, "carne": {"icon": "🍗", "label": "Carne"}, "legumi": {"icon": "🫘", "label": "Legumi"}, "condimenti": {"icon": "🫒", "label": "Condimenti"}, "integratori": {"icon": "💊", "label": "Integratori"}, "piatti_pronti": {"icon": "🥣", "label": "Piatti pronti"}};
+const MACRO_INFO = {"proteine": {"icon": "💪", "label": "Proteine"}, "carboidrati": {"icon": "🌾", "label": "Carboidrati"}, "grassi": {"icon": "🥑", "label": "Grassi"}, "fibre": {"icon": "🥬", "label": "Fibre"}};
+const CAT_ORDER = ["frutta", "frutta_secca", "verdura", "pesce", "cereali", "prodotti_da_forno", "latticini", "uova", "carne", "legumi", "condimenti", "integratori", "piatti_pronti"];
+const MACRO_ORDER = ["proteine", "carboidrati", "grassi", "fibre"];
+const DIFFICOLTA_RULES = [{"nome": "verde", "min": 0, "max": 5}, {"nome": "giallo", "min": 6, "max": 20}, {"nome": "arancio", "min": 21, "max": 40}, {"nome": "rosso", "min": 41, "max": null}];
+const MESI_ABBR = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const MESI_NUM = {gen:1,feb:2,mar:3,apr:4,mag:5,giu:6,lug:7,ago:8,set:9,ott:10,nov:11,dic:12};
 
-const CAT_INFO = {
-  frutta:           { icon: '🍎', label: 'Frutta' },
-  frutta_secca:     { icon: '🥜', label: 'Frutta secca' },
-  verdura:          { icon: '🥦', label: 'Verdura' },
-  pesce:            { icon: '🐟', label: 'Pesce' },
-  cereali:          { icon: '🌾', label: 'Cereali e tuberi' },
-  prodotti_da_forno:{ icon: '🍞', label: 'Prodotti da forno' },
-};
-const MACRO_INFO = {
-  proteine:    { icon: '💪', label: 'Proteine' },
-  carboidrati: { icon: '🌾', label: 'Carboidrati' },
-  grassi:      { icon: '🥑', label: 'Grassi' },
-  fibre:       { icon: '🥬', label: 'Fibre' },
-};
-const CAT_ORDER = ['frutta','frutta_secca','verdura','pesce','cereali','prodotti_da_forno'];
-const MACRO_ORDER = ['proteine','carboidrati','grassi','fibre'];
+
+
+
+
+
 
 
 
@@ -2218,19 +2019,24 @@ function getStagioneCorrente() {
 }
 
 function chipClass(mesi) {
-  if (mesi.length === 12) return 'tutto-anno';
+  if (!mesi || mesi.length === 12) return 'tutto-anno';
   const m = new Date().getMonth() + 1;
-  if (!mesi.includes(m)) return 'fuori-stagione';
-  const idx = mesi.indexOf(m);
+  const nums = mesi.map(s => typeof s === 'string' ? MESI_NUM[s] : s);
+  if (!nums.includes(m)) return 'fuori-stagione';
+  const idx = nums.indexOf(m);
   if (idx === 0) return 'inizio-stagione';
-  if (idx === mesi.length - 1) return 'fine-stagione';
+  if (idx === nums.length - 1) return 'fine-stagione';
   return 'in-stagione';
 }
 
 function mesiStr(mesi) {
-  if (mesi.length === 0 || mesi.length === 12) return '';
-  const primo = MESI_NOMI[mesi[0]-1];
-  const ultimo = MESI_NOMI[mesi[mesi.length-1]-1];
+  if (!mesi || mesi.length === 0 || mesi.length === 12) return '';
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  if (typeof mesi[0] === 'string') {
+    const primo = cap(mesi[0]), ultimo = cap(mesi[mesi.length-1]);
+    return primo === ultimo ? primo : `${primo} · ${ultimo}`;
+  }
+  const primo = MESI_NOMI[mesi[0]-1], ultimo = MESI_NOMI[mesi[mesi.length-1]-1];
   return primo === ultimo ? primo : `${primo} · ${ultimo}`;
 }
 

@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Prodotto",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "categoria",
+    "macro",
+    "mesi",
+    "tipo",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PRD[0-9]{4}$"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "macro": {
+      "type": "string",
+      "enum": [
+        "proteine",
+        "carboidrati",
+        "grassi",
+        "fibre"
+      ]
+    },
+    "mesi": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "gen",
+          "feb",
+          "mar",
+          "apr",
+          "mag",
+          "giu",
+          "lug",
+          "ago",
+          "set",
+          "ott",
+          "nov",
+          "dic"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "tipo": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "acquistabile",
+          "preparabile"
+        ]
+      },
+      "minItems": 1
+    },
+    "articoli_collegati": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ART[0-9]{4}$"
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

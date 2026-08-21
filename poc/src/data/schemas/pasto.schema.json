@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Pasto",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "tempo_prep_min",
+    "componenti",
+    "valori_totali",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PAS[0-9]{4}$"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "tempo_prep_min": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "componenti": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "prodotto_ref",
+          "quantita_g"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "prodotto_ref": {
+            "type": "string",
+            "pattern": "^PRD[0-9]{4}$"
+          },
+          "articolo_ref": {
+            "type": "string",
+            "pattern": "^ART[0-9]{4}$"
+          },
+          "quantita_g": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "valori_totali": {
+      "type": "object",
+      "required": [
+        "kcal",
+        "proteine",
+        "carboidrati",
+        "grassi",
+        "fibre"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kcal": {
+          "type": "number"
+        },
+        "proteine": {
+          "type": "number"
+        },
+        "carboidrati": {
+          "type": "number"
+        },
+        "grassi": {
+          "type": "number"
+        },
+        "fibre": {
+          "type": "number"
+        }
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

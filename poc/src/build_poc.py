@@ -250,6 +250,79 @@ dom_pasti='\n'.join([
 ])
 panel_dom=day_panel(6,'Domenica','riposo','🔵 Riposo','2073','155g','216g','62g',Y,Y,Y,G,dom_pasti)
 
+import json as _json, os as _os
+
+def _load_data():
+    base = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'data')
+    def jload(p): return _json.load(open(p, encoding='utf-8'))
+    return {
+        'prodotti':    jload(f'{base}/prodotti.json')['prodotti'],
+        'articoli':    jload(f'{base}/articoli.json')['articoli'],
+        'pasti':       jload(f'{base}/pasti.json')['pasti'],
+        'piani':       jload(f'{base}/piani.json')['piani'],
+        'categorie':   jload(f'{base}/domini/categorie.json')['categorie'],
+        'macro':       jload(f'{base}/domini/macronutrienti.json')['macronutrienti'],
+        'stagioni':    jload(f'{base}/domini/stagioni.json')['stagioni'],
+        'difficolta':  jload(f'{base}/domini/difficolta.json')['difficolta'],
+        'momenti':     jload(f'{base}/domini/momenti_pasto.json')['momenti_pasto'],
+    }
+
+def _validate(data):
+    try:
+        import jsonschema
+        base = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'data/schemas')
+        def jload(p): return _json.load(open(p, encoding='utf-8'))
+        pairs = [('prodotti','prodotto.schema.json'),('articoli','articolo.schema.json'),
+                 ('pasti','pasto.schema.json')]
+        for key, sf in pairs:
+            schema = jload(f'{base}/{sf}')
+            for item in data[key]:
+                jsonschema.validate(item, schema)
+        print("✅ Validazione schema OK")
+    except ImportError:
+        print("⚠️  jsonschema non installato — pip install jsonschema --break-system-packages")
+    except Exception as e:
+        print(f"❌ Errore validazione: {e}")
+
+def _gen_stagionale(prodotti, stagioni):
+    season_months = {s['nome']: set(s['mesi']) for s in stagioni}
+    season_labels = {
+        'primavera': '🌸 Primavera (Mar · Mag)',
+        'estate':    '☀️ Estate (Giu · Ago)',
+        'autunno':   '🍂 Autunno (Set · Nov)',
+        'inverno':   '❄️ Inverno (Dic · Feb)',
+    }
+    result = {}
+    for stagione in ['primavera','estate','autunno','inverno']:
+        months = season_months[stagione]
+        prods = [{'nome':p['nome'],'mesi':p['mesi'],'categoria':p['categoria'],'macro':p['macro']}
+                 for p in prodotti if set(p['mesi']) & months]
+        result[stagione] = {'label': season_labels[stagione], 'prodotti': prods}
+    return result
+
+def _gen_js_constants(data):
+    stagionale = _gen_stagionale(data['prodotti'], data['stagioni'])
+    cat_info   = {c['nome']: {'icon': c['icona'], 'label': c['label']} for c in data['categorie']}
+    macro_info = {m['nome']: {'icon': m['icona'], 'label': m['label']} for m in data['macro']}
+    cat_order  = [c['nome'] for c in data['categorie']]
+    macro_order= [m['nome'] for m in data['macro']]
+    diff_rules = [{'nome':d['nome'],'min':d['tempo_min'],'max':d['tempo_max']} for d in data['difficolta']]
+    return (
+        f"const STAGIONALE = {_json.dumps(stagionale, ensure_ascii=False)};\n"
+        f"const CAT_INFO = {_json.dumps(cat_info, ensure_ascii=False)};\n"
+        f"const MACRO_INFO = {_json.dumps(macro_info, ensure_ascii=False)};\n"
+        f"const CAT_ORDER = {_json.dumps(cat_order)};\n"
+        f"const MACRO_ORDER = {_json.dumps(macro_order)};\n"
+        f"const DIFFICOLTA_RULES = {_json.dumps(diff_rules)};\n"
+        f"const MESI_ABBR = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];\n"
+        f"const MESI_NUM = {{gen:1,feb:2,mar:3,apr:4,mag:5,giu:6,lug:7,ago:8,set:9,ott:10,nov:11,dic:12}};\n"
+        f""
+    )
+
+_DATA = _load_data()
+_validate(_DATA)
+_JS_CONSTANTS = _gen_js_constants(_DATA)
+
 HTML = f'''<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -258,13 +331,21 @@ HTML = f'''<!DOCTYPE html>
 <title>Piano Dieta — Estate</title>
 <style>
 * {{ box-sizing: border-box; margin: 0; padding: 0 }}
-body {{ font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #2d3748; padding: 16px; max-width: 480px; margin: 0 auto }}
+body {{ font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #2d3748; padding: 16px 16px 80px 16px; max-width: 480px; margin: 0 auto }}
+/* BOTTOM NAV */
+.bottom-nav {{ position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 100; max-width: 480px; margin: 0 auto }}
+.nav-item {{ display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 16px; border: none; background: none; cursor: pointer; color: #a0aec0; transition: color .2s }}
+.nav-item.active {{ color: #3182ce }}
+.nav-item .nav-icon {{ font-size: 1.3em }}
+.nav-item .nav-label {{ font-size: .62em; font-weight: 600 }}
+/* PAGINE */
+.page {{ display: none }}
+.page.active {{ display: block }}
 h1 {{ text-align: center; font-size: 1.3em; color: #1a202c; margin-bottom: 2px }}
 .stagione-badge {{ text-align: center; margin-bottom: 18px }}
 .stagione-chip {{ display: inline-block; background: linear-gradient(135deg,#f6ad55,#f6e05e); color: #744210; padding: 4px 14px; border-radius: 20px; font-size: .78em; font-weight: 700 }}
 .section-title {{ font-size: .75em; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px }}
-.settings-btn {{ position: fixed; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: white; border: none; font-size: 1.2em; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 100; display: flex; align-items: center; justify-content: center; transition: transform .3s }}
-.settings-btn:hover {{ transform: rotate(30deg) }}
+
 .settings-overlay {{ display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 200 }}
 .settings-overlay.open {{ display: block }}
 .settings-panel {{ position: fixed; top: 0; right: -100%; width: min(340px,90vw); height: 100%; background: white; z-index: 201; transition: right .3s; overflow-y: auto; padding: 20px }}
@@ -360,36 +441,172 @@ h1 {{ text-align: center; font-size: 1.3em; color: #1a202c; margin-bottom: 2px }
 .ripristina-btn.visible {{ display: block }}
 .legend-row {{ display: flex; justify-content: center; gap: 16px; font-size: .75em; color: #718096; margin: 16px 0 }}
 .bottom-note {{ font-size: .72em; color: #a0aec0; text-align: center; padding-bottom: 20px }}
+/* MODAL */
+.modal-overlay {{ display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 300; align-items: center; justify-content: center; padding: 24px }}
+.modal-overlay.open {{ display: flex }}
+.modal-box {{ background: white; border-radius: 16px; padding: 24px; width: 100%; max-width: 320px }}
+.modal-title {{ font-size: 1em; font-weight: 700; margin-bottom: 10px }}
+.modal-msg {{ font-size: .85em; color: #4a5568; line-height: 1.5; margin-bottom: 20px }}
+.modal-close {{ position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.3em; color: #a0aec0; cursor: pointer }}
+.modal-box {{ position: relative }}
+.modal-actions {{ display: flex; justify-content: space-between; gap: 10px }}
+.modal-btn {{ flex: 1; padding: 10px; border-radius: 10px; border: none; font-size: .88em; font-weight: 600; cursor: pointer }}
+.modal-btn.cancel {{ background: #f0f4f8; color: #4a5568 }}
+.modal-btn.confirm {{ background: #e53e3e; color: white }}
+/* SALVA BTN in fondo sotto-pagina */
+.subpage-save-bar {{ padding: 16px; border-top: 1px solid #e2e8f0; margin-top: 8px }}
+/* STAGIONALITÀ */
+.stag-search-bar {{ position: relative; margin-bottom: 14px }}
+.stag-search-bar input {{ width: 100%; padding: 10px 14px 10px 38px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: .88em; background: white; outline: none; transition: border .2s }}
+.stag-search-bar input:focus {{ border-color: #3182ce }}
+.stag-search-bar .search-icon {{ position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #a0aec0; font-size: 1em }}
+.stag-search-bar .clear-btn {{ position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #a0aec0; cursor: pointer; font-size: 1em; display: none }}
+.stag-search-bar.has-text .clear-btn {{ display: block }}
+.stag-tabs {{ display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 2px }}
+.stag-tab {{ padding: 7px 14px; border: none; border-radius: 20px; cursor: pointer; font-size: .82em; font-weight: 600; background: white; color: #718096; box-shadow: 0 1px 4px rgba(0,0,0,.08); white-space: nowrap; transition: all .2s }}
+.stag-tab.active {{ color: white }}
+.stag-tab.primavera.active {{ background: linear-gradient(135deg,#68d391,#38a169) }}
+.stag-tab.estate.active {{ background: linear-gradient(135deg,#f6ad55,#dd6b20) }}
+.stag-tab.autunno.active {{ background: linear-gradient(135deg,#fc8181,#c53030) }}
+.stag-tab.inverno.active {{ background: linear-gradient(135deg,#63b3ed,#2b6cb0) }}
+.stag-season {{ display: none }}
+.stag-season.active {{ display: block }}
+.stag-categoria {{ margin-bottom: 16px }}
+.stag-cat-header {{ display: flex; align-items: center; gap: 8px; margin-bottom: 10px }}
+.stag-cat-icon {{ font-size: 1.1em }}
+.stag-cat-title {{ font-size: .78em; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .06em }}
+.stag-products {{ display: flex; flex-wrap: wrap; gap: 8px }}
+.stag-chip-wrap {{ display: inline-flex }}
+.stag-chip {{ border-radius: 20px; padding: 5px 12px 4px; font-size: .82em; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1.5px solid #e2e8f0; background: white; color: #2d3748; display: flex; flex-direction: column; align-items: center; gap: 1px }}
+.stag-chip.in-stagione {{ background: #c6f6d5; border-color: #38a169; color: #276749 }}
+.stag-chip.inizio-stagione {{ background: #fefcbf; border-color: #d69e2e; color: #744210 }}
+.stag-chip.fine-stagione {{ background: #feebc8; border-color: #dd6b20; color: #7b341e }}
+.stag-chip.fuori-stagione {{ background: #f7fafc; border-color: #cbd5e0; color: #a0aec0 }}
+.stag-chip.tutto-anno {{ background: #ebf8ff; border-color: #63b3ed; color: #2c5282 }}
+.stag-chip-nome {{ font-weight: 500 }}
+.stag-chip-mesi {{ font-size: .68em; opacity: .75 }}
+.stag-leggenda {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding: 10px 0 }}
+.stag-leg-item {{ display: flex; align-items: center; gap: 5px; font-size: .72em; color: #718096 }}
+.stag-leg-dot {{ width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0 }}
+.stag-nota {{ font-size: .7em; color: #a0aec0; text-align: center; margin-top: 8px; font-style: italic }}
+/* SECONDARY TABS */
+.sec-tabs {{ display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px }}
+.sec-tab {{ flex: 1; padding: 10px 6px; text-align: center; border: none; background: none; font-size: .82em; font-weight: 600; color: #a0aec0; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .2s }}
+.sec-tab.active {{ color: #3182ce; border-bottom-color: #3182ce }}
+.sec-content {{ display: none }}
+.sec-content.active {{ display: block }}
+/* FILTRI DROPDOWN */
+.filt-row {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; position: relative; z-index: 10 }}
+.filt-wrap {{ position: relative }}
+.filt-btn {{ display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 20px; border: 1.5px solid #e2e8f0; background: white; font-size: .78em; font-weight: 600; color: #718096; cursor: pointer; white-space: nowrap }}
+.filt-btn.active {{ border-color: #3182ce; background: #ebf8ff; color: #2b6cb0 }}
+.filt-count {{ background: #3182ce; color: white; border-radius: 10px; padding: 1px 6px; font-size: .72em; display: none }}
+.filt-count.visible {{ display: inline }}
+.filt-panel {{ display: none; position: absolute; top: calc(100% + 6px); left: 0; width: 210px; background: white; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.12); z-index: 50; overflow: hidden }}
+.filt-panel.open {{ display: block }}
+.filt-panel-right {{ left: auto; right: 0; width: 180px }}
+.filt-search-wrap {{ padding: 8px 10px; border-bottom: 1px solid #f0f4f8 }}
+.filt-search-wrap input {{ width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 10px; font-size: .78em; outline: none; box-sizing: border-box }}
+.filt-opts {{ max-height: 200px; overflow-y: auto }}
+.filt-opts label {{ display: flex; align-items: center; gap: 10px; padding: 9px 12px; font-size: .82em; cursor: pointer; border-bottom: 1px solid #f7fafc }}
+.filt-opts label:last-child {{ border-bottom: none }}
+.filt-opts label:hover {{ background: #f7fafc }}
+.filt-opts label.rag-selected {{ background: #ebf8ff; color: #2b6cb0; font-weight: 600 }}
+.filt-footer {{ padding: 8px 12px; border-top: 1px solid #f0f4f8; display: flex; justify-content: space-between }}
+.filt-footer button {{ font-size: .72em; border: none; background: none; cursor: pointer }}
+.filt-footer button:first-child {{ color: #718096 }}
+.filt-footer button:last-child {{ color: #3182ce; font-weight: 600 }}
+.filt-toggle-wrap {{ display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 20px; border: 1.5px solid #e2e8f0; background: white; font-size: .78em; font-weight: 600; color: #718096 }}
+.filt-mid-row {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px }}
+.prod-count {{ font-size: .72em; color: #a0aec0 }}
+/* CHIP CLICCABILE */
+.stag-chip-wrap {{ cursor: pointer }}
+.stag-chip-wrap:active .stag-chip {{ opacity: .7 }}
+/* PRODOTTI SOTTO-MENU */
+.prodotti-menu {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px }}
+.prodotti-card {{ background: white; border-radius: 14px; padding: 20px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.07); cursor: pointer; text-align: center; transition: transform .15s }}
+.prodotti-card:hover {{ transform: translateY(-2px) }}
+.prodotti-card .pc-icon {{ font-size: 2em; margin-bottom: 8px }}
+.prodotti-card .pc-label {{ font-size: .85em; font-weight: 700; color: #2d3748 }}
+.prodotti-card .pc-desc {{ font-size: .72em; color: #718096; margin-top: 3px }}
+.prodotti-card.soon {{ opacity: .5; cursor: default }}
+.prodotti-card.soon:hover {{ transform: none }}
+/* ARTICOLI LISTA */
+.art-filtri {{ display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap }}
+.art-filtro {{ padding: 5px 12px; border-radius: 20px; border: 1.5px solid #e2e8f0; background: white; font-size: .75em; font-weight: 600; color: #718096; cursor: pointer }}
+.art-filtro.active {{ background: #2d3748; color: white; border-color: #2d3748 }}
+.art-table {{ width: 100%; border-collapse: collapse; font-size: .82em }}
+.art-table th {{ text-align: left; color: #a0aec0; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid #e2e8f0; font-size: .75em }}
+.art-table td {{ padding: 9px 10px; border-bottom: 1px solid #f7fafc; vertical-align: middle }}
+.art-table tr:last-child td {{ border-bottom: none }}
+.art-code {{ font-family: monospace; font-size: .78em; color: #718096; font-weight: 600 }}
+.art-nome {{ font-weight: 500; color: #2d3748 }}
+.art-badge {{ display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: .68em; font-weight: 700 }}
+.art-badge.comprato {{ background: #ebf8ff; color: #2b6cb0 }}
+.art-badge.homemade {{ background: #f0fff4; color: #276749 }}
+.art-badge.discontinued {{ background: #fff5f5; color: #c53030 }}
+/* PROGRESSIONE / PERFORMANCE / TARGET */
+.placeholder-page {{ text-align: center; padding: 50px 20px }}
+.placeholder-icon {{ font-size: 3em; margin-bottom: 16px }}
+.placeholder-title {{ font-size: 1.1em; font-weight: 700; margin-bottom: 8px }}
+.placeholder-desc {{ font-size: .85em; color: #718096; line-height: 1.6 }}
+.target-row {{ padding: 14px 16px; border-bottom: 1px solid #f7fafc }}
+.target-row:last-child {{ border-bottom: none }}
+.target-label {{ font-size: .82em; font-weight: 600; color: #2d3748; margin-bottom: 6px }}
+.target-values {{ display: flex; gap: 12px; align-items: center }}
+.target-val {{ text-align: center }}
+.target-val .tv-num {{ font-size: 1em; font-weight: 700 }}
+.target-val .tv-lbl {{ font-size: .65em; color: #a0aec0; margin-top: 1px }}
+.target-val.current .tv-num {{ color: #3182ce }}
+.target-val.new .tv-num {{ color: #38a169 }}
+.target-arrow {{ color: #cbd5e0; font-size: 1.2em }}
+/* RISULTATI RICERCA */
+.search-results {{ display: none }}
+.search-results.active {{ display: block }}
+.search-group {{ margin-bottom: 16px }}
+.search-group-title {{ font-size: .8em; font-weight: 700; color: #4a5568; margin-bottom: 8px; display: flex; align-items: center; gap: 6px }}
+.no-results {{ text-align: center; color: #a0aec0; font-size: .88em; padding: 40px 0 }}
+/* SOTTO-PAGINE */
+.subpage {{ display: none }}
+.subpage.active {{ display: block }}
+.subpage-header {{ display: flex; align-items: center; gap: 10px; margin-bottom: 20px }}
+.back-btn {{ background: none; border: none; font-size: 1.4em; cursor: pointer; color: #3182ce; padding: 0; line-height: 1 }}
+.subpage-header h2 {{ font-size: 1.1em; font-weight: 700 }}
+/* LISTA VOCI UTENTE */
+.utente-section {{ background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); margin-bottom: 12px }}
+.utente-section-title {{ font-size: .72em; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .06em; padding: 12px 16px 4px }}
+.utente-row {{ display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid #f0f4f8; cursor: pointer }}
+.utente-row:last-child {{ border-bottom: none }}
+.utente-row:hover {{ background: #f7fafc }}
+.utente-row .row-left {{ display: flex; align-items: center; gap: 10px }}
+.utente-row .row-icon {{ font-size: 1.1em }}
+.utente-row .row-label {{ font-size: .88em; font-weight: 500 }}
+.utente-row .row-arrow {{ color: #cbd5e0; font-size: .9em }}
+.utente-row .row-value {{ font-size: .82em; color: #718096 }}
+/* PROFILO CARD */
+.profilo-card {{ background: white; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.07); margin-bottom: 12px; display: flex; align-items: center; gap: 14px }}
+.profilo-avatar {{ width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg,#3182ce,#63b3ed); display: flex; align-items: center; justify-content: center; font-size: 1.5em; color: white; flex-shrink: 0 }}
+.profilo-info .name {{ font-size: 1.05em; font-weight: 700 }}
+.profilo-info .sub {{ font-size: .78em; color: #718096; margin-top: 2px }}
+/* TOGGLE SWITCH */
+.toggle-row {{ display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid #f0f4f8 }}
+.toggle-row:last-child {{ border-bottom: none }}
+.toggle-left {{ flex: 1 }}
+.toggle-label {{ font-size: .88em; font-weight: 500 }}
+.toggle-desc {{ font-size: .72em; color: #718096; margin-top: 2px }}
+.toggle-switch {{ position: relative; width: 44px; height: 26px; flex-shrink: 0 }}
+.toggle-switch input {{ opacity: 0; width: 0; height: 0 }}
+.toggle-slider {{ position: absolute; inset: 0; background: #cbd5e0; border-radius: 26px; cursor: pointer; transition: .2s }}
+.toggle-slider:before {{ content: ''; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: .2s }}
+input:checked + .toggle-slider {{ background: #3182ce }}
+input:checked + .toggle-slider:before {{ transform: translateX(18px) }}
 </style>
 </head>
 <body>
-<button class="settings-btn" onclick="openSettings()">⚙️</button>
-<div class="settings-overlay" id="settingsOverlay" onclick="closeSettings()"></div>
-<div class="settings-panel" id="settingsPanel">
-  <div class="settings-header"><h2>⚙️ Impostazioni</h2><button class="settings-close" onclick="closeSettings()">✕</button></div>
-  <div class="settings-section">
-    <div class="settings-section-title">La tua settimana</div>
-    <div class="settings-preset-row">
-      <button class="preset-btn active" id="sp1" onclick="applyPreset('standard')">📅 Standard (Lun/Mer/Ven)</button>
-      <button class="preset-btn" id="sp2" onclick="applyPreset('custom')">✏️ Personalizza</button>
-    </div>
-    <div class="settings-grid">
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(0)"><span>Lun</span><span id="si0">🏋️</span></button>
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(1)"><span>Mar</span><span id="si1">🏃</span></button>
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(2)"><span>Mer</span><span id="si2">🏋️</span></button>
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(3)"><span>Gio</span><span id="si3">🔵</span></button>
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(4)"><span>Ven</span><span id="si4">🏋️</span></button>
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(5)"><span>Sab</span><span id="si5">🔵</span></button>
-      <button class="settings-day-btn" onclick="toggleGiornoSettings(6)"><span>Dom</span><span id="si6">🔵</span></button>
-    </div>
-    <div class="settings-target">
-      <div class="settings-target-box red"><div class="settings-target-num red">2.400 kcal</div><div class="settings-target-lbl">🔴 <span id="sNAllen">3</span> giorni allenamento</div></div>
-      <div class="settings-target-box blue"><div class="settings-target-num blue">2.000 kcal</div><div class="settings-target-lbl">🔵 <span id="sNRiposo">4</span> giorni riposo</div></div>
-    </div>
-  </div>
-  <button class="apply-btn" onclick="applyAndClose()">✅ Applica e chiudi</button>
-  <button class="reset-btn" onclick="resetSettings()">🔄 Ripristina impostazioni predefinite</button>
-</div>
+
+
+<!-- PAGINA PIANO -->
+<div class="page active" id="page-piano">
 <h1>Piano Dieta</h1>
 <div class="stagione-badge"><span class="stagione-chip">☀️ Estate — Aprile / Settembre</span></div>
 <div class="section-title">Seleziona il giorno</div>
@@ -411,6 +628,361 @@ h1 {{ text-align: center; font-size: 1.3em; color: #1a202c; margin-bottom: 2px }
 {panel_dom}
 <div class="legend-row"><span>🟢 &lt;5 min</span><span>🟡 10-20 min</span><span>🔴 30+ min</span></div>
 <p class="bottom-note">☀️ Piano Estate · POC — Dettagli completi solo sul lunedì</p>
+</div><!-- /page-piano -->
+
+<!-- PAGINA PRODOTTI -->
+<div class="page" id="page-prodotti">
+
+  <!-- MAIN con tab secondarie -->
+  <div id="prodotti-main">
+    <h1>Prodotti</h1>
+    <div class="sec-tabs">
+      <button class="sec-tab active" id="ptab-prodotti" onclick="showSecTab('prodotti',this)">Prodotti</button>
+      <button class="sec-tab" id="ptab-articoli" onclick="showSecTab('articoli',this)">Articoli</button>
+      <button class="sec-tab" id="ptab-pasti" onclick="showSecTab('pasti',this)">Pasti</button>
+    </div>
+
+    <!-- TAB: PRODOTTI -->
+    <div class="sec-content active" id="seccontent-prodotti">
+      <div class="stag-search-bar" id="stagSearchBar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="stagSearch" placeholder="Cerca un prodotto..." oninput="prodFiltra(this.value)">
+        <button class="clear-btn" onclick="prodClear()">✕</button>
+      </div>
+      <!-- FILTRI ROW -->
+      <div class="filt-row">
+        <div class="filt-wrap" id="fw-categoria">
+          <button class="filt-btn" id="fb-categoria" onclick="toggleDropdown(\'categoria\')">
+            Categoria <span class="filt-count" id="fc-categoria"></span> ▾
+          </button>
+          <div class="filt-panel" id="fp-categoria">
+            <div class="filt-search-wrap"><input type="text" placeholder="Cerca categoria..." oninput="filterOpts(\'categoria\',this.value)"></div>
+            <div class="filt-opts" id="fo-categoria">
+              <label><input type="checkbox" value="frutta" onchange="updateCount(\'categoria\')"> 🍎 Frutta</label>
+              <label><input type="checkbox" value="frutta_secca" onchange="updateCount(\'categoria\')"> 🥜 Frutta secca</label>
+              <label><input type="checkbox" value="verdura" onchange="updateCount(\'categoria\')"> 🥦 Verdura</label>
+              <label><input type="checkbox" value="pesce" onchange="updateCount(\'categoria\')"> 🐟 Pesce</label>
+              <label><input type="checkbox" value="cereali" onchange="updateCount(\'categoria\')"> 🌾 Cereali e tuberi</label>
+              <label><input type="checkbox" value="prodotti_da_forno" onchange="updateCount(\'categoria\')"> 🍞 Prodotti da forno</label>
+            </div>
+            <div class="filt-footer">
+              <button onclick="deselectAll(\'categoria\')">Deseleziona tutto</button>
+            </div>
+          </div>
+        </div>
+        <div class="filt-wrap" id="fw-macro">
+          <button class="filt-btn" id="fb-macro" onclick="toggleDropdown(\'macro\')">
+            Macro <span class="filt-count" id="fc-macro"></span> ▾
+          </button>
+          <div class="filt-panel" id="fp-macro">
+            <div class="filt-opts" id="fo-macro">
+              <label><input type="checkbox" value="proteine" onchange="updateCount(\'macro\')"> 💪 Proteine</label>
+              <label><input type="checkbox" value="carboidrati" onchange="updateCount(\'macro\')"> 🌾 Carboidrati</label>
+              <label><input type="checkbox" value="grassi" onchange="updateCount(\'macro\')"> 🥑 Grassi</label>
+              <label><input type="checkbox" value="fibre" onchange="updateCount(\'macro\')"> 🥬 Fibre</label>
+            </div>
+            <div class="filt-footer">
+              <button onclick="deselectAll(\'macro\')">Deseleziona tutto</button>
+            </div>
+          </div>
+        </div>
+        <div class="filt-wrap" id="fw-stagione">
+          <button class="filt-btn" id="fb-stagione" onclick="toggleDropdown(\'stagione\')">
+            Stagione <span class="filt-count" id="fc-stagione"></span> ▾
+          </button>
+          <div class="filt-panel" id="fp-stagione">
+            <div class="filt-opts" id="fo-stagione">
+              <label><input type="checkbox" value="primavera" onchange="updateCount(\'stagione\')"> 🌸 Primavera</label>
+              <label><input type="checkbox" value="estate" onchange="updateCount(\'stagione\')"> ☀️ Estate</label>
+              <label><input type="checkbox" value="autunno" onchange="updateCount(\'stagione\')"> 🍂 Autunno</label>
+              <label><input type="checkbox" value="inverno" onchange="updateCount(\'stagione\')"> ❄️ Inverno</label>
+            </div>
+            <div class="filt-footer">
+              <button onclick="deselectAll(\'stagione\')">Deseleziona tutto</button>
+            </div>
+          </div>
+        </div>
+        <div class="filt-toggle-wrap">
+          🗓 Ora
+          <label class="toggle-switch">
+            <input type="checkbox" id="filtroNow" onchange="aggiornaVistaProdotti()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="filt-mid-row">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="prod-count" id="prod-count"></span>
+          <button id="reset-filtri-btn" onclick="resetFiltri()" style="display:none;font-size:.72em;color:#e53e3e;background:none;border:none;cursor:pointer;font-weight:600;padding:0">✕ Reset filtri</button>
+        </div>
+        <div class="filt-wrap" id="fw-raggrupp">
+          <button class="filt-btn" id="fb-raggrupp" onclick="toggleDropdown(\'raggrupp\')">
+            Raggruppa: <strong id="raggrupp-label">Categoria</strong> ▾
+          </button>
+          <div class="filt-panel filt-panel-right" id="fp-raggrupp">
+            <div class="filt-opts" id="fo-raggrupp">
+              <label class="rag-selected" data-val="categoria" onclick="selectRaggrupp(\'categoria\')">🏷️ Per categoria</label>
+              <label data-val="macro" onclick="selectRaggrupp(\'macro\')">💪 Per macro</label>
+              <label data-val="nessuno" onclick="selectRaggrupp(\'nessuno\')">📋 Nessuno</label>
+            </div>
+          </div>
+        </div>
+      </div>
+            <div id="prod-grid"></div>
+      <div class="search-results" id="prod-search-results"></div>
+      <p class="stag-nota">~ Dati da fonti standard italiane di stagionalità</p>
+    </div>
+
+    <!-- TAB: ARTICOLI -->
+    <div class="sec-content" id="seccontent-articoli">
+      <div class="art-filtri">
+        <button class="art-filtro active" onclick="artFiltra('tutti',this)">Tutti</button>
+        <button class="art-filtro" onclick="artFiltra('comprato',this)">✓ Comprati</button>
+        <button class="art-filtro" onclick="artFiltra('homemade',this)">🏠 Home made</button>
+      </div>
+      <div style="background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)">
+        <table class="art-table" id="art-table">
+          <tr><th>Cod.</th><th>Articolo</th><th>Tipo</th></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART001</td><td class="art-nome">Yogurt greco 0% Mevgal</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART002</td><td class="art-nome">Granola bio Verso Natura Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART003</td><td class="art-nome">Miele di acacia bio Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART004</td><td class="art-nome">Banana</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART005</td><td class="art-nome">Uova intere</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART006</td><td class="art-nome">Albumi d'uovo</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART007</td><td class="art-nome">Fiocchi di latte 3% Piacersi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART008</td><td class="art-nome">Crackers fiori d'acqua</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART009</td><td class="art-nome">BBmix Proteico Ventura</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART010</td><td class="art-nome">Riso basmati integrale Scotti</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART011</td><td class="art-nome">Merluzzo surgelato Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART012</td><td class="art-nome">Spinaci surgelati bio Verso Natura</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART013</td><td class="art-nome">Olio EVO</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART014</td><td class="art-nome">Mela</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART015</td><td class="art-nome">Crema di riso Mellin</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART016</td><td class="art-nome">HTP Whey Idrolizzate</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART017</td><td class="art-nome">Mandorle</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART018</td><td class="art-nome">Kiwi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART019</td><td class="art-nome">Minestrone Alce Nero</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART020</td><td class="art-nome">Sgombro al naturale Delicius</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART021</td><td class="art-nome">Fragole</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART022</td><td class="art-nome">Parmareggio Snack</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART023</td><td class="art-nome">Hamburger di vitello</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART024</td><td class="art-nome">Fagiolini primavera Findus</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART025</td><td class="art-nome">Piadina fresca a spicchi Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART026</td><td class="art-nome">Petto di pollo</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART027</td><td class="art-nome">Contorno misto Orogel</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART028</td><td class="art-nome">Pesca</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART029</td><td class="art-nome">Vellutata zucca/lenticchie Piacersi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART030</td><td class="art-nome">Lenticchie Bio Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART031</td><td class="art-nome">Ceci secchi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART032</td><td class="art-nome">Pancake Piacersi Conad</td><td><span class="art-badge discontinued">✗ Discontinued</span></td></tr>
+          <tr data-tipo="homemade"><td class="art-code">ART033</td><td class="art-nome">Pancake homemade</td><td><span class="art-badge homemade">🏠 Home made</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: PASTI -->
+    <div class="sec-content" id="seccontent-pasti">
+      <div class="placeholder-page">
+        <div class="placeholder-icon">🍽️</div>
+        <div class="placeholder-title">Lista Pasti</div>
+        <div class="placeholder-desc">Qui verranno elencati i pasti con codice PAS001+,<br>composti dagli articoli del piano.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETTAGLIO PRODOTTO -->
+  <div class="subpage" id="prod-detail">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="hideProdDetail()">‹</button>
+      <h2 id="prod-detail-nome"></h2>
+    </div>
+    <div id="prod-detail-content"></div>
+  </div>
+
+</div>
+
+<!-- PAGINA SPESA -->
+<div class="page" id="page-spesa">
+  <h1>Lista Spesa</h1>
+  <div class="stagione-badge"><span class="stagione-chip">🛒 In arrivo</span></div>
+  <p style="text-align:center;color:#718096;margin-top:40px;font-size:.9em">Sezione in sviluppo</p>
+</div>
+
+<!-- PAGINA UTENTE -->
+<div class="page" id="page-utente">
+  <div id="utente-main">
+    <h1>Utente</h1>
+    <div class="profilo-card" style="margin-top:16px">
+      <div class="profilo-avatar">👤</div>
+      <div class="profilo-info">
+        <div class="name">Luca Gigliotti</div>
+        <div class="sub">39 anni · 1.74 m · ~83 kg</div>
+        <div class="sub">Obiettivo: ricomposizione corporea</div>
+      </div>
+    </div>
+    <div class="utente-section">
+      <div class="utente-section-title">Preferenze</div>
+      <div class="utente-row" onclick="showSubpage('subpage-piano')">
+        <div class="row-left"><span class="row-icon">📅</span><span class="row-label">Impostazioni piano</span></div>
+        <span class="row-arrow">›</span>
+      </div>
+    </div>
+    <div class="utente-section">
+      <div class="utente-section-title">Salute & Performance</div>
+      <div class="utente-row" onclick="showSubpage('subpage-progressione')">
+        <div class="row-left"><span class="row-icon">📊</span><span class="row-label">Progressione</span></div>
+        <span class="row-arrow">›</span>
+      </div>
+      <div class="utente-row" onclick="showSubpage('subpage-performance')">
+        <div class="row-left"><span class="row-icon">💪</span><span class="row-label">Performance</span></div>
+        <span class="row-arrow">›</span>
+      </div>
+      <div class="utente-row" onclick="showSubpage('subpage-target')">
+        <div class="row-left"><span class="row-icon">🎯</span><span class="row-label">Target</span></div>
+        <span class="row-arrow">›</span>
+      </div>
+    </div>
+    <div class="utente-section">
+      <div class="utente-section-title">Informazioni</div>
+      <div class="utente-row">
+        <div class="row-left"><span class="row-icon">📋</span><span class="row-label">Piano Dieta</span></div>
+        <span class="row-value">v1.0 POC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOTTO-PAGINA IMPOSTAZIONI PIANO -->
+  <div class="subpage" id="subpage-piano">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="checkUnsavedAndGoBack()">‹</button>
+      <h2>Impostazioni piano</h2>
+    </div>
+    <div class="utente-section">
+      <div class="utente-section-title">Giorni di palestra</div>
+      <div style="padding:14px 16px">
+        <div class="settings-grid" style="margin-bottom:12px">
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(0)"><span>Lun</span><span id="si0">🏋️</span></button>
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(1)"><span>Mar</span><span id="si1">🏃</span></button>
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(2)"><span>Mer</span><span id="si2">🏋️</span></button>
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(3)"><span>Gio</span><span id="si3">🔵</span></button>
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(4)"><span>Ven</span><span id="si4">🏋️</span></button>
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(5)"><span>Sab</span><span id="si5">🔵</span></button>
+          <button class="settings-day-btn" onclick="toggleGiornoSettings(6)"><span>Dom</span><span id="si6">🔵</span></button>
+        </div>
+        <div class="settings-target">
+          <div class="settings-target-box red"><div class="settings-target-num red">2.400 kcal</div><div class="settings-target-lbl">🔴 <span id="sNAllen">3</span> giorni</div></div>
+          <div class="settings-target-box blue"><div class="settings-target-num blue">2.000 kcal</div><div class="settings-target-lbl">🔵 <span id="sNRiposo">4</span> giorni</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="utente-section">
+      <div class="utente-section-title">Visualizzazione</div>
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-label">Apri sul giorno corrente</div>
+          <div class="toggle-desc">All'apertura seleziona automaticamente il giorno di oggi</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggleAutoDay">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+    <div class="subpage-save-bar">
+      <button class="apply-btn" onclick="salvaImpostazioni()">✅ Salva</button>
+      <button class="reset-btn" style="margin-top:8px" onclick="resetSettings()">🔄 Ripristina predefinite</button>
+    </div>
+  </div>
+
+  <!-- SOTTO-PAGINA PROGRESSIONE -->
+  <div class="subpage" id="subpage-progressione">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="hideSubpage()">‹</button>
+      <h2>Progressione</h2>
+    </div>
+    <div class="placeholder-page">
+      <div class="placeholder-icon">📊</div>
+      <div class="placeholder-title">Peso & Composizione Corporea</div>
+      <div class="placeholder-desc">Inserimento manuale o import CSV da Withings.<br>Storico peso, massa grassa, massa muscolare.</div>
+    </div>
+  </div>
+
+  <!-- SOTTO-PAGINA PERFORMANCE -->
+  <div class="subpage" id="subpage-performance">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="hideSubpage()">‹</button>
+      <h2>Performance</h2>
+    </div>
+    <div class="placeholder-page">
+      <div class="placeholder-icon">💪</div>
+      <div class="placeholder-title">Dati Allenamento</div>
+      <div class="placeholder-desc">Inserimento manuale o import da Hevy.<br>Progressione carichi, serie, ripetizioni.</div>
+    </div>
+  </div>
+
+  <!-- SOTTO-PAGINA TARGET -->
+  <div class="subpage" id="subpage-target">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="hideSubpage()">‹</button>
+      <h2>Target</h2>
+    </div>
+    <div class="utente-section" style="margin-top:0">
+      <div class="utente-section-title">Target in uso nel piano</div>
+      <div class="target-row">
+        <div class="target-label">🔴 Giorni allenamento</div>
+        <div class="target-values">
+          <div class="target-val current"><div class="tv-num">2.400</div><div class="tv-lbl">Kcal attuale</div></div>
+          <div class="target-arrow">→</div>
+          <div class="target-val new"><div class="tv-num">—</div><div class="tv-lbl">Kcal ricalcolato</div></div>
+        </div>
+      </div>
+      <div class="target-row">
+        <div class="target-label">🔵 Giorni riposo</div>
+        <div class="target-values">
+          <div class="target-val current"><div class="tv-num">2.000</div><div class="tv-lbl">Kcal attuale</div></div>
+          <div class="target-arrow">→</div>
+          <div class="target-val new"><div class="tv-num">—</div><div class="tv-lbl">Kcal ricalcolato</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="placeholder-page" style="padding:24px 20px">
+      <div class="placeholder-desc">I target ricalcolati appariranno qui quando aggiornerai i dati in Progressione e Performance.</div>
+    </div>
+    <div class="subpage-save-bar">
+      <button class="apply-btn" style="opacity:.4;cursor:default">Applica nuovi target</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL MODIFICHE NON SALVATE -->
+<div class="modal-overlay" id="unsavedModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Modifiche non salvate</div>
+    <div class="modal-msg">Hai delle modifiche non salvate. Uscendo verranno perse. Vuoi procedere?</div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal()">Annulla</button>
+      <button class="modal-btn confirm" onclick="confirmLeave()">Procedi</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-piano" onclick="showPage('piano',this)">
+    <span class="nav-icon">📅</span><span class="nav-label">Piano</span>
+  </button>
+  <button class="nav-item" id="nav-prodotti" onclick="showPage('prodotti',this)">
+    <span class="nav-icon">🗂️</span><span class="nav-label">Prodotti</span>
+  </button>
+  <button class="nav-item" id="nav-spesa" onclick="showPage('spesa',this)">
+    <span class="nav-icon">🛒</span><span class="nav-label">Spesa</span>
+  </button>
+  <button class="nav-item" id="nav-utente" onclick="showPage('utente',this)">
+    <span class="nav-icon">👤</span><span class="nav-label">Utente</span>
+  </button>
+</nav>
 <script>
 const DEFAULT=new Set([0,2,4]),corse=new Set([1,4]);
 function loadSettings(){{try{{const s=localStorage.getItem('dieta_p');if(s)return new Set(JSON.parse(s));}}catch(e){{}}return new Set(DEFAULT);}}
@@ -425,18 +997,67 @@ function updateMain(){{
 }}
 function updateSettingsPanel(){{
   document.querySelectorAll('.settings-day-btn').forEach((b,i)=>{{b.className='settings-day-btn '+getType(tempSet,i);document.getElementById('si'+i).textContent=getIcon(tempSet,i);}});
-  document.getElementById('sNAllen').textContent=tempSet.size;
-  document.getElementById('sNRiposo').textContent=7-tempSet.size;
-  const isStd=JSON.stringify([...tempSet].sort((a,b)=>a-b))===JSON.stringify([0,2,4]);
-  document.getElementById('sp1').classList.toggle('active',isStd);
-  document.getElementById('sp2').classList.toggle('active',!isStd);
+  const nAllen = document.getElementById('sNAllen');
+  const nRiposo = document.getElementById('sNRiposo');
+  if(nAllen) nAllen.textContent=tempSet.size;
+  if(nRiposo) nRiposo.textContent=7-tempSet.size;
 }}
 function showDay(idx,btn){{document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.day-nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('panel-'+idx).classList.add('active');btn.classList.add('active');}}
-function toggleGiornoSettings(idx){{if(tempSet.has(idx))tempSet.delete(idx);else tempSet.add(idx);updateSettingsPanel();}}
-function applyPreset(p){{if(p==='standard')tempSet=new Set([0,2,4]);updateSettingsPanel();}}
-function openSettings(){{tempSet=new Set(palestraSet);updateSettingsPanel();document.getElementById('settingsOverlay').classList.add('open');document.getElementById('settingsPanel').classList.add('open');}}
-function closeSettings(){{tempSet=new Set(palestraSet);document.getElementById('settingsOverlay').classList.remove('open');document.getElementById('settingsPanel').classList.remove('open');}}
-function applyAndClose(){{palestraSet=new Set(tempSet);saveSettings();updateMain();document.getElementById('settingsOverlay').classList.remove('open');document.getElementById('settingsPanel').classList.remove('open');const b=document.querySelector('.apply-btn');b.textContent='✅ Salvato!';setTimeout(()=>b.textContent='✅ Applica e chiudi',1500);}}
+function toggleGiornoSettings(idx){{if(tempSet.has(idx))tempSet.delete(idx);else tempSet.add(idx);updateSettingsPanel();updateMain();markUnsaved();}}
+function applyPreset(p){{if(p==='standard')tempSet=new Set([0,2,4]);updateSettingsPanel();updateMain();}}
+let hasUnsaved = false;
+let pendingNavAction = null;
+
+function markUnsaved() {{ hasUnsaved = true; }}
+function clearUnsaved() {{ hasUnsaved = false; }}
+
+function salvaImpostazioni(){{
+  palestraSet = new Set(tempSet);
+  saveSettings();
+  updateMain();
+  const toggleEl = document.getElementById('toggleAutoDay');
+  if(toggleEl) saveAutoDay(toggleEl.checked);
+  clearUnsaved();
+  const b = document.querySelector('#subpage-piano .apply-btn');
+  if(b){{b.textContent='✅ Salvato!'; setTimeout(()=>b.textContent='✅ Salva', 1500);}}
+}}
+
+function loadImpostazioniIntoUI(){{
+  // Ricarica dati da localStorage nella UI
+  tempSet = new Set(palestraSet);
+  updateSettingsPanel();
+  updateMain();
+  const toggleEl = document.getElementById('toggleAutoDay');
+  if(toggleEl) toggleEl.checked = loadAutoDay();
+  clearUnsaved();
+}}
+
+function checkUnsavedAndGoBack(){{
+  if(hasUnsaved){{
+    pendingNavAction = () => hideSubpage();
+    openModal();
+  }} else {{
+    hideSubpage();
+  }}
+}}
+
+function checkUnsavedAndNav(name, btn){{
+  if(hasUnsaved){{
+    pendingNavAction = () => {{ hideSubpage(); showPage(name, btn); }};
+    openModal();
+  }} else {{
+    hideSubpage();
+    showPage(name, btn);
+  }}
+}}
+
+function openModal(){{ document.getElementById('unsavedModal').classList.add('open'); }}
+function closeModal(){{ document.getElementById('unsavedModal').classList.remove('open'); pendingNavAction = null; }}
+function confirmLeave(){{
+  document.getElementById('unsavedModal').classList.remove('open');
+  loadImpostazioniIntoUI(); // ripristina UI ai valori salvati
+  if(pendingNavAction){{ pendingNavAction(); pendingNavAction = null; }}
+}}
 function resetSettings(){{if(!confirm('Ripristinare le impostazioni predefinite?'))return;try{{localStorage.removeItem('dieta_p');}}catch(e){{}}palestraSet=new Set(DEFAULT);tempSet=new Set(DEFAULT);updateMain();updateSettingsPanel();}}
 function toggleDettagli(btn){{const p=btn.nextElementSibling;p.classList.toggle('open');btn.querySelector('.det-arrow').textContent=p.classList.contains('open')?'▲':'▼';btn.querySelector('.det-label').textContent=p.classList.contains('open')?'Nascondi dettagli':'Dettagli alimenti';}}
 function toggleAlt(btn){{const p=btn.nextElementSibling;p.classList.toggle('open');btn.querySelector('span:last-child').textContent=p.classList.contains('open')?'▲':'▼';}}
@@ -506,11 +1127,420 @@ function ripristinaAlt(btn) {{
   btn.classList.remove('visible');
 }}
 
+function showPage(name, btn) {{
+  const anySubpageOpen = document.querySelector('.subpage.active');
+  if(anySubpageOpen && hasUnsaved){{
+    checkUnsavedAndNav(name, btn);
+    return;
+  }}
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+  hideSubpage();
+  if(name === 'prodotti') prodottiInit();
+}}
+function showSubpage(id) {{
+  document.getElementById('utente-main').style.display = 'none';
+  document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'subpage-piano') loadImpostazioniIntoUI();
+}}
+function hideSubpage() {{
+  document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
+  const main = document.getElementById('utente-main');
+  if (main) main.style.display = 'block';
+}}
+// ── PRODOTTI NAV ──────────────────────────────────────────────────────────────
+function showSecTab(tab, btn) {{
+  document.querySelectorAll('.sec-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sec-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('seccontent-' + tab).classList.add('active');
+}}
+
+function hideProdDetail() {{
+  document.getElementById('prod-detail').classList.remove('active');
+  document.getElementById('prodotti-main').style.display = 'block';
+}}
+
+function artFiltra(tipo, btn) {{
+  document.querySelectorAll('.art-filtro').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#art-table tr[data-tipo]').forEach(row => {{
+    row.style.display = (tipo === 'tutti' || row.dataset.tipo === tipo) ? '' : 'none';
+  }});
+}}
+
+// ── PRODOTTI FILTRI ────────────────────────────────────────────────────────────
+const _filtSel = {{categoria:[], macro:[], stagione:[]}}; let _raggrupp = 'categoria';
+let _prodFlat = null;
+
+function buildProdFlat() {{
+  const map = {{}};
+  ['primavera','estate','autunno','inverno'].forEach(stagione => {{
+    STAGIONALE[stagione].prodotti.forEach(p => {{
+      const key = p.nome + '_' + p.categoria;
+      if (!map[key]) map[key] = {{nome:p.nome, categoria:p.categoria, macro:p.macro, stagioni:[stagione], mesi:p.mesi}};
+      else if (!map[key].stagioni.includes(stagione)) map[key].stagioni.push(stagione);
+    }});
+  }});
+  return Object.values(map);
+}}
+
+function getProdFlat() {{
+  if (!_prodFlat) _prodFlat = buildProdFlat();
+  return _prodFlat;
+}}
+
+function toggleDropdown(id) {{
+  const panel = document.getElementById('fp-' + id);
+  if (!panel) return;
+  const isOpen = panel.classList.contains('open');
+  closeAllDropdowns();
+  if (!isOpen) panel.classList.add('open');
+}}
+function closeAllDropdowns() {{
+  document.querySelectorAll('.filt-panel').forEach(p => p.classList.remove('open'));
+}}
+function filterOpts(id, q) {{
+  document.querySelectorAll('#fo-' + id + ' label').forEach(l => {{
+    l.style.display = l.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  }});
+}}
+function updateCount(id) {{
+  const checks = [...document.querySelectorAll('#fo-' + id + ' input:checked')];
+  const badge = document.getElementById('fc-' + id);
+  const btn = document.getElementById('fb-' + id);
+  if (badge) {{ badge.textContent = checks.length; badge.classList.toggle('visible', checks.length > 0); }}
+  if (btn) btn.classList.toggle('active', checks.length > 0);
+  // Auto-apply
+  _filtSel[id] = checks.map(cb => cb.value);
+  aggiornaVistaProdotti();
+}}
+function deselectAll(id) {{
+  document.querySelectorAll('#fo-' + id + ' input[type=checkbox]').forEach(cb => cb.checked = false);
+  _filtSel[id] = [];
+  const badge = document.getElementById('fc-' + id);
+  const btn = document.getElementById('fb-' + id);
+  if (badge) {{ badge.textContent = '0'; badge.classList.remove('visible'); }}
+  if (btn) btn.classList.remove('active');
+  aggiornaVistaProdotti();
+}}
+function applyFilt(id) {{
+  _filtSel[id] = [...document.querySelectorAll('#fo-' + id + ' input:checked')].map(cb => cb.value);
+  closeAllDropdowns();
+  aggiornaVistaProdotti();
+}}
+function resetFiltri() {{
+  ['categoria','macro','stagione'].forEach(id => {{
+    document.querySelectorAll('#fo-' + id + ' input[type=checkbox]').forEach(cb => cb.checked = false);
+    _filtSel[id] = [];
+    const badge = document.getElementById('fc-' + id);
+    const btn = document.getElementById('fb-' + id);
+    if (badge) {{ badge.textContent = '0'; badge.classList.remove('visible'); }}
+    if (btn) btn.classList.remove('active');
+  }});
+  const toggle = document.getElementById('filtroNow');
+  if (toggle) toggle.checked = false;
+  aggiornaVistaProdotti();
+}}
+function selectRaggrupp(val) {{
+  _raggrupp = val;
+  const labels = {{categoria:'Categoria', macro:'Macro', nessuno:'Nessuno'}};
+  const el = document.getElementById('raggrupp-label');
+  if (el) el.textContent = labels[val];
+  document.querySelectorAll('#fo-raggrupp label').forEach(l => {{
+    l.classList.toggle('rag-selected', l.dataset.val === val);
+  }});
+  closeAllDropdowns();
+  const q = document.getElementById('stagSearch')?.value || '';
+  if (q.trim()) {{
+    prodFiltra(q);
+  }} else {{
+    aggiornaVistaProdotti();
+  }}
+}}
+document.addEventListener('click', e => {{ if (!e.target.closest('.filt-wrap')) closeAllDropdowns(); }});
+
+function _leggenda() {{
+  return `<div class="stag-leggenda">
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div>
+  </div>`;
+}}
+
+function renderProdotti(prodotti) {{
+  if (!prodotti || prodotti.length === 0) return '<div class="no-results">Nessun prodotto trovato</div>';
+  if (_raggrupp === 'nessuno') {{
+    return `<div class="stag-categoria"><div class="stag-products">${{prodotti.map(p => renderChip(p)).join('')}}</div></div>` + _leggenda();
+  }}
+  const groupKey = _raggrupp === 'macro' ? 'macro' : 'categoria';
+  const infoObj  = _raggrupp === 'macro' ? MACRO_INFO : CAT_INFO;
+  const gruppi = {{}};
+  prodotti.forEach(p => {{
+    const k = p[groupKey];
+    if (!gruppi[k]) gruppi[k] = [];
+    gruppi[k].push(p);
+  }});
+  const chiavi = Object.keys(gruppi);
+  return chiavi.map(k => {{
+    const info = infoObj[k] || {{icon: '📦', label: k}};
+    return `<div class="stag-categoria">
+      <div class="stag-cat-header"><span class="stag-cat-icon">${{info.icon}}</span><span class="stag-cat-title">${{info.label}}</span></div>
+      <div class="stag-products">${{gruppi[k].map(p => renderChip(p)).join('')}}</div>
+    </div>`;
+  }}).join('') + _leggenda();
+}}
+
+function _applicaFiltri(prodotti) {{
+  const now = new Date().getMonth() + 1;
+  const soloOra = document.getElementById('filtroNow')?.checked;
+  if (_filtSel.stagione.length > 0) prodotti = prodotti.filter(p => p.stagioni.some(s => _filtSel.stagione.includes(s)));
+  if (_filtSel.categoria.length > 0) prodotti = prodotti.filter(p => _filtSel.categoria.includes(p.categoria));
+  if (_filtSel.macro.length > 0) prodotti = prodotti.filter(p => _filtSel.macro.includes(p.macro));
+  if (soloOra) prodotti = prodotti.filter(p => {{
+    const nums = p.mesi.map(s => typeof s === 'string' ? MESI_NUM[s] : s);
+    return nums.includes(now);
+  }});
+  return prodotti;
+}}
+
+function aggiornaVistaProdotti() {{
+  const prodotti = _applicaFiltri(getProdFlat());
+  const countEl = document.getElementById('prod-count');
+  if (countEl) countEl.textContent = prodotti.length + ' prodott' + (prodotti.length === 1 ? 'o' : 'i');
+  const hasFilters = _filtSel.categoria.length > 0 || _filtSel.macro.length > 0 || _filtSel.stagione.length > 0 || document.getElementById('filtroNow')?.checked;
+  const resetBtn = document.getElementById('reset-filtri-btn');
+  if (resetBtn) resetBtn.style.display = hasFilters ? 'inline' : 'none';
+  const grid = document.getElementById('prod-grid');
+  if (grid) grid.innerHTML = renderProdotti(prodotti);
+}}
+
+function prodFiltra(q) {{
+  const bar = document.getElementById('stagSearchBar');
+  if (bar) bar.classList.toggle('has-text', q.length > 0);
+  const grid = document.getElementById('prod-grid');
+  const results = document.getElementById('prod-search-results');
+  if (!q.trim()) {{ prodClear(); return; }}
+  if (grid) grid.style.display = 'none';
+  if (results) results.classList.add('active');
+  const qLow = q.toLowerCase();
+  const trovati = _applicaFiltri(getProdFlat()).filter(p => p.nome.toLowerCase().includes(qLow));
+  if (results) results.innerHTML = renderProdotti(trovati);
+}}
+
+function prodClear() {{
+  const el = document.getElementById('stagSearch');
+  if (el) el.value = '';
+  const bar = document.getElementById('stagSearchBar');
+  if (bar) bar.classList.remove('has-text');
+  const results = document.getElementById('prod-search-results');
+  if (results) results.classList.remove('active');
+  const grid = document.getElementById('prod-grid');
+  if (grid) {{ grid.style.display = 'block'; aggiornaVistaProdotti(); }}
+}}
+
+function showProdDetail(pJson) {{
+  const p = typeof pJson === 'string' ? JSON.parse(pJson) : pJson;
+  document.getElementById('prodotti-main').style.display = 'none';
+  document.getElementById('prod-detail').classList.add('active');
+  document.getElementById('prod-detail-nome').textContent = p.nome;
+  const cat = CAT_INFO[p.categoria];
+  const cls = chipClass(p.mesi);
+  const clsLabel = {{'in-stagione':'In stagione','inizio-stagione':'Inizio stagione','fine-stagione':'Fine stagione','fuori-stagione':'Fuori stagione'}}[cls];
+  const stagLabel = p.stagioni.map(s => STAGIONALE[s].label).join(' · ');
+  document.getElementById('prod-detail-content').innerHTML = `
+    <div style="padding:0 16px">
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <span style="background:#f7fafc;border:1.5px solid #e2e8f0;border-radius:20px;padding:4px 12px;font-size:.82em">${{cat.icon}} ${{cat.label}}</span>
+        <span class="stag-chip ${{cls}}" style="border-radius:20px;padding:4px 12px;font-size:.82em">${{clsLabel}}</span>
+        <span style="background:#f7fafc;border:1.5px solid #e2e8f0;border-radius:20px;padding:4px 12px;font-size:.82em">${{MACRO_INFO[p.macro]?.icon}} ${{MACRO_INFO[p.macro]?.label}}</span>
+      </div>
+      <div class="utente-section" style="margin:0 0 12px">
+        <div class="utente-section-title">Stagionalità</div>
+        <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+          <div>${{renderChip(p)}}</div>
+          <div style="font-size:.78em;color:#718096">${{stagLabel}}</div>
+        </div>
+      </div>
+      <div class="utente-section" style="margin:0 0 12px">
+        <div class="utente-section-title">Valori nutrizionali (per 100g)</div>
+        <div style="padding:12px 16px;font-size:.8em;color:#a0aec0;font-style:italic">~ Valori da fonti standard — verranno aggiornati dagli articoli collegati</div>
+      </div>
+      <div class="utente-section" style="margin:0">
+        <div class="utente-section-title">Articoli collegati</div>
+        <div style="padding:14px 16px;font-size:.82em;color:#a0aec0;font-style:italic">Nessun articolo collegato — funzionalità in arrivo</div>
+      </div>
+    </div>`;
+}}
+
+function prodottiInit() {{
+  aggiornaVistaProdotti();
+  document.getElementById('ptab-prodotti').click();
+}}
+function saveAutoDay(val) {{
+  try {{ localStorage.setItem('dieta_autoday', val ? '1' : '0'); }} catch(e) {{}}
+}}
+function loadAutoDay() {{
+  try {{
+    const v = localStorage.getItem('dieta_autoday');
+    if (v === null) return false; // default: OFF
+    return v === '1';
+  }} catch(e) {{ return false; }}
+}}
+// ── STAGIONALITÀ ─────────────────────────────────────────────────────────────
+const MESI_NOMI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+
+{_JS_CONSTANTS}
+
+
+
+
+
+
+
+
+function getStagioneCorrente() {{
+  const m = new Date().getMonth() + 1;
+  if (m >= 3 && m <= 5) return 'primavera';
+  if (m >= 6 && m <= 8) return 'estate';
+  if (m >= 9 && m <= 11) return 'autunno';
+  return 'inverno';
+}}
+
+function chipClass(mesi) {{
+  if (!mesi || mesi.length === 12) return 'tutto-anno';
+  const m = new Date().getMonth() + 1;
+  const nums = mesi.map(s => typeof s === 'string' ? MESI_NUM[s] : s);
+  if (!nums.includes(m)) return 'fuori-stagione';
+  const idx = nums.indexOf(m);
+  if (idx === 0) return 'inizio-stagione';
+  if (idx === nums.length - 1) return 'fine-stagione';
+  return 'in-stagione';
+}}
+
+function mesiStr(mesi) {{
+  if (!mesi || mesi.length === 0 || mesi.length === 12) return '';
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  if (typeof mesi[0] === 'string') {{
+    const primo = cap(mesi[0]), ultimo = cap(mesi[mesi.length-1]);
+    return primo === ultimo ? primo : `${{primo}} · ${{ultimo}}`;
+  }}
+  const primo = MESI_NOMI[mesi[0]-1], ultimo = MESI_NOMI[mesi[mesi.length-1]-1];
+  return primo === ultimo ? primo : `${{primo}} · ${{ultimo}}`;
+}}
+
+function renderChip(p) {{
+  const cls = chipClass(p.mesi);
+  const pJson = JSON.stringify({{nome:p.nome, categoria:p.categoria, stagioni:p.stagioni, mesi:p.mesi}});
+  return `<div class="stag-chip-wrap" onclick='showProdDetail(${{JSON.stringify({{nome:p.nome,categoria:p.categoria,stagioni:p.stagioni,mesi:p.mesi}})}})'>
+    <span class="stag-chip ${{cls}}">
+      <span class="stag-chip-nome">${{p.nome}}</span>
+      <span class="stag-chip-mesi">${{mesiStr(p.mesi)}}</span>
+    </span>
+  </div>`;
+}}
+
+function stagBuildSeasons() {{
+  ['primavera','estate','autunno','inverno'].forEach(stagione => {{
+    const el = document.getElementById('stag-' + stagione);
+    if (!el) return;
+    const tab = document.getElementById('stab-' + stagione);
+    if (tab) tab.textContent = STAGIONALE[stagione].label;
+    const bycat = {{}};
+    STAGIONALE[stagione].prodotti.forEach(p => {{
+      if (!bycat[p.categoria]) bycat[p.categoria] = [];
+      bycat[p.categoria].push(p);
+    }});
+    el.innerHTML = CAT_ORDER.filter(cat => bycat[cat]).map(cat => {{
+      const info = CAT_INFO[cat];
+      return `<div class="stag-categoria">
+        <div class="stag-cat-header"><span class="stag-cat-icon">${{info.icon}}</span><span class="stag-cat-title">${{info.label}}</span></div>
+        <div class="stag-products">${{bycat[cat].map(p => renderChip(p)).join('')}}</div>
+      </div>`;
+    }}).join('') + `<div class="stag-leggenda">
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div>
+    </div>`;
+  }});
+}}
+
+function stagShowSeason(stagione, btn) {{
+  document.querySelectorAll('.stag-season').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.stag-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('stag-' + stagione).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('stag-seasons').style.display = 'block';
+  document.getElementById('stag-search-results').classList.remove('active');
+}}
+
+function stagFiltra(q) {{
+  const bar = document.getElementById('stagSearchBar');
+  bar.classList.toggle('has-text', q.length > 0);
+  if (!q.trim()) {{ stagClear(); return; }}
+  document.getElementById('stag-seasons').style.display = 'none';
+  const resultsEl = document.getElementById('stag-search-results');
+  resultsEl.classList.add('active');
+  const qLow = q.toLowerCase();
+  let html = '', found = 0;
+  ['primavera','estate','autunno','inverno'].forEach(stagione => {{
+    let stagHtml = '';
+    ['frutta','verdura','pesce'].forEach(cat => {{
+      const matches = STAGIONALE[stagione][cat].filter(p => p.nome.toLowerCase().includes(qLow));
+      if (matches.length) {{
+        const info = CAT_INFO[cat];
+        stagHtml += `<div style="margin-bottom:8px">
+          <div style="font-size:.72em;color:#a0aec0;margin-bottom:6px">${{info.icon}} ${{info.label}}</div>
+          <div class="stag-products">${{matches.map(p => renderChip(p)).join('')}}</div>
+        </div>`;
+        found += matches.length;
+      }}
+    }});
+    if (stagHtml) {{
+      html += `<div class="search-group">
+        <div class="search-group-title">${{STAGIONALE[stagione].label}}</div>
+        ${{stagHtml}}
+      </div>`;
+    }}
+  }});
+  resultsEl.innerHTML = found ? html : '<div class="no-results">Nessun prodotto trovato</div>';
+}}
+
+function stagClear() {{
+  document.getElementById('stagSearch').value = '';
+  document.getElementById('stagSearchBar').classList.remove('has-text');
+  document.getElementById('stag-search-results').classList.remove('active');
+  document.getElementById('stag-seasons').style.display = 'block';
+}}
+
+function stagInit() {{
+  stagBuildSeasons();
+  const stagione = getStagioneCorrente();
+  const tab = document.getElementById('stab-' + stagione);
+  if (tab) stagShowSeason(stagione, tab);
+}}
 updateMain(); updateSettingsPanel();
 const map={{0:6,1:0,2:1,3:2,4:3,5:4,6:5}};
-const todayIdx=map[new Date().getDay()];
-const todayBtn=document.getElementById('nb'+todayIdx);
-if(todayBtn)showDay(todayIdx,todayBtn);else showDay(0,document.getElementById('nb0'));
+const autoDay = loadAutoDay();
+const toggleEl = document.getElementById('toggleAutoDay');
+if (toggleEl) {{
+  toggleEl.checked = autoDay;
+  toggleEl.addEventListener('change', markUnsaved);
+}}
+if (autoDay) {{
+  const todayIdx=map[new Date().getDay()];
+  const todayBtn=document.getElementById('nb'+todayIdx);
+  if(todayBtn)showDay(todayIdx,todayBtn);else showDay(0,document.getElementById('nb0'));
+}} else {{
+  showDay(0, document.getElementById('nb0'));
+}}
 </script>
 </body>
 </html>'''
@@ -518,3 +1548,6 @@ if(todayBtn)showDay(todayIdx,todayBtn);else showDay(0,document.getElementById('n
 with open('/mnt/user-data/outputs/poc_dieta_estate.html','w') as f:
     f.write(HTML)
 print(f"✅ File scritto! {len(HTML)} caratteri")
+
+# QUESTO BLOCCO VIENE AGGIUNTO ALLA FINE DEL FILE ESISTENTE
+# NON ESEGUIRE STANDALONE

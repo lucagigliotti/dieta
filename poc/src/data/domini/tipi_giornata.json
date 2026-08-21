@@ -1,0 +1,22 @@
+{
+  "tipi_giornata": [
+    {
+      "nome": "allenamento",
+      "label": "Allenamento",
+      "icona": "🏋️",
+      "target_kcal": 2400
+    },
+    {
+      "nome": "riposo",
+      "label": "Riposo",
+      "icona": "🔵",
+      "target_kcal": 2000
+    },
+    {
+      "nome": "riposo_corsa",
+      "label": "Riposo + Corsa",
+      "icona": "🏃",
+      "target_kcal": 2000
+    }
+  ]
+}

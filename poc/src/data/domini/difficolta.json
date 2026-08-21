@@ -1,0 +1,32 @@
+{
+  "difficolta": [
+    {
+      "nome": "verde",
+      "label": "Veloce",
+      "icona": "🟢",
+      "tempo_min": 0,
+      "tempo_max": 5
+    },
+    {
+      "nome": "giallo",
+      "label": "Rapido",
+      "icona": "🟡",
+      "tempo_min": 6,
+      "tempo_max": 20
+    },
+    {
+      "nome": "arancio",
+      "label": "Impegnativo",
+      "icona": "🟠",
+      "tempo_min": 21,
+      "tempo_max": 40
+    },
+    {
+      "nome": "rosso",
+      "label": "Difficile",
+      "icona": "🔴",
+      "tempo_min": 41,
+      "tempo_max": null
+    }
+  ]
+}
