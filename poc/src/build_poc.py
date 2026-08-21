@@ -1,4 +1,4 @@
-import json 
+import json
 
 def det_item(nome, dose, k, p, c, g, f, is_total=False, is_real=None):
     cls = 'det-item total' if is_total else 'det-item'

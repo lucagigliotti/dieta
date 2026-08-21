@@ -151,12 +151,52 @@ h1 { text-align: center; font-size: 1.3em; color: #1a202c; margin-bottom: 2px }
 .stag-cat-icon { font-size: 1.1em }
 .stag-cat-title { font-size: .78em; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .06em }
 .stag-products { display: flex; flex-wrap: wrap; gap: 8px }
-.stag-chip { background: white; border: 1.5px solid #e2e8f0; border-radius: 20px; padding: 5px 12px; font-size: .82em; font-weight: 500; color: #2d3748; box-shadow: 0 1px 3px rgba(0,0,0,.06) }
-.stag-chip.primavera { border-color: #68d391; color: #276749 }
-.stag-chip.estate { border-color: #f6ad55; color: #c05621 }
-.stag-chip.autunno { border-color: #fc8181; color: #9b2c2c }
-.stag-chip.inverno { border-color: #63b3ed; color: #2c5282 }
-.stag-nota { font-size: .7em; color: #a0aec0; text-align: center; margin-top: 16px; font-style: italic }
+.stag-chip-wrap { display: inline-flex }
+.stag-chip { border-radius: 20px; padding: 5px 12px 4px; font-size: .82em; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1.5px solid #e2e8f0; background: white; color: #2d3748; display: flex; flex-direction: column; align-items: center; gap: 1px }
+.stag-chip.in-stagione { background: #c6f6d5; border-color: #38a169; color: #276749 }
+.stag-chip.inizio-stagione { background: #fefcbf; border-color: #d69e2e; color: #744210 }
+.stag-chip.fine-stagione { background: #feebc8; border-color: #dd6b20; color: #7b341e }
+.stag-chip.fuori-stagione { background: #f7fafc; border-color: #cbd5e0; color: #a0aec0 }
+.stag-chip.tutto-anno { background: #ebf8ff; border-color: #63b3ed; color: #2c5282 }
+.stag-chip-nome { font-weight: 500 }
+.stag-chip-mesi { font-size: .68em; opacity: .75 }
+.stag-leggenda { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding: 10px 0 }
+.stag-leg-item { display: flex; align-items: center; gap: 5px; font-size: .72em; color: #718096 }
+.stag-leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0 }
+.stag-nota { font-size: .7em; color: #a0aec0; text-align: center; margin-top: 8px; font-style: italic }
+/* SECONDARY TABS */
+.sec-tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px }
+.sec-tab { flex: 1; padding: 10px 6px; text-align: center; border: none; background: none; font-size: .82em; font-weight: 600; color: #a0aec0; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .2s }
+.sec-tab.active { color: #3182ce; border-bottom-color: #3182ce }
+.sec-content { display: none }
+.sec-content.active { display: block }
+/* FILTRI DROPDOWN */
+.filt-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; position: relative; z-index: 10 }
+.filt-wrap { position: relative }
+.filt-btn { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 20px; border: 1.5px solid #e2e8f0; background: white; font-size: .78em; font-weight: 600; color: #718096; cursor: pointer; white-space: nowrap }
+.filt-btn.active { border-color: #3182ce; background: #ebf8ff; color: #2b6cb0 }
+.filt-count { background: #3182ce; color: white; border-radius: 10px; padding: 1px 6px; font-size: .72em; display: none }
+.filt-count.visible { display: inline }
+.filt-panel { display: none; position: absolute; top: calc(100% + 6px); left: 0; width: 210px; background: white; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.12); z-index: 50; overflow: hidden }
+.filt-panel.open { display: block }
+.filt-panel-right { left: auto; right: 0; width: 180px }
+.filt-search-wrap { padding: 8px 10px; border-bottom: 1px solid #f0f4f8 }
+.filt-search-wrap input { width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 10px; font-size: .78em; outline: none; box-sizing: border-box }
+.filt-opts { max-height: 200px; overflow-y: auto }
+.filt-opts label { display: flex; align-items: center; gap: 10px; padding: 9px 12px; font-size: .82em; cursor: pointer; border-bottom: 1px solid #f7fafc }
+.filt-opts label:last-child { border-bottom: none }
+.filt-opts label:hover { background: #f7fafc }
+.filt-opts label.rag-selected { background: #ebf8ff; color: #2b6cb0; font-weight: 600 }
+.filt-footer { padding: 8px 12px; border-top: 1px solid #f0f4f8; display: flex; justify-content: space-between }
+.filt-footer button { font-size: .72em; border: none; background: none; cursor: pointer }
+.filt-footer button:first-child { color: #718096 }
+.filt-footer button:last-child { color: #3182ce; font-weight: 600 }
+.filt-toggle-wrap { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 20px; border: 1.5px solid #e2e8f0; background: white; font-size: .78em; font-weight: 600; color: #718096 }
+.filt-mid-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px }
+.prod-count { font-size: .72em; color: #a0aec0 }
+/* CHIP CLICCABILE */
+.stag-chip-wrap { cursor: pointer }
+.stag-chip-wrap:active .stag-chip { opacity: .7 }
 /* PRODOTTI SOTTO-MENU */
 .prodotti-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px }
 .prodotti-card { background: white; border-radius: 14px; padding: 20px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.07); cursor: pointer; text-align: center; transition: transform .15s }
@@ -1191,124 +1231,170 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
 <!-- PAGINA PRODOTTI -->
 <div class="page" id="page-prodotti">
 
-  <!-- MAIN PRODOTTI -->
+  <!-- MAIN con tab secondarie -->
   <div id="prodotti-main">
     <h1>Prodotti</h1>
-    <div class="prodotti-menu">
-      <div class="prodotti-card" onclick="showProdottiSub('sub-pasti')">
-        <div class="pc-icon">🍽️</div>
-        <div class="pc-label">Pasti</div>
-        <div class="pc-desc">Lista pasti del piano</div>
-      </div>
-      <div class="prodotti-card" onclick="showProdottiSub('sub-stagionalita')">
-        <div class="pc-icon">🥦</div>
-        <div class="pc-label">Stagionalità</div>
-        <div class="pc-desc">Prodotti per stagione</div>
-      </div>
-      <div class="prodotti-card" onclick="showProdottiSub('sub-articoli')">
-        <div class="pc-icon">📦</div>
-        <div class="pc-label">Articoli</div>
-        <div class="pc-desc">Tutti gli articoli usati</div>
-      </div>
-      <div class="prodotti-card soon">
-        <div class="pc-icon">📖</div>
-        <div class="pc-label">Ricette</div>
-        <div class="pc-desc">Prossimamente</div>
-      </div>
+    <div class="sec-tabs">
+      <button class="sec-tab active" id="ptab-prodotti" onclick="showSecTab('prodotti',this)">Prodotti</button>
+      <button class="sec-tab" id="ptab-articoli" onclick="showSecTab('articoli',this)">Articoli</button>
+      <button class="sec-tab" id="ptab-pasti" onclick="showSecTab('pasti',this)">Pasti</button>
     </div>
-  </div>
 
-  <!-- SOTTO-PAGINA PASTI -->
-  <div class="subpage" id="sub-pasti">
-    <div class="subpage-header">
-      <button class="back-btn" onclick="hideProdottiSub()">‹</button>
-      <h2>Pasti</h2>
-    </div>
-    <div class="placeholder-page">
-      <div class="placeholder-icon">🍽️</div>
-      <div class="placeholder-title">Lista Pasti</div>
-      <div class="placeholder-desc">Qui verranno elencati i pasti con codice PAS001+,<br>composti dagli articoli del piano.</div>
-    </div>
-  </div>
-
-  <!-- SOTTO-PAGINA STAGIONALITÀ -->
-  <div class="subpage" id="sub-stagionalita">
-    <div class="subpage-header">
-      <button class="back-btn" onclick="hideProdottiSub()">‹</button>
-      <h2>Stagionalità</h2>
-    </div>
-    <div style="padding-top:8px">
+    <!-- TAB: PRODOTTI -->
+    <div class="sec-content active" id="seccontent-prodotti">
       <div class="stag-search-bar" id="stagSearchBar">
         <span class="search-icon">🔍</span>
-        <input type="text" id="stagSearch" placeholder="Cerca un prodotto..." oninput="stagFiltra(this.value)">
-        <button class="clear-btn" onclick="stagClear()">✕</button>
+        <input type="text" id="stagSearch" placeholder="Cerca un prodotto..." oninput="prodFiltra(this.value)">
+        <button class="clear-btn" onclick="prodClear()">✕</button>
       </div>
-      <div class="stag-tabs">
-        <button class="stag-tab primavera" id="stab-primavera" onclick="stagShowSeason('primavera',this)">🌸 Primavera</button>
-        <button class="stag-tab estate" id="stab-estate" onclick="stagShowSeason('estate',this)">☀️ Estate</button>
-        <button class="stag-tab autunno" id="stab-autunno" onclick="stagShowSeason('autunno',this)">🍂 Autunno</button>
-        <button class="stag-tab inverno" id="stab-inverno" onclick="stagShowSeason('inverno',this)">❄️ Inverno</button>
+      <!-- FILTRI ROW -->
+      <div class="filt-row">
+        <div class="filt-wrap" id="fw-categoria">
+          <button class="filt-btn" id="fb-categoria" onclick="toggleDropdown('categoria')">
+            Categoria <span class="filt-count" id="fc-categoria"></span> ▾
+          </button>
+          <div class="filt-panel" id="fp-categoria">
+            <div class="filt-search-wrap"><input type="text" placeholder="Cerca categoria..." oninput="filterOpts('categoria',this.value)"></div>
+            <div class="filt-opts" id="fo-categoria">
+              <label><input type="checkbox" value="frutta" onchange="updateCount('categoria')"> 🍎 Frutta</label>
+              <label><input type="checkbox" value="frutta_secca" onchange="updateCount('categoria')"> 🥜 Frutta secca</label>
+              <label><input type="checkbox" value="verdura" onchange="updateCount('categoria')"> 🥦 Verdura</label>
+              <label><input type="checkbox" value="pesce" onchange="updateCount('categoria')"> 🐟 Pesce</label>
+              <label><input type="checkbox" value="cereali" onchange="updateCount('categoria')"> 🌾 Cereali e tuberi</label>
+              <label><input type="checkbox" value="prodotti_da_forno" onchange="updateCount('categoria')"> 🍞 Prodotti da forno</label>
+            </div>
+            <div class="filt-footer">
+              <button onclick="deselectAll('categoria')">Deseleziona tutto</button>
+              <button onclick="applyFilt('categoria')">Applica</button>
+            </div>
+          </div>
+        </div>
+        <div class="filt-wrap" id="fw-macro">
+          <button class="filt-btn" id="fb-macro" onclick="toggleDropdown('macro')">
+            Macro <span class="filt-count" id="fc-macro"></span> ▾
+          </button>
+          <div class="filt-panel" id="fp-macro">
+            <div class="filt-opts" id="fo-macro">
+              <label><input type="checkbox" value="proteine" onchange="updateCount('macro')"> 💪 Proteine</label>
+              <label><input type="checkbox" value="carboidrati" onchange="updateCount('macro')"> 🌾 Carboidrati</label>
+              <label><input type="checkbox" value="grassi" onchange="updateCount('macro')"> 🥑 Grassi</label>
+              <label><input type="checkbox" value="fibre" onchange="updateCount('macro')"> 🥬 Fibre</label>
+            </div>
+            <div class="filt-footer">
+              <button onclick="deselectAll('macro')">Deseleziona tutto</button>
+              <button onclick="applyFilt('macro')">Applica</button>
+            </div>
+          </div>
+        </div>
+        <div class="filt-wrap" id="fw-stagione">
+          <button class="filt-btn" id="fb-stagione" onclick="toggleDropdown('stagione')">
+            Stagione <span class="filt-count" id="fc-stagione"></span> ▾
+          </button>
+          <div class="filt-panel" id="fp-stagione">
+            <div class="filt-opts" id="fo-stagione">
+              <label><input type="checkbox" value="primavera" onchange="updateCount('stagione')"> 🌸 Primavera</label>
+              <label><input type="checkbox" value="estate" onchange="updateCount('stagione')"> ☀️ Estate</label>
+              <label><input type="checkbox" value="autunno" onchange="updateCount('stagione')"> 🍂 Autunno</label>
+              <label><input type="checkbox" value="inverno" onchange="updateCount('stagione')"> ❄️ Inverno</label>
+            </div>
+            <div class="filt-footer">
+              <button onclick="deselectAll('stagione')">Deseleziona tutto</button>
+              <button onclick="applyFilt('stagione')">Applica</button>
+            </div>
+          </div>
+        </div>
+        <div class="filt-toggle-wrap">
+          🗓 Ora
+          <label class="toggle-switch">
+            <input type="checkbox" id="filtroNow" onchange="aggiornaVistaProdotti()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
       </div>
-      <div id="stag-seasons">
-        <div class="stag-season" id="stag-primavera"></div>
-        <div class="stag-season" id="stag-estate"></div>
-        <div class="stag-season" id="stag-autunno"></div>
-        <div class="stag-season" id="stag-inverno"></div>
+      <div class="filt-mid-row">
+        <span class="prod-count" id="prod-count"></span>
+        <div class="filt-wrap" id="fw-raggrupp">
+          <button class="filt-btn" id="fb-raggrupp" onclick="toggleDropdown('raggrupp')">
+            Raggruppa: <strong id="raggrupp-label">Categoria</strong> ▾
+          </button>
+          <div class="filt-panel filt-panel-right" id="fp-raggrupp">
+            <div class="filt-opts" id="fo-raggrupp">
+              <label class="rag-selected"><input type="radio" name="raggrupp" value="categoria" checked onchange="selectRaggrupp('categoria')"> Per categoria</label>
+              <label><input type="radio" name="raggrupp" value="macro" onchange="selectRaggrupp('macro')"> Per macro</label>
+              <label><input type="radio" name="raggrupp" value="nessuno" onchange="selectRaggrupp('nessuno')"> Nessuno</label>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="search-results" id="stag-search-results"></div>
+            <div id="prod-grid"></div>
+      <div class="search-results" id="prod-search-results"></div>
       <p class="stag-nota">~ Dati da fonti standard italiane di stagionalità</p>
+    </div>
+
+    <!-- TAB: ARTICOLI -->
+    <div class="sec-content" id="seccontent-articoli">
+      <div class="art-filtri">
+        <button class="art-filtro active" onclick="artFiltra('tutti',this)">Tutti</button>
+        <button class="art-filtro" onclick="artFiltra('comprato',this)">✓ Comprati</button>
+        <button class="art-filtro" onclick="artFiltra('homemade',this)">🏠 Home made</button>
+      </div>
+      <div style="background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)">
+        <table class="art-table" id="art-table">
+          <tr><th>Cod.</th><th>Articolo</th><th>Tipo</th></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART001</td><td class="art-nome">Yogurt greco 0% Mevgal</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART002</td><td class="art-nome">Granola bio Verso Natura Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART003</td><td class="art-nome">Miele di acacia bio Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART004</td><td class="art-nome">Banana</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART005</td><td class="art-nome">Uova intere</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART006</td><td class="art-nome">Albumi d'uovo</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART007</td><td class="art-nome">Fiocchi di latte 3% Piacersi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART008</td><td class="art-nome">Crackers fiori d'acqua</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART009</td><td class="art-nome">BBmix Proteico Ventura</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART010</td><td class="art-nome">Riso basmati integrale Scotti</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART011</td><td class="art-nome">Merluzzo surgelato Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART012</td><td class="art-nome">Spinaci surgelati bio Verso Natura</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART013</td><td class="art-nome">Olio EVO</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART014</td><td class="art-nome">Mela</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART015</td><td class="art-nome">Crema di riso Mellin</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART016</td><td class="art-nome">HTP Whey Idrolizzate</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART017</td><td class="art-nome">Mandorle</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART018</td><td class="art-nome">Kiwi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART019</td><td class="art-nome">Minestrone Alce Nero</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART020</td><td class="art-nome">Sgombro al naturale Delicius</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART021</td><td class="art-nome">Fragole</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART022</td><td class="art-nome">Parmareggio Snack</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART023</td><td class="art-nome">Hamburger di vitello</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART024</td><td class="art-nome">Fagiolini primavera Findus</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART025</td><td class="art-nome">Piadina fresca a spicchi Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART026</td><td class="art-nome">Petto di pollo</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART027</td><td class="art-nome">Contorno misto Orogel</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART028</td><td class="art-nome">Pesca</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART029</td><td class="art-nome">Vellutata zucca/lenticchie Piacersi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART030</td><td class="art-nome">Lenticchie Bio Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART031</td><td class="art-nome">Ceci secchi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
+          <tr data-tipo="comprato"><td class="art-code">ART032</td><td class="art-nome">Pancake Piacersi Conad</td><td><span class="art-badge discontinued">✗ Discontinued</span></td></tr>
+          <tr data-tipo="homemade"><td class="art-code">ART033</td><td class="art-nome">Pancake homemade</td><td><span class="art-badge homemade">🏠 Home made</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: PASTI -->
+    <div class="sec-content" id="seccontent-pasti">
+      <div class="placeholder-page">
+        <div class="placeholder-icon">🍽️</div>
+        <div class="placeholder-title">Lista Pasti</div>
+        <div class="placeholder-desc">Qui verranno elencati i pasti con codice PAS001+,<br>composti dagli articoli del piano.</div>
+      </div>
     </div>
   </div>
 
-  <!-- SOTTO-PAGINA ARTICOLI -->
-  <div class="subpage" id="sub-articoli">
+  <!-- DETTAGLIO PRODOTTO -->
+  <div class="subpage" id="prod-detail">
     <div class="subpage-header">
-      <button class="back-btn" onclick="hideProdottiSub()">‹</button>
-      <h2>Articoli</h2>
+      <button class="back-btn" onclick="hideProdDetail()">‹</button>
+      <h2 id="prod-detail-nome"></h2>
     </div>
-    <div class="art-filtri">
-      <button class="art-filtro active" onclick="artFiltra('tutti',this)">Tutti</button>
-      <button class="art-filtro" onclick="artFiltra('comprato',this)">✓ Comprati</button>
-      <button class="art-filtro" onclick="artFiltra('homemade',this)">🏠 Home made</button>
-    </div>
-    <div style="background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)">
-      <table class="art-table" id="art-table">
-        <tr><th>Cod.</th><th>Articolo</th><th>Tipo</th></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART001</td><td class="art-nome">Yogurt greco 0% Mevgal</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART002</td><td class="art-nome">Granola bio Verso Natura Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART003</td><td class="art-nome">Miele di acacia bio Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART004</td><td class="art-nome">Banana</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART005</td><td class="art-nome">Uova intere</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART006</td><td class="art-nome">Albumi d'uovo</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART007</td><td class="art-nome">Fiocchi di latte 3% Piacersi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART008</td><td class="art-nome">Crackers fiori d'acqua</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART009</td><td class="art-nome">BBmix Proteico Ventura</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART010</td><td class="art-nome">Riso basmati integrale Scotti</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART011</td><td class="art-nome">Merluzzo surgelato Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART012</td><td class="art-nome">Spinaci surgelati bio Verso Natura</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART013</td><td class="art-nome">Olio EVO</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART014</td><td class="art-nome">Mela</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART015</td><td class="art-nome">Crema di riso Mellin</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART016</td><td class="art-nome">HTP Whey Idrolizzate</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART017</td><td class="art-nome">Mandorle</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART018</td><td class="art-nome">Kiwi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART019</td><td class="art-nome">Minestrone Alce Nero</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART020</td><td class="art-nome">Sgombro al naturale Delicius</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART021</td><td class="art-nome">Fragole</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART022</td><td class="art-nome">Parmareggio Snack</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART023</td><td class="art-nome">Hamburger di vitello</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART024</td><td class="art-nome">Fagiolini primavera Findus</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART025</td><td class="art-nome">Piadina fresca a spicchi Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART026</td><td class="art-nome">Petto di pollo</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART027</td><td class="art-nome">Contorno misto Orogel</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART028</td><td class="art-nome">Pesca</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART029</td><td class="art-nome">Vellutata zucca/lenticchie Piacersi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART030</td><td class="art-nome">Lenticchie Bio Conad</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART031</td><td class="art-nome">Ceci secchi</td><td><span class="art-badge comprato">✓ Comprato</span></td></tr>
-        <tr data-tipo="comprato"><td class="art-code">ART032</td><td class="art-nome">Pancake Piacersi Conad</td><td><span class="art-badge discontinued">✗ Discontinued</span></td></tr>
-        <tr data-tipo="homemade"><td class="art-code">ART033</td><td class="art-nome">Pancake homemade</td><td><span class="art-badge homemade">🏠 Home made</span></td></tr>
-      </table>
-    </div>
+    <div id="prod-detail-content"></div>
   </div>
 
 </div>
@@ -1650,7 +1736,7 @@ function showPage(name, btn) {
   document.getElementById('page-' + name).classList.add('active');
   btn.classList.add('active');
   hideSubpage();
-  hideProdottiSub();
+  if(name === 'prodotti') prodottiInit();
 }
 function showSubpage(id) {
   document.getElementById('utente-main').style.display = 'none';
@@ -1663,22 +1749,200 @@ function hideSubpage() {
   const main = document.getElementById('utente-main');
   if (main) main.style.display = 'block';
 }
-function showProdottiSub(id) {
-  document.getElementById('prodotti-main').style.display = 'none';
-  document.querySelectorAll('#page-prodotti .subpage').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if(id === 'sub-stagionalita') stagInit();
+// ── PRODOTTI NAV ──────────────────────────────────────────────────────────────
+function showSecTab(tab, btn) {
+  document.querySelectorAll('.sec-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sec-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('seccontent-' + tab).classList.add('active');
 }
-function hideProdottiSub() {
-  document.querySelectorAll('#page-prodotti .subpage').forEach(p => p.classList.remove('active'));
+
+function hideProdDetail() {
+  document.getElementById('prod-detail').classList.remove('active');
   document.getElementById('prodotti-main').style.display = 'block';
 }
+
 function artFiltra(tipo, btn) {
   document.querySelectorAll('.art-filtro').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('#art-table tr[data-tipo]').forEach(row => {
     row.style.display = (tipo === 'tutti' || row.dataset.tipo === tipo) ? '' : 'none';
   });
+}
+
+// ── PRODOTTI FILTRI ────────────────────────────────────────────────────────────
+const _filtSel = {categoria:[], macro:[], stagione:[]}; let _raggrupp = 'categoria';
+let _prodFlat = null;
+
+function buildProdFlat() {
+  const map = {};
+  ['primavera','estate','autunno','inverno'].forEach(stagione => {
+    STAGIONALE[stagione].prodotti.forEach(p => {
+      const key = p.nome + '_' + p.categoria;
+      if (!map[key]) map[key] = {nome:p.nome, categoria:p.categoria, macro:p.macro, stagioni:[stagione], mesi:p.mesi};
+      else if (!map[key].stagioni.includes(stagione)) map[key].stagioni.push(stagione);
+    });
+  });
+  return Object.values(map);
+}
+
+function getProdFlat() {
+  if (!_prodFlat) _prodFlat = buildProdFlat();
+  return _prodFlat;
+}
+
+function toggleDropdown(id) {
+  const panel = document.getElementById('fp-' + id);
+  if (!panel) return;
+  const isOpen = panel.classList.contains('open');
+  closeAllDropdowns();
+  if (!isOpen) panel.classList.add('open');
+}
+function closeAllDropdowns() {
+  document.querySelectorAll('.filt-panel').forEach(p => p.classList.remove('open'));
+}
+function filterOpts(id, q) {
+  document.querySelectorAll('#fo-' + id + ' label').forEach(l => {
+    l.style.display = l.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+function updateCount(id) {
+  const checks = [...document.querySelectorAll('#fo-' + id + ' input:checked')];
+  const badge = document.getElementById('fc-' + id);
+  const btn = document.getElementById('fb-' + id);
+  if (badge) { badge.textContent = checks.length; badge.classList.toggle('visible', checks.length > 0); }
+  if (btn) btn.classList.toggle('active', checks.length > 0);
+}
+function deselectAll(id) {
+  document.querySelectorAll('#fo-' + id + ' input').forEach(cb => cb.checked = false);
+  updateCount(id);
+}
+function applyFilt(id) {
+  _filtSel[id] = [...document.querySelectorAll('#fo-' + id + ' input:checked')].map(cb => cb.value);
+  closeAllDropdowns();
+  aggiornaVistaProdotti();
+}
+function selectRaggrupp(val) {
+  _raggrupp = val;
+  const labels = {categoria:'Categoria', macro:'Macro', nessuno:'Nessuno'};
+  const el = document.getElementById('raggrupp-label');
+  if (el) el.textContent = labels[val];
+  document.querySelectorAll('#fo-raggrupp label').forEach(l => {
+    l.classList.toggle('rag-selected', l.querySelector('input').value === val);
+  });
+  closeAllDropdowns();
+  aggiornaVistaProdotti();
+}
+document.addEventListener('click', e => { if (!e.target.closest('.filt-wrap')) closeAllDropdowns(); });
+
+function renderGruppi(prodotti, groupKey, orderArr, infoObj) {
+  const gruppi = {};
+  prodotti.forEach(p => { const k = p[groupKey]; if (!gruppi[k]) gruppi[k] = []; gruppi[k].push(p); });
+  const leggenda = `<div class="stag-leggenda">
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div>
+    <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div>
+  </div>`;
+  return orderArr.filter(k => gruppi[k]).map(k => {
+    const info = infoObj[k];
+    return `<div class="stag-categoria">
+      <div class="stag-cat-header"><span class="stag-cat-icon">${info.icon}</span><span class="stag-cat-title">${info.label}</span></div>
+      <div class="stag-products">${gruppi[k].map(p => renderChip(p)).join('')}</div>
+    </div>`;
+  }).join('') + leggenda;
+}
+
+function aggiornaVistaProdotti() {
+  const now = new Date().getMonth() + 1;
+  const soloOra = document.getElementById('filtroNow')?.checked;
+  let prodotti = getProdFlat();
+  if (_filtSel.stagione.length > 0) prodotti = prodotti.filter(p => p.stagioni.some(s => _filtSel.stagione.includes(s)));
+  if (_filtSel.categoria.length > 0) prodotti = prodotti.filter(p => _filtSel.categoria.includes(p.categoria));
+  if (_filtSel.macro.length > 0) prodotti = prodotti.filter(p => _filtSel.macro.includes(p.macro));
+  if (soloOra) prodotti = prodotti.filter(p => p.mesi.includes(now));
+  const countEl = document.getElementById('prod-count');
+  if (countEl) countEl.textContent = prodotti.length + ' prodott' + (prodotti.length === 1 ? 'o' : 'i');
+  const grid = document.getElementById('prod-grid');
+  if (!grid) return;
+  if (prodotti.length === 0) { grid.innerHTML = '<div class="no-results">Nessun prodotto trovato</div>'; return; }
+  if (_raggrupp === 'categoria') grid.innerHTML = renderGruppi(prodotti, 'categoria', CAT_ORDER, CAT_INFO);
+  else if (_raggrupp === 'macro') grid.innerHTML = renderGruppi(prodotti, 'macro', MACRO_ORDER, MACRO_INFO);
+  else grid.innerHTML = `<div class="stag-categoria"><div class="stag-products">${prodotti.map(p => renderChip(p)).join('')}</div></div>` + `<div class="stag-leggenda"><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div><div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div></div>`;
+}
+
+function prodFiltra(q) {
+  const bar = document.getElementById('stagSearchBar');
+  if(bar) bar.classList.toggle('has-text', q.length > 0);
+  const grid = document.getElementById('prod-grid');
+  const results = document.getElementById('prod-search-results');
+  if (!q.trim()) { prodClear(); return; }
+  if(grid) grid.style.display = 'none';
+  if(results) results.classList.add('active');
+  const qLow = q.toLowerCase();
+  let prodotti = getProdFlat().filter(p => p.nome.toLowerCase().includes(qLow));
+  const gruppi = {};
+  prodotti.forEach(p => { if (!gruppi[p.categoria]) gruppi[p.categoria] = []; gruppi[p.categoria].push(p); });
+  if(results) results.innerHTML = prodotti.length
+    ? ['frutta','verdura','pesce','carboidrati'].filter(cat => gruppi[cat]).map(cat => {
+        const info = CAT_INFO[cat];
+        return `<div class="search-group">
+          <div class="search-group-title">${info.icon} ${info.label}</div>
+          <div class="stag-products">${gruppi[cat].map(p => renderChip(p)).join('')}</div>
+        </div>`;
+      }).join('')
+    : '<div class="no-results">Nessun prodotto trovato</div>';
+}
+
+function prodClear() {
+  const el = document.getElementById('stagSearch');
+  if(el) el.value = '';
+  const bar = document.getElementById('stagSearchBar');
+  if(bar) bar.classList.remove('has-text');
+  const results = document.getElementById('prod-search-results');
+  if(results) results.classList.remove('active');
+  const grid = document.getElementById('prod-grid');
+  if(grid) grid.style.display = 'block';
+}
+
+function showProdDetail(pJson) {
+  const p = typeof pJson === 'string' ? JSON.parse(pJson) : pJson;
+  document.getElementById('prodotti-main').style.display = 'none';
+  document.getElementById('prod-detail').classList.add('active');
+  document.getElementById('prod-detail-nome').textContent = p.nome;
+  const cat = CAT_INFO[p.categoria];
+  const cls = chipClass(p.mesi);
+  const clsLabel = {'in-stagione':'In stagione','inizio-stagione':'Inizio stagione','fine-stagione':'Fine stagione','fuori-stagione':'Fuori stagione'}[cls];
+  const stagLabel = p.stagioni.map(s => STAGIONALE[s].label).join(' · ');
+  document.getElementById('prod-detail-content').innerHTML = `
+    <div style="padding:0 16px">
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <span style="background:#f7fafc;border:1.5px solid #e2e8f0;border-radius:20px;padding:4px 12px;font-size:.82em">${cat.icon} ${cat.label}</span>
+        <span class="stag-chip ${cls}" style="border-radius:20px;padding:4px 12px;font-size:.82em">${clsLabel}</span>
+        <span style="background:#f7fafc;border:1.5px solid #e2e8f0;border-radius:20px;padding:4px 12px;font-size:.82em">${MACRO_INFO[p.macro]?.icon} ${MACRO_INFO[p.macro]?.label}</span>
+      </div>
+      <div class="utente-section" style="margin:0 0 12px">
+        <div class="utente-section-title">Stagionalità</div>
+        <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+          <div>${renderChip(p)}</div>
+          <div style="font-size:.78em;color:#718096">${stagLabel}</div>
+        </div>
+      </div>
+      <div class="utente-section" style="margin:0 0 12px">
+        <div class="utente-section-title">Valori nutrizionali (per 100g)</div>
+        <div style="padding:12px 16px;font-size:.8em;color:#a0aec0;font-style:italic">~ Valori da fonti standard — verranno aggiornati dagli articoli collegati</div>
+      </div>
+      <div class="utente-section" style="margin:0">
+        <div class="utente-section-title">Articoli collegati</div>
+        <div style="padding:14px 16px;font-size:.82em;color:#a0aec0;font-style:italic">Nessun articolo collegato — funzionalità in arrivo</div>
+      </div>
+    </div>`;
+}
+
+function prodottiInit() {
+  aggiornaVistaProdotti();
+  document.getElementById('ptab-prodotti').click();
 }
 function saveAutoDay(val) {
   try { localStorage.setItem('dieta_autoday', val ? '1' : '0'); } catch(e) {}
@@ -1691,36 +1955,259 @@ function loadAutoDay() {
   } catch(e) { return false; }
 }
 // ── STAGIONALITÀ ─────────────────────────────────────────────────────────────
+const MESI_NOMI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+
 const STAGIONALE = {
   primavera: {
-    frutta: ['Fragole','Ciliegie','Albicocche','Kiwi','Lamponi','Arance','Limoni','Mandorle fresche'],
-    verdura: ['Asparagi','Piselli','Fave','Carciofi','Spinaci','Lattuga','Ravanelli','Agretti','Rucola','Bietole'],
-    pesce: ['Branzino','Orata','Sgombro','Sardine','Trota','Calamari','Vongole','Cozze']
+    label: '🌸 Primavera (Mar · Mag)',
+    prodotti: [
+      {nome:'Fragole', mesi:[4, 5, 6], categoria:'frutta', macro:'fibre'},
+      {nome:'Ciliegie', mesi:[5, 6, 7], categoria:'frutta', macro:'fibre'},
+      {nome:'Kiwi', mesi:[10, 11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Arance', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Limoni', mesi:[11, 12, 1, 2, 3, 4], categoria:'frutta', macro:'fibre'},
+      {nome:'Pompelmo', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Asparagi', mesi:[3, 4, 5], categoria:'verdura', macro:'fibre'},
+      {nome:'Piselli', mesi:[4, 5, 6], categoria:'verdura', macro:'fibre'},
+      {nome:'Fave', mesi:[3, 4, 5], categoria:'verdura', macro:'fibre'},
+      {nome:'Carciofi', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Spinaci', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Lattuga', mesi:[4, 5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Ravanelli', mesi:[3, 4, 5, 9, 10], categoria:'verdura', macro:'fibre'},
+      {nome:'Agretti', mesi:[3, 4, 5], categoria:'verdura', macro:'fibre'},
+      {nome:'Rucola', mesi:[4, 5, 6, 7, 8, 9, 10], categoria:'verdura', macro:'fibre'},
+      {nome:'Bietole', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Basilico', mesi:[5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sgombro', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Sardine', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Calamari', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Polpo', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Tonno', mesi:[5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Vongole', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
+      {nome:'Cozze', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
+      {nome:'Seppie', mesi:[2, 3, 4, 5, 9, 10, 11], categoria:'pesce', macro:'proteine'},
+      {nome:'Merluzzo', mesi:[9, 10, 11, 12, 1, 2, 3], categoria:'pesce', macro:'proteine'},
+      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+    ],
   },
   estate: {
-    frutta: ['Pesche','Albicocche','Melone','Anguria','Fichi','More','Mirtilli','Prugne','Lamponi','Fragole','Ciliegie'],
-    verdura: ['Pomodori','Zucchine','Melanzane','Peperoni','Cetrioli','Fagiolini','Basilico','Mais','Radicchio','Rucola'],
-    pesce: ['Tonno','Sgombro','Sardine','Branzino','Orata','Polpo','Seppie','Gamberi','Cozze','Vongole']
+    label: '☀️ Estate (Giu · Ago)',
+    prodotti: [
+      {nome:'Fragole', mesi:[4, 5, 6], categoria:'frutta', macro:'fibre'},
+      {nome:'Ciliegie', mesi:[5, 6, 7], categoria:'frutta', macro:'fibre'},
+      {nome:'Albicocche', mesi:[6, 7], categoria:'frutta', macro:'fibre'},
+      {nome:'Lamponi', mesi:[6, 7, 8], categoria:'frutta', macro:'fibre'},
+      {nome:'Pesche', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Melone', mesi:[6, 7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Anguria', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Fichi', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
+      {nome:'More', mesi:[7, 8], categoria:'frutta', macro:'fibre'},
+      {nome:'Mirtilli', mesi:[7, 8], categoria:'frutta', macro:'fibre'},
+      {nome:'Prugne', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Uva', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
+      {nome:'Pere', mesi:[8, 9, 10, 11], categoria:'frutta', macro:'fibre'},
+      {nome:'Mandorle fresche', mesi:[8, 9], categoria:'frutta_secca', macro:'grassi'},
+      {nome:'Nocciole', mesi:[8, 9, 10], categoria:'frutta_secca', macro:'grassi'},
+      {nome:'Piselli', mesi:[4, 5, 6], categoria:'verdura', macro:'fibre'},
+      {nome:'Lattuga', mesi:[4, 5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Rucola', mesi:[4, 5, 6, 7, 8, 9, 10], categoria:'verdura', macro:'fibre'},
+      {nome:'Pomodori', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Zucchine', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Melanzane', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Peperoni', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Cetrioli', mesi:[6, 7, 8], categoria:'verdura', macro:'fibre'},
+      {nome:'Fagiolini', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Basilico', mesi:[5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Mais', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sgombro', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Sardine', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Calamari', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Polpo', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Tonno', mesi:[5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+    ],
   },
   autunno: {
-    frutta: ['Uva','Mele','Pere','Fichi','Melograno','Kaki','Castagne','Noci','Nocciole','Mandarini'],
-    verdura: ['Zucca','Broccoli','Cavolfiore','Cavolo','Funghi','Radicchio','Spinaci','Bietole','Porri','Finocchi'],
-    pesce: ['Branzino','Orata','Sgombro','Merluzzo','Polpo','Calamari','Cozze','Vongole','Seppie']
+    label: '🍂 Autunno (Set · Nov)',
+    prodotti: [
+      {nome:'Kiwi', mesi:[10, 11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Arance', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Limoni', mesi:[11, 12, 1, 2, 3, 4], categoria:'frutta', macro:'fibre'},
+      {nome:'Pesche', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Melone', mesi:[6, 7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Anguria', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Fichi', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
+      {nome:'Prugne', mesi:[7, 8, 9], categoria:'frutta', macro:'fibre'},
+      {nome:'Uva', mesi:[8, 9, 10], categoria:'frutta', macro:'fibre'},
+      {nome:'Mele', mesi:[9, 10, 11, 12], categoria:'frutta', macro:'fibre'},
+      {nome:'Pere', mesi:[8, 9, 10, 11], categoria:'frutta', macro:'fibre'},
+      {nome:'Melograno', mesi:[9, 10, 11], categoria:'frutta', macro:'fibre'},
+      {nome:'Kaki', mesi:[10, 11, 12], categoria:'frutta', macro:'fibre'},
+      {nome:'Mandarini', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
+      {nome:'Pompelmo', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Clementine', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
+      {nome:'Mandorle fresche', mesi:[8, 9], categoria:'frutta_secca', macro:'grassi'},
+      {nome:'Noci', mesi:[9, 10, 11], categoria:'frutta_secca', macro:'grassi'},
+      {nome:'Nocciole', mesi:[8, 9, 10], categoria:'frutta_secca', macro:'grassi'},
+      {nome:'Carciofi', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Spinaci', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Lattuga', mesi:[4, 5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Ravanelli', mesi:[3, 4, 5, 9, 10], categoria:'verdura', macro:'fibre'},
+      {nome:'Rucola', mesi:[4, 5, 6, 7, 8, 9, 10], categoria:'verdura', macro:'fibre'},
+      {nome:'Bietole', mesi:[3, 4, 5, 9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Pomodori', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Zucchine', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Melanzane', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Peperoni', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Fagiolini', mesi:[6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Basilico', mesi:[5, 6, 7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Mais', mesi:[7, 8, 9], categoria:'verdura', macro:'fibre'},
+      {nome:'Radicchio', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Zucca', mesi:[9, 10, 11, 12], categoria:'verdura', macro:'fibre'},
+      {nome:'Broccoli', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
+      {nome:'Cavolfiore', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
+      {nome:'Cavolo', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Funghi', mesi:[9, 10, 11], categoria:'verdura', macro:'fibre'},
+      {nome:'Porri', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Finocchi', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
+      {nome:'Cavolo nero', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Verza', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Cardi', mesi:[11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sgombro', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Sardine', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Calamari', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Polpo', mesi:[4, 5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Tonno', mesi:[5, 6, 7, 8, 9], categoria:'pesce', macro:'proteine'},
+      {nome:'Vongole', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
+      {nome:'Cozze', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
+      {nome:'Seppie', mesi:[2, 3, 4, 5, 9, 10, 11], categoria:'pesce', macro:'proteine'},
+      {nome:'Merluzzo', mesi:[9, 10, 11, 12, 1, 2, 3], categoria:'pesce', macro:'proteine'},
+      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Patate dolci', mesi:[9, 10, 11, 12, 1, 2], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Castagne', mesi:[9, 10, 11], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+    ],
   },
   inverno: {
-    frutta: ['Arance','Mandarini','Limoni','Pompelmo','Kiwi','Mele','Pere','Clementine'],
-    verdura: ['Broccoli','Cavolfiore','Cavolo nero','Verza','Spinaci','Finocchi','Porri','Radicchio','Bietole','Cardi'],
-    pesce: ['Merluzzo','Branzino','Orata','Sogliola','Salmone','Cozze','Vongole','Gamberi']
-  }
+    label: '❄️ Inverno (Dic · Feb)',
+    prodotti: [
+      {nome:'Kiwi', mesi:[10, 11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Arance', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Limoni', mesi:[11, 12, 1, 2, 3, 4], categoria:'frutta', macro:'fibre'},
+      {nome:'Mele', mesi:[9, 10, 11, 12], categoria:'frutta', macro:'fibre'},
+      {nome:'Kaki', mesi:[10, 11, 12], categoria:'frutta', macro:'fibre'},
+      {nome:'Mandarini', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
+      {nome:'Pompelmo', mesi:[11, 12, 1, 2, 3], categoria:'frutta', macro:'fibre'},
+      {nome:'Clementine', mesi:[10, 11, 12, 1], categoria:'frutta', macro:'fibre'},
+      {nome:'Radicchio', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Zucca', mesi:[9, 10, 11, 12], categoria:'verdura', macro:'fibre'},
+      {nome:'Broccoli', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
+      {nome:'Cavolfiore', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
+      {nome:'Cavolo', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Porri', mesi:[9, 10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Finocchi', mesi:[9, 10, 11, 12, 1], categoria:'verdura', macro:'fibre'},
+      {nome:'Cavolo nero', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Verza', mesi:[10, 11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Cardi', mesi:[11, 12, 1, 2], categoria:'verdura', macro:'fibre'},
+      {nome:'Branzino', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Orata', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Trota', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Gamberi', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Sogliola', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Salmone', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'pesce', macro:'proteine'},
+      {nome:'Vongole', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
+      {nome:'Cozze', mesi:[9, 10, 11, 12, 1, 2, 3, 4], categoria:'pesce', macro:'proteine'},
+      {nome:'Seppie', mesi:[2, 3, 4, 5, 9, 10, 11], categoria:'pesce', macro:'proteine'},
+      {nome:'Merluzzo', mesi:[9, 10, 11, 12, 1, 2, 3], categoria:'pesce', macro:'proteine'},
+      {nome:'Riso basmati integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Pasta integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Farro perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Orzo perlato', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Quinoa', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Couscous integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Patate', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Patate dolci', mesi:[9, 10, 11, 12, 1, 2], categoria:'cereali', macro:'carboidrati'},
+      {nome:'Crackers integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Gallette di riso', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Pane integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Toast integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Piadina integrale', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+      {nome:'Fette biscottate integrali', mesi:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], categoria:'prodotti_da_forno', macro:'carboidrati'},
+    ],
+  },
 };
 
 const CAT_INFO = {
-  frutta: { icon: '🍎', label: 'Frutta' },
-  verdura: { icon: '🥦', label: 'Verdura' },
-  pesce: { icon: '🐟', label: 'Pesce' }
+  frutta:           { icon: '🍎', label: 'Frutta' },
+  frutta_secca:     { icon: '🥜', label: 'Frutta secca' },
+  verdura:          { icon: '🥦', label: 'Verdura' },
+  pesce:            { icon: '🐟', label: 'Pesce' },
+  cereali:          { icon: '🌾', label: 'Cereali e tuberi' },
+  prodotti_da_forno:{ icon: '🍞', label: 'Prodotti da forno' },
 };
+const MACRO_INFO = {
+  proteine:    { icon: '💪', label: 'Proteine' },
+  carboidrati: { icon: '🌾', label: 'Carboidrati' },
+  grassi:      { icon: '🥑', label: 'Grassi' },
+  fibre:       { icon: '🥬', label: 'Fibre' },
+};
+const CAT_ORDER = ['frutta','frutta_secca','verdura','pesce','cereali','prodotti_da_forno'];
+const MACRO_ORDER = ['proteine','carboidrati','grassi','fibre'];
 
-const STAG_NOMI = { primavera:'🌸 Primavera', estate:'☀️ Estate', autunno:'🍂 Autunno', inverno:'❄️ Inverno' };
+
 
 function getStagioneCorrente() {
   const m = new Date().getMonth() + 1;
@@ -1730,20 +2217,58 @@ function getStagioneCorrente() {
   return 'inverno';
 }
 
+function chipClass(mesi) {
+  if (mesi.length === 12) return 'tutto-anno';
+  const m = new Date().getMonth() + 1;
+  if (!mesi.includes(m)) return 'fuori-stagione';
+  const idx = mesi.indexOf(m);
+  if (idx === 0) return 'inizio-stagione';
+  if (idx === mesi.length - 1) return 'fine-stagione';
+  return 'in-stagione';
+}
+
+function mesiStr(mesi) {
+  if (mesi.length === 0 || mesi.length === 12) return '';
+  const primo = MESI_NOMI[mesi[0]-1];
+  const ultimo = MESI_NOMI[mesi[mesi.length-1]-1];
+  return primo === ultimo ? primo : `${primo} · ${ultimo}`;
+}
+
+function renderChip(p) {
+  const cls = chipClass(p.mesi);
+  const pJson = JSON.stringify({nome:p.nome, categoria:p.categoria, stagioni:p.stagioni, mesi:p.mesi});
+  return `<div class="stag-chip-wrap" onclick='showProdDetail(${JSON.stringify({nome:p.nome,categoria:p.categoria,stagioni:p.stagioni,mesi:p.mesi})})'>
+    <span class="stag-chip ${cls}">
+      <span class="stag-chip-nome">${p.nome}</span>
+      <span class="stag-chip-mesi">${mesiStr(p.mesi)}</span>
+    </span>
+  </div>`;
+}
+
 function stagBuildSeasons() {
   ['primavera','estate','autunno','inverno'].forEach(stagione => {
     const el = document.getElementById('stag-' + stagione);
     if (!el) return;
-    el.innerHTML = ['frutta','verdura','pesce'].map(cat => {
+    const tab = document.getElementById('stab-' + stagione);
+    if (tab) tab.textContent = STAGIONALE[stagione].label;
+    const bycat = {};
+    STAGIONALE[stagione].prodotti.forEach(p => {
+      if (!bycat[p.categoria]) bycat[p.categoria] = [];
+      bycat[p.categoria].push(p);
+    });
+    el.innerHTML = CAT_ORDER.filter(cat => bycat[cat]).map(cat => {
       const info = CAT_INFO[cat];
-      const chips = STAGIONALE[stagione][cat].map(p =>
-        `<span class="stag-chip ${stagione}">${p}</span>`
-      ).join('');
       return `<div class="stag-categoria">
         <div class="stag-cat-header"><span class="stag-cat-icon">${info.icon}</span><span class="stag-cat-title">${info.label}</span></div>
-        <div class="stag-products">${chips}</div>
+        <div class="stag-products">${bycat[cat].map(p => renderChip(p)).join('')}</div>
       </div>`;
-    }).join('');
+    }).join('') + `<div class="stag-leggenda">
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#63b3ed"></span>Tutto l'anno</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#38a169"></span>In stagione</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#d69e2e"></span>Inizio stagione</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#dd6b20"></span>Fine stagione</div>
+      <div class="stag-leg-item"><span class="stag-leg-dot" style="background:#cbd5e0"></span>Fuori stagione</div>
+    </div>`;
   });
 }
 
@@ -1759,31 +2284,28 @@ function stagShowSeason(stagione, btn) {
 function stagFiltra(q) {
   const bar = document.getElementById('stagSearchBar');
   bar.classList.toggle('has-text', q.length > 0);
-  if (!q.trim()) {
-    stagClear(); return;
-  }
+  if (!q.trim()) { stagClear(); return; }
   document.getElementById('stag-seasons').style.display = 'none';
   const resultsEl = document.getElementById('stag-search-results');
   resultsEl.classList.add('active');
   const qLow = q.toLowerCase();
-  let html = '';
-  let found = 0;
+  let html = '', found = 0;
   ['primavera','estate','autunno','inverno'].forEach(stagione => {
     let stagHtml = '';
     ['frutta','verdura','pesce'].forEach(cat => {
-      const matches = STAGIONALE[stagione][cat].filter(p => p.toLowerCase().includes(qLow));
+      const matches = STAGIONALE[stagione][cat].filter(p => p.nome.toLowerCase().includes(qLow));
       if (matches.length) {
         const info = CAT_INFO[cat];
         stagHtml += `<div style="margin-bottom:8px">
-          <div style="font-size:.72em;color:#a0aec0;margin-bottom:4px">${info.icon} ${info.label}</div>
-          <div class="stag-products">${matches.map(p=>`<span class="stag-chip ${stagione}">${p}</span>`).join('')}</div>
+          <div style="font-size:.72em;color:#a0aec0;margin-bottom:6px">${info.icon} ${info.label}</div>
+          <div class="stag-products">${matches.map(p => renderChip(p)).join('')}</div>
         </div>`;
         found += matches.length;
       }
     });
     if (stagHtml) {
       html += `<div class="search-group">
-        <div class="search-group-title">${STAG_NOMI[stagione]}</div>
+        <div class="search-group-title">${STAGIONALE[stagione].label}</div>
         ${stagHtml}
       </div>`;
     }
@@ -1804,8 +2326,6 @@ function stagInit() {
   const tab = document.getElementById('stab-' + stagione);
   if (tab) stagShowSeason(stagione, tab);
 }
-
-stagInit();
 updateMain(); updateSettingsPanel();
 const map={0:6,1:0,2:1,3:2,4:3,5:4,6:5};
 const autoDay = loadAutoDay();
