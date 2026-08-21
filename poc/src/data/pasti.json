@@ -15,7 +15,6 @@
         },
         {
           "prodotto_ref": "PRD0102",
-          "articolo_ref": "ART0003",
           "quantita_g": 10
         },
         {
@@ -48,7 +47,6 @@
         },
         {
           "prodotto_ref": "PRD0083",
-          "articolo_ref": "ART0008",
           "quantita_g": 30
         },
         {
@@ -73,22 +71,18 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0073",
-          "articolo_ref": "ART0010",
           "quantita_g": 100
         },
         {
           "prodotto_ref": "PRD0072",
-          "articolo_ref": "ART0011",
           "quantita_g": 250
         },
         {
           "prodotto_ref": "PRD0032",
-          "articolo_ref": "ART0012",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0101",
-          "articolo_ref": "ART0013",
           "quantita_g": 10
         }
       ],
@@ -130,11 +124,9 @@
       "id": "PAS0005",
       "nome": "Post-workout fisso — crema riso whey banana mandorle",
       "tempo_prep_min": 5,
-      "note": "Pasto fisso post-allenamento per tutti i giorni di palestra",
       "componenti": [
         {
           "prodotto_ref": "PRD0082",
-          "articolo_ref": "ART0015",
           "quantita_g": 70
         },
         {
@@ -175,7 +167,6 @@
         },
         {
           "prodotto_ref": "PRD0102",
-          "articolo_ref": "ART0003",
           "quantita_g": 8
         },
         {
@@ -212,7 +203,6 @@
         },
         {
           "prodotto_ref": "PRD0083",
-          "articolo_ref": "ART0008",
           "quantita_g": 30
         }
       ],
@@ -233,17 +223,14 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0073",
-          "articolo_ref": "ART0010",
           "quantita_g": 80
         },
         {
           "prodotto_ref": "PRD0105",
-          "articolo_ref": "ART0019",
           "quantita_g": 350
         },
         {
           "prodotto_ref": "PRD0064",
-          "articolo_ref": "ART0020",
           "quantita_g": 125
         },
         {
@@ -268,7 +255,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0093",
-          "articolo_ref": "ART0022",
           "quantita_g": 20
         },
         {
@@ -297,17 +283,14 @@
         },
         {
           "prodotto_ref": "PRD0043",
-          "articolo_ref": "ART0024",
           "quantita_g": 200
         },
         {
           "prodotto_ref": "PRD0101",
-          "articolo_ref": "ART0013",
           "quantita_g": 10
         },
         {
           "prodotto_ref": "PRD0087",
-          "articolo_ref": "ART0025",
           "quantita_g": 65
         }
       ],
@@ -325,16 +308,13 @@
       "id": "PAS0011",
       "nome": "Colazione pancake allenamento — pancake miele fragole uova",
       "tempo_prep_min": 5,
-      "note": "Pancake da preparare in batch e scaldare dal congelatore",
       "componenti": [
         {
           "prodotto_ref": "PRD0089",
-          "articolo_ref": "ART0033",
           "quantita_g": 100
         },
         {
           "prodotto_ref": "PRD0102",
-          "articolo_ref": "ART0003",
           "quantita_g": 10
         },
         {
@@ -363,7 +343,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0073",
-          "articolo_ref": "ART0010",
           "quantita_g": 100
         },
         {
@@ -372,12 +351,10 @@
         },
         {
           "prodotto_ref": "PRD0057",
-          "articolo_ref": "ART0027",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0101",
-          "articolo_ref": "ART0013",
           "quantita_g": 10
         },
         {
@@ -434,7 +411,6 @@
         },
         {
           "prodotto_ref": "PRD0102",
-          "articolo_ref": "ART0003",
           "quantita_g": 8
         },
         {
@@ -491,22 +467,18 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0073",
-          "articolo_ref": "ART0010",
           "quantita_g": 70
         },
         {
           "prodotto_ref": "PRD0064",
-          "articolo_ref": "ART0020",
           "quantita_g": 125
         },
         {
           "prodotto_ref": "PRD0032",
-          "articolo_ref": "ART0012",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0101",
-          "articolo_ref": "ART0013",
           "quantita_g": 10
         }
       ],
@@ -527,7 +499,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0093",
-          "articolo_ref": "ART0022",
           "quantita_g": 20
         },
         {
@@ -556,12 +527,10 @@
         },
         {
           "prodotto_ref": "PRD0106",
-          "articolo_ref": "ART0029",
           "quantita_g": 350
         },
         {
           "prodotto_ref": "PRD0073",
-          "articolo_ref": "ART0010",
           "quantita_g": 83
         }
       ],
@@ -582,12 +551,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0089",
-          "articolo_ref": "ART0033",
           "quantita_g": 100
         },
         {
           "prodotto_ref": "PRD0102",
-          "articolo_ref": "ART0003",
           "quantita_g": 10
         },
         {
@@ -624,7 +591,6 @@
         },
         {
           "prodotto_ref": "PRD0083",
-          "articolo_ref": "ART0008",
           "quantita_g": 40
         }
       ],
@@ -645,17 +611,14 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0073",
-          "articolo_ref": "ART0010",
           "quantita_g": 90
         },
         {
           "prodotto_ref": "PRD0057",
-          "articolo_ref": "ART0027",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0064",
-          "articolo_ref": "ART0020",
           "quantita_g": 125
         }
       ],
@@ -676,7 +639,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0093",
-          "articolo_ref": "ART0022",
           "quantita_g": 20
         },
         {
@@ -750,7 +712,6 @@
       "id": "PAS0025",
       "nome": "Cena sabato — piadine ordinate",
       "tempo_prep_min": 0,
-      "note": "Piadina integrale crudo stracchino rucola + crescione pomodoro mozzarella + Du Demon + Beck's",
       "componenti": [],
       "valori_totali": {
         "kcal": 1405,
@@ -817,22 +778,18 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0098",
-          "articolo_ref": "ART0030",
           "quantita_g": 70
         },
         {
           "prodotto_ref": "PRD0106",
-          "articolo_ref": "ART0029",
           "quantita_g": 350
         },
         {
           "prodotto_ref": "PRD0032",
-          "articolo_ref": "ART0012",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0101",
-          "articolo_ref": "ART0013",
           "quantita_g": 10
         }
       ],

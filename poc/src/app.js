@@ -803,13 +803,34 @@ function stagInit() {
 const ARTICOLI_MAP = Object.fromEntries(ARTICOLI.map(a => [a.id, a]));
 const GIORNO_LABEL = {lunedi:'Lunedì', martedi:'Martedì', mercoledi:'Mercoledì', giovedi:'Giovedì', venerdi:'Venerdì', sabato:'Sabato', domenica:'Domenica'};
 
-function nutrienteComponente(c) {
+// ── scambio articolo per singola occorrenza (giorno+momento+prodotto), salvato lato client ──
+function overrideKey(giorno, momento, prodottoRef) { return `${giorno}|${momento}|${prodottoRef}`; }
+function getOverrides() {
+  try { return JSON.parse(localStorage.getItem('dieta_swap_override') || '{}'); } catch(e) { return {}; }
+}
+function getOverride(giorno, momento, prodottoRef) {
+  if (!giorno || !momento) return undefined;
+  return getOverrides()[overrideKey(giorno, momento, prodottoRef)];
+}
+function setOverride(giorno, momento, prodottoRef, value) {
+  const map = getOverrides();
+  const key = overrideKey(giorno, momento, prodottoRef);
+  if (value === null || value === undefined) delete map[key]; else map[key] = value;
+  try { localStorage.setItem('dieta_swap_override', JSON.stringify(map)); } catch(e) {}
+}
+
+function nutrienteComponente(c, giorno, momento) {
   let nome, fonte, v100;
   const prd = PRODOTTI_MAP[c.prodotto_ref] || {};
-  // 1) override esplicito sul componente del pasto (deroga puntuale a quel pasto)
+  const ov = getOverride(giorno, momento, c.prodotto_ref);
+  // 0) scambio impostato dall'utente per questo giorno/pasto ('generico' o un ART####)
+  // 1) altrimenti override esplicito sul componente del pasto (deroga scritta nei dati)
   // 2) altrimenti il default dichiarato sul prodotto (default_articolo_ref)
   // 3) altrimenti i valori generici del prodotto (valori_per_100g)
-  const artRef = c.articolo_ref || prd.default_articolo_ref || null;
+  let artRef;
+  if (ov === 'generico') artRef = null;
+  else if (ov) artRef = ov;
+  else artRef = c.articolo_ref || prd.default_articolo_ref || null;
   const art = artRef ? ARTICOLI_MAP[artRef] : null;
   if (art) {
     nome = art.nome; fonte = art.fonte_dati; v100 = art.valori_per_100g;
@@ -846,41 +867,23 @@ function coloreTarget(val, target) {
   return delta <= 0.10 ? '#38a169' : '#d69e2e';
 }
 
-function renderDettagliPasto(pasto) {
-  const righe = pasto.componenti.map(nutrienteComponente);
-  const tot = sommaValori(righe.map(r => r.vals));
-  const hasEst = righe.some(r => r.fonte !== 'etichetta');
-  const detItems = righe.map(r => {
-    const info = FONTE_INFO[r.fonte] || { simbolo: '~', label: 'Standard' };
-    const cls = r.fonte === 'etichetta' ? 'real-data' : (r.fonte === 'calcolato' ? 'calc-data' : 'est-data');
-    return `
-        <div class="det-item">
-          <div class="det-nome-row"><span class="det-nome"><span class="${cls}">${info.simbolo}</span> ${r.nome}</span><span class="det-dose">${r.quantita_g}g</span></div>
-          <div class="det-valori">
-            <span class="det-val"><span class="lbl">K</span><span class="num">${fmtK(r.vals.kcal)}</span></span>
-            <span class="det-val"><span class="lbl">P</span><span class="num">${fmtG(r.vals.proteine)}g</span></span>
-            <span class="det-val"><span class="lbl">C</span><span class="num">${fmtG(r.vals.carboidrati)}g</span></span>
-            <span class="det-val"><span class="lbl">G</span><span class="num">${fmtG(r.vals.grassi)}g</span></span>
-            <span class="det-val"><span class="lbl">F</span><span class="num">${fmtG(r.vals.fibre)}g</span></span>
-          </div>
-        </div>`;
-  }).join('');
-  const totRow = `
-        <div class="det-item total">
-          <div class="det-nome-row"><span class="det-nome"><strong>Totale</strong></span><span class="det-dose"></span></div>
-          <div class="det-valori">
-            <span class="det-val"><span class="lbl">K</span><span class="num">${fmtK(tot.kcal)}</span></span>
-            <span class="det-val"><span class="lbl">P</span><span class="num">${fmtG(tot.proteine)}g</span></span>
-            <span class="det-val"><span class="lbl">C</span><span class="num">${fmtG(tot.carboidrati)}g</span></span>
-            <span class="det-val"><span class="lbl">G</span><span class="num">${fmtG(tot.grassi)}g</span></span>
-            <span class="det-val"><span class="lbl">F</span><span class="num">${fmtG(tot.fibre)}g</span></span>
-          </div>
-        </div>`;
-  const note = hasEst ? '<div class="det-note">~ Valori da fonti standard di riferimento</div>' : '';
-  return { tot, html: detItems + totRow + note };
+function calcTotalePasto(pasto, giorno, momento) {
+  const righe = pasto.componenti.map(c => nutrienteComponente(c, giorno, momento));
+  return sommaValori(righe.map(r => r.vals));
 }
 
-function renderMealCard(momento, entry) {
+function renderAlimentiChips(pasto, giorno, momento) {
+  return pasto.componenti.map(c => {
+    const r = nutrienteComponente(c, giorno, momento);
+    const cls = r.fonte === 'etichetta' ? 'real-data' : (r.fonte === 'calcolato' ? 'calc-data' : 'est-data');
+    const info = FONTE_INFO[r.fonte] || { simbolo: '~', label: 'Standard' };
+    return `<button class="alimento-chip" onclick="showSwapDetail('${c.prodotto_ref}','${giorno}','${momento}')" title="${info.label}: ${r.nome}">
+      <span class="${cls}">${info.simbolo}</span> ${r.nome} <small>${r.quantita_g}g</small>
+    </button>`;
+  }).join('');
+}
+
+function renderMealCard(momento, entry, giorno) {
   const mInfo = MOMENTI_INFO[momento] || { icon: '🍽️', label: momento };
   if (entry.pasto_ref === null) {
     return {
@@ -898,7 +901,7 @@ function renderMealCard(momento, entry) {
       <div class="pasto-macro-pill">G <span>—</span></div>
       <div class="pasto-macro-pill">F <span>—</span></div>
     </div>
-    <div class="note-box">🍴 ${entry.note || ''}</div>
+    ${entry.note ? `<div class="note-box">🍴 ${entry.note}</div>` : ''}
     <div class="pasto-alimenti"></div>
   </div>`
     };
@@ -906,17 +909,10 @@ function renderMealCard(momento, entry) {
   const pasto = PASTI[entry.pasto_ref];
   if (!pasto) return { tot: { kcal: 0, proteine: 0, carboidrati: 0, grassi: 0, fibre: 0 }, html: '' };
   const diffCls = difficoltaClass(pasto.tempo_prep_min);
-  let tot, alimentiHtml = '', dettagliHtml = '';
+  let tot, alimentiHtml = '';
   if (pasto.componenti.length) {
-    const d = renderDettagliPasto(pasto);
-    tot = d.tot;
-    alimentiHtml = pasto.componenti.map(c => {
-      const r = nutrienteComponente(c);
-      return `${r.nome} <small>${r.quantita_g}g</small>`;
-    }).join(' · ');
-    dettagliHtml = `
-    <button class="dettagli-toggle" onclick="toggleDettagli(this)">📋 <span class="det-label">Dettagli alimenti</span> <span class="det-arrow" style="margin-left:auto">▼</span></button>
-    <div class="dettagli-panel">${d.html}</div>`;
+    tot = calcTotalePasto(pasto, giorno, momento);
+    alimentiHtml = renderAlimentiChips(pasto, giorno, momento);
   } else {
     tot = pasto.valori_totali;
   }
@@ -938,7 +934,6 @@ function renderMealCard(momento, entry) {
     </div>
     ${noteHtml}
     ${alimentiHtml ? `<div class="pasto-alimenti">${alimentiHtml}</div>` : ''}
-    ${dettagliHtml}
   </div>`
   };
 }
@@ -947,7 +942,7 @@ function renderGiornoPanel(giorno, idx) {
   const tInfo = TIPI_GIORNATA_INFO[giorno.tipo] || { icon: '🔵', label: giorno.tipo };
   const badgeCls = giorno.tipo === 'allenamento' ? 'palestra' : 'riposo';
   const target = PIANO.target[giorno.tipo === 'allenamento' ? 'allenamento' : 'riposo'];
-  const mealsOut = giorno.pasti.map(p => renderMealCard(p.momento, p));
+  const mealsOut = giorno.pasti.map(p => renderMealCard(p.momento, p, giorno.giorno));
   const totGiorno = sommaValori(mealsOut.map(m => m.tot));
   const label = GIORNO_LABEL[giorno.giorno] || giorno.giorno;
   return `<div class="day-panel" id="panel-${idx}">
@@ -966,6 +961,98 @@ function renderPiano() {
   const cont = document.getElementById('piano-giorni');
   if (!cont || !PIANO) return;
   cont.innerHTML = PIANO.giorni.map((g, i) => renderGiornoPanel(g, i)).join('\n');
+}
+
+// ── scheda "scambia articolo" dal Piano (stessa scheda usata da Prodotti/Articoli) ──
+let _swapCtx = null; // {prodottoRef, giorno, momento, returnDayIdx}
+
+function showSwapDetail(prodottoRef, giorno, momento) {
+  const activeBtn = document.querySelector('.day-nav-btn.active');
+  const returnDayIdx = activeBtn ? parseInt(activeBtn.id.replace('nb', ''), 10) : 0;
+  _swapCtx = { prodottoRef, giorno, momento, returnDayIdx };
+  document.getElementById('piano-main').style.display = 'none';
+  document.getElementById('swap-detail').classList.add('active');
+  renderSwapOptions();
+}
+
+function hideSwapDetail() {
+  document.getElementById('swap-detail').classList.remove('active');
+  document.getElementById('piano-main').style.display = '';
+  const ctx = _swapCtx;
+  renderPiano();
+  if (ctx) {
+    const btn = document.getElementById('nb' + ctx.returnDayIdx);
+    if (btn) showDay(ctx.returnDayIdx, btn);
+  }
+  _swapCtx = null;
+}
+
+function renderSwapOptions() {
+  const { prodottoRef, giorno, momento } = _swapCtx;
+  const prd = PRODOTTI_MAP[prodottoRef] || {};
+  const nutr = PRODOTTI_NUTRIENTI[prodottoRef];
+  const generico = nutr ? nutr.valori_per_100g : null;
+  const genFonte = nutr ? nutr.fonte_dati : null;
+  const collegati = prd.articoli_collegati || [];
+  const ov = getOverride(giorno, momento, prodottoRef);
+
+  let currentArtRef;
+  if (ov === 'generico') currentArtRef = null;
+  else if (ov) currentArtRef = ov;
+  else currentArtRef = prd.default_articolo_ref || null;
+
+  document.getElementById('swap-detail-nome').textContent = prd.nome || prodottoRef;
+
+  const opzioni = [];
+  if (generico) {
+    const fInfo = FONTE_INFO[genFonte] || { simbolo: '~', label: 'Standard' };
+    const isCurrent = !currentArtRef;
+    opzioni.push(`<div class="opt-card selectable${isCurrent ? ' is-default' : ''}" onclick="selectSwapOption(null)">
+      <div class="opt-top">
+        <span class="fonte-pill standard">${fInfo.simbolo} ${fInfo.label}</span>
+        <span class="opt-nome">${prd.nome} (valore generico)</span>
+        ${isCurrent ? '<span class="opt-current-tag">✓ In uso ora</span>' : ''}
+      </div>
+      <div class="opt-vals"><b>${fmtK(generico.kcal)}</b> kcal · <b>${fmtG(generico.proteine)}g</b> P · <b>${fmtG(generico.carboidrati)}g</b> C · <b>${fmtG(generico.grassi)}g</b> G · <b>${fmtG(generico.fibre)}g</b> F</div>
+    </div>`);
+  }
+  collegati.forEach(aid => {
+    const a = ARTICOLI_MAP[aid];
+    if (!a) return;
+    const isCurrent = aid === currentArtRef;
+    const fInfo = FONTE_INFO[a.fonte_dati] || { simbolo: '?', label: a.fonte_dati };
+    opzioni.push(`<div class="opt-card selectable${isCurrent ? ' is-default' : ''}" onclick="selectSwapOption('${aid}')">
+      <div class="opt-top">
+        <span class="fonte-pill etichetta">${fInfo.simbolo} ${fInfo.label}</span>
+        <span class="opt-nome">${a.nome}</span>
+        ${a.brand ? `<span class="opt-brand">${a.brand}</span>` : ''}
+        ${isCurrent ? '<span class="opt-current-tag">✓ In uso ora</span>' : ''}
+      </div>
+      <div class="opt-vals"><b>${fmtK(a.valori_per_100g.kcal)}</b> kcal · <b>${fmtG(a.valori_per_100g.proteine)}g</b> P · <b>${fmtG(a.valori_per_100g.carboidrati)}g</b> C · <b>${fmtG(a.valori_per_100g.grassi)}g</b> G · <b>${fmtG(a.valori_per_100g.fibre)}g</b> F</div>
+    </div>`);
+  });
+
+  document.getElementById('swap-detail-content').innerHTML = `
+    <div style="padding:0 16px">
+      <div class="utente-section" style="margin:0">
+        <div class="utente-section-title">Scegli quale usare per questo pasto, oggi</div>
+        <div class="optlist">${opzioni.join('')}</div>
+      </div>
+      <p style="font-size:.74em;color:#a0aec0;padding:10px 4px">La scelta vale solo per questo pasto, in questo giorno del piano — resta salvata su questo dispositivo.</p>
+    </div>`;
+}
+
+function selectSwapOption(artRefOrNull) {
+  const { prodottoRef, giorno, momento } = _swapCtx;
+  const prd = PRODOTTI_MAP[prodottoRef] || {};
+  if (artRefOrNull === null) {
+    setOverride(giorno, momento, prodottoRef, prd.default_articolo_ref ? 'generico' : null);
+  } else if (artRefOrNull === prd.default_articolo_ref) {
+    setOverride(giorno, momento, prodottoRef, null);
+  } else {
+    setOverride(giorno, momento, prodottoRef, artRefOrNull);
+  }
+  renderSwapOptions();
 }
 
 renderPiano();

@@ -78,8 +78,10 @@ h1 { text-align: center; font-size: 1.3em; color: #1a202c; margin-bottom: 2px }
 .pasto-macro-row { display: flex; gap: 4px; padding: 6px 14px; flex-wrap: wrap; border-top: 1px solid #f0f4f8 }
 .pasto-macro-pill { background: #f7fafc; border-radius: 6px; padding: 2px 7px; font-size: .65em; border: 1px solid #edf2f7; color: #a0aec0 }
 .pasto-macro-pill span { font-weight: 600; color: #718096 }
-.pasto-alimenti { padding: 8px 14px; font-size: .88em; color: #2d3748; font-weight: 500; line-height: 1.6 }
-.pasto-alimenti small { color: #718096; font-size: .82em; margin-left: 2px; font-weight: 400 }
+.pasto-alimenti { padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px }
+.alimento-chip { background: #f7fafc; border: 1.5px solid #e2e8f0; border-radius: 20px; padding: 5px 11px; font-size: .8em; font-weight: 500; color: #2d3748; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all .15s }
+.alimento-chip:hover { background: #ebf8ff; border-color: #90cdf4 }
+.alimento-chip small { color: #a0aec0; font-size: .85em; font-weight: 400; margin-left: 1px }
 .note-box { background: #fffbeb; border-left: 3px solid #d69e2e; padding: 8px 14px; font-size: .78em; color: #744210 }
 .dettagli-toggle { width: 100%; padding: 7px 14px; background: none; border: none; border-top: 1px solid #e2e8f0; cursor: pointer; font-size: .75em; color: #718096; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 5px }
 .dettagli-toggle:hover { background: #f7fafc }
@@ -259,6 +261,12 @@ h1 { text-align: center; font-size: 1.3em; color: #1a202c; margin-bottom: 2px }
 .opt-vals b { color:#2d3748; font-weight:700 }
 .empty-hint { text-align:center; color:#a0aec0; font-size:.78em; padding:4px 16px 14px }
 .empty-hint .add-hint { display:inline-block; margin-top:6px; font-size:.85em; color:#3182ce; font-weight:600; background:#ebf8ff; border-radius:20px; padding:5px 14px }
+/* SCAMBIO ARTICOLO NEL PIANO */
+.swap-chip { border:none; background:#ebf8ff; color:#2b6cb0; font-size:.68em; font-weight:700; padding:2px 8px; border-radius:10px; cursor:pointer; margin-left:6px; vertical-align:middle }
+.swap-chip:hover { background:#bee3f8 }
+.opt-card.selectable { cursor:pointer }
+.opt-card.selectable:hover { border-color:#90cdf4 }
+.opt-current-tag { margin-left:auto; font-size:.66em; font-weight:700; color:#276749; background:#f0fff4; border-radius:10px; padding:2px 8px; white-space:nowrap }
 /* PROGRESSIONE / PERFORMANCE / TARGET */
 .placeholder-page { text-align: center; padding: 50px 20px }
 .placeholder-icon { font-size: 3em; margin-bottom: 16px }
@@ -321,6 +329,7 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
 
 <!-- PAGINA PIANO -->
 <div class="page active" id="page-piano">
+<div id="piano-main">
 <h1>Piano Dieta</h1>
 <div class="stagione-badge"><span class="stagione-chip">☀️ Estate — Aprile / Settembre</span></div>
 <div class="section-title">Seleziona il giorno</div>
@@ -336,6 +345,16 @@ input:checked + .toggle-slider:before { transform: translateX(18px) }
 <div id="piano-giorni"></div>
 <div class="legend-row"><span>🟢 0-5 min</span><span>🟡 6-20 min</span><span>🟠 21-40 min</span><span>🔴 41+ min</span></div>
 <p class="bottom-note">☀️ Piano Estate · POC — generato dai dati (prodotti, articoli, pasti, piano)</p>
+</div><!-- /piano-main -->
+
+<!-- DETTAGLIO SCAMBIO ARTICOLO (dal Piano) -->
+<div class="subpage" id="swap-detail">
+  <div class="subpage-header">
+    <button class="back-btn" onclick="hideSwapDetail()">‹</button>
+    <h2 id="swap-detail-nome"></h2>
+  </div>
+  <div id="swap-detail-content"></div>
+</div>
 </div><!-- /page-piano -->
 
 <!-- PAGINA PRODOTTI -->

@@ -835,7 +835,8 @@
         "grassi": 0.7,
         "fibre": 1.9
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0012"
     },
     {
       "id": "PRD0033",
@@ -1126,7 +1127,8 @@
         "grassi": 0.1,
         "fibre": 2.9
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0024"
     },
     {
       "id": "PRD0058",
@@ -1516,7 +1518,8 @@
         "grassi": 0.6,
         "fibre": 3.6
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0027"
     },
     {
       "id": "PRD0059",
@@ -1716,7 +1719,8 @@
         "grassi": 11.1,
         "fibre": 0.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0020"
     },
     {
       "id": "PRD0065",
@@ -1947,7 +1951,8 @@
         "grassi": 0.3,
         "fibre": 0.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0011"
     },
     {
       "id": "PRD0073",
@@ -1983,7 +1988,8 @@
         "grassi": 2.3,
         "fibre": 3.8
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0010"
     },
     {
       "id": "PRD0074",
@@ -2276,7 +2282,8 @@
         "grassi": 1.5,
         "fibre": 1.5
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0015"
     },
     {
       "id": "PRD0083",
@@ -2312,7 +2319,8 @@
         "grassi": 8.0,
         "fibre": 11.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0008"
     },
     {
       "id": "PRD0084",
@@ -2451,7 +2459,8 @@
         "grassi": 9.5,
         "fibre": 5.5
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0025"
     },
     {
       "id": "PRD0088",
@@ -2523,7 +2532,8 @@
         "grassi": 16.5,
         "fibre": 2.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0033"
     },
     {
       "id": "PRD0090",
@@ -2670,7 +2680,8 @@
         "grassi": 29.0,
         "fibre": 0.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0022"
     },
     {
       "id": "PRD0094",
@@ -2845,7 +2856,8 @@
         "grassi": 1.0,
         "fibre": 13.8
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0030"
     },
     {
       "id": "PRD0099",
@@ -2953,7 +2965,8 @@
         "grassi": 99.9,
         "fibre": 0.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0013"
     },
     {
       "id": "PRD0102",
@@ -2989,7 +3002,8 @@
         "grassi": 0.0,
         "fibre": 0.0
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0003"
     },
     {
       "id": "PRD0103",
@@ -3100,7 +3114,8 @@
         "grassi": 0.5,
         "fibre": 1.5
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0019"
     },
     {
       "id": "PRD0106",
@@ -3130,7 +3145,8 @@
         "grassi": 1.1,
         "fibre": 1.2
       },
-      "fonte_dati": "standard"
+      "fonte_dati": "standard",
+      "default_articolo_ref": "ART0029"
     },
     {
       "id": "PRD0107",

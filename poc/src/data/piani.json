@@ -184,8 +184,7 @@
             },
             {
               "momento": "pranzo",
-              "pasto_ref": null,
-              "note": "Pranzo libero — sabato o domenica mangi fuori, privilegia proteine e verdure quando possibile"
+              "pasto_ref": null
             },
             {
               "momento": "spuntino_pomeriggio",
@@ -218,8 +217,7 @@
             },
             {
               "momento": "pranzo",
-              "pasto_ref": null,
-              "note": "Pranzo libero — privilegia proteine e verdure"
+              "pasto_ref": null
             },
             {
               "momento": "spuntino_pomeriggio",
