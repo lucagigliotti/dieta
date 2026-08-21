@@ -52,54 +52,6 @@
       "updated_at": "2025-08-21T00:00:00Z"
     },
     {
-      "id": "ART0004",
-      "nome": "Banana fresca",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0023",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 89,
-        "proteine": 1.1,
-        "carboidrati": 23.0,
-        "grassi": 0.3,
-        "fibre": 2.6
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0005",
-      "nome": "Uova intere fresche",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0094",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 143,
-        "proteine": 12.5,
-        "carboidrati": 0.7,
-        "grassi": 9.5,
-        "fibre": 0.0
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0006",
-      "nome": "Albumi pastorizzati cartone",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0095",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 52,
-        "proteine": 10.9,
-        "carboidrati": 0.7,
-        "grassi": 0.2,
-        "fibre": 0.0
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
       "id": "ART0007",
       "nome": "Fiocchi di latte 3% Piacersi",
       "tipo": "comprato",
@@ -217,22 +169,6 @@
       "updated_at": "2025-08-21T00:00:00Z"
     },
     {
-      "id": "ART0014",
-      "nome": "Mela fresca",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0016",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 52,
-        "proteine": 0.3,
-        "carboidrati": 14.0,
-        "grassi": 0.2,
-        "fibre": 2.4
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
       "id": "ART0015",
       "nome": "Crema di riso Mellin",
       "tipo": "comprato",
@@ -262,38 +198,6 @@
         "carboidrati": 2.9,
         "grassi": 3.3,
         "fibre": 0.6
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0017",
-      "nome": "Mandorle essiccate",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0027",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 579,
-        "proteine": 21.2,
-        "carboidrati": 21.7,
-        "grassi": 49.9,
-        "fibre": 12.5
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0018",
-      "nome": "Kiwi fresco",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0004",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 61,
-        "proteine": 1.1,
-        "carboidrati": 15.0,
-        "grassi": 0.5,
-        "fibre": 3.0
       },
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
@@ -333,22 +237,6 @@
       "updated_at": "2025-08-21T00:00:00Z"
     },
     {
-      "id": "ART0021",
-      "nome": "Fragole fresche",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0001",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 32,
-        "proteine": 0.7,
-        "carboidrati": 7.7,
-        "grassi": 0.3,
-        "fibre": 2.0
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
       "id": "ART0022",
       "nome": "Parmareggio Snack",
       "tipo": "comprato",
@@ -360,22 +248,6 @@
         "proteine": 32.0,
         "carboidrati": 0.0,
         "grassi": 30.0,
-        "fibre": 0.0
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0023",
-      "nome": "Hamburger di vitello",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0097",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 186,
-        "proteine": 25.0,
-        "carboidrati": 0.0,
-        "grassi": 9.5,
         "fibre": 0.0
       },
       "created_at": "2025-08-21T00:00:00Z",
@@ -416,22 +288,6 @@
       "updated_at": "2025-08-21T00:00:00Z"
     },
     {
-      "id": "ART0026",
-      "nome": "Petto di pollo fresco",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0096",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 110,
-        "proteine": 23.0,
-        "carboidrati": 0.0,
-        "grassi": 2.5,
-        "fibre": 0.0
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
       "id": "ART0027",
       "nome": "Contorno misto Orogel",
       "tipo": "comprato",
@@ -444,22 +300,6 @@
         "carboidrati": 3.0,
         "grassi": 0.0,
         "fibre": 2.2
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0028",
-      "nome": "Pesca fresca",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0008",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 39,
-        "proteine": 0.9,
-        "carboidrati": 9.5,
-        "grassi": 0.1,
-        "fibre": 1.5
       },
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
@@ -547,15 +387,15 @@
       },
       "ingredienti": [
         {
-          "articolo_ref": "ART0007",
+          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
-          "articolo_ref": "ART0005",
+          "prodotto_ref": "PRD0094",
           "quantita_g": 60
         },
         {
-          "articolo_ref": "ART0006",
+          "prodotto_ref": "PRD0095",
           "quantita_g": 60
         },
         {
@@ -563,7 +403,7 @@
           "quantita_g": 10
         },
         {
-          "articolo_ref": "ART0034",
+          "prodotto_ref": "PRD0107",
           "quantita_g": 120
         }
       ],
@@ -578,22 +418,6 @@
           "Versa 2-3 cucchiai di impasto per pancake e cuoci 2-3 min per lato",
           "Congela i pancake avanzati su teglia, poi trasferisci in sacchetti"
         ]
-      },
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "ART0034",
-      "nome": "Farina d'avena integrale",
-      "tipo": "comprato",
-      "prodotto_ref": "PRD0074",
-      "fonte_dati": "standard",
-      "valori_per_100g": {
-        "kcal": 389,
-        "proteine": 16.9,
-        "carboidrati": 66.3,
-        "grassi": 6.9,
-        "fibre": 10.6
       },
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"

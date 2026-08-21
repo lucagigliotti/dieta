@@ -13,9 +13,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0021"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 32,
+        "proteine": 0.7,
+        "carboidrati": 7.7,
+        "grassi": 0.3,
+        "fibre": 2.0
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -34,7 +40,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 48,
+        "proteine": 0.8,
+        "carboidrati": 11.0,
+        "grassi": 0.1,
+        "fibre": 1.3
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0003",
@@ -50,7 +64,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 42,
+        "proteine": 0.4,
+        "carboidrati": 9.8,
+        "grassi": 0.1,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0004",
@@ -68,9 +90,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0018"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 61,
+        "proteine": 1.1,
+        "carboidrati": 15.0,
+        "grassi": 0.5,
+        "fibre": 3.0
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -89,7 +117,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 49,
+        "proteine": 1.0,
+        "carboidrati": 6.5,
+        "grassi": 0.6,
+        "fibre": 7.4
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0006",
@@ -108,7 +144,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 37,
+        "proteine": 0.7,
+        "carboidrati": 7.8,
+        "grassi": 0.2,
+        "fibre": 1.6
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0007",
@@ -128,7 +172,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 16,
+        "proteine": 0.6,
+        "carboidrati": 2.5,
+        "grassi": 0.0,
+        "fibre": 1.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0008",
@@ -143,9 +195,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0028"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 39,
+        "proteine": 0.9,
+        "carboidrati": 10.0,
+        "grassi": 0.3,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -165,7 +223,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 34,
+        "proteine": 0.8,
+        "carboidrati": 7.4,
+        "grassi": 0.2,
+        "fibre": 0.7
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0010",
@@ -182,7 +248,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 16,
+        "proteine": 0.4,
+        "carboidrati": 3.7,
+        "grassi": 0.1,
+        "fibre": 0.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0011",
@@ -199,7 +273,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 63,
+        "proteine": 0.9,
+        "carboidrati": 14.2,
+        "grassi": 0.2,
+        "fibre": 2.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0012",
@@ -215,7 +297,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 42,
+        "proteine": 1.3,
+        "carboidrati": 8.1,
+        "grassi": 0.1,
+        "fibre": 3.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0013",
@@ -231,7 +321,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 49,
+        "proteine": 0.9,
+        "carboidrati": 10.1,
+        "grassi": 0.2,
+        "fibre": 3.1
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0014",
@@ -248,7 +346,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 45,
+        "proteine": 0.5,
+        "carboidrati": 10.5,
+        "grassi": 0.1,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0015",
@@ -265,7 +371,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 64,
+        "proteine": 0.5,
+        "carboidrati": 15.6,
+        "grassi": 0.1,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0016",
@@ -281,9 +395,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0014"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 52,
+        "proteine": 0.3,
+        "carboidrati": 14.0,
+        "grassi": 0.2,
+        "fibre": 2.4
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -303,7 +423,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 59,
+        "proteine": 0.2,
+        "carboidrati": 12.7,
+        "grassi": 0.3,
+        "fibre": 3.8
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0018",
@@ -320,7 +448,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 68,
+        "proteine": 0.5,
+        "carboidrati": 15.9,
+        "grassi": 0.2,
+        "fibre": 2.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0019",
@@ -337,7 +473,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 70,
+        "proteine": 0.6,
+        "carboidrati": 16.0,
+        "grassi": 0.3,
+        "fibre": 2.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0020",
@@ -355,7 +499,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 76,
+        "proteine": 0.9,
+        "carboidrati": 17.6,
+        "grassi": 0.3,
+        "fibre": 1.7
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0021",
@@ -374,7 +526,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 29,
+        "proteine": 0.6,
+        "carboidrati": 6.2,
+        "grassi": 0.0,
+        "fibre": 1.6
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0022",
@@ -392,7 +552,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 40,
+        "proteine": 0.9,
+        "carboidrati": 8.7,
+        "grassi": 0.1,
+        "fibre": 1.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0023",
@@ -416,9 +584,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0004"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 89,
+        "proteine": 1.1,
+        "carboidrati": 23.0,
+        "grassi": 0.3,
+        "fibre": 2.6
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -436,7 +610,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 579,
+        "proteine": 21.2,
+        "carboidrati": 21.6,
+        "grassi": 49.9,
+        "fibre": 12.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0025",
@@ -453,7 +635,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 702,
+        "proteine": 14.3,
+        "carboidrati": 5.1,
+        "grassi": 68.1,
+        "fibre": 6.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0026",
@@ -470,7 +660,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 671,
+        "proteine": 13.8,
+        "carboidrati": 6.1,
+        "grassi": 64.1,
+        "fibre": 8.1
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0027",
@@ -494,9 +692,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0017"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 579,
+        "proteine": 21.2,
+        "carboidrati": 21.6,
+        "grassi": 49.9,
+        "fibre": 12.5
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -515,7 +719,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 33,
+        "proteine": 3.6,
+        "carboidrati": 3.3,
+        "grassi": 0.2,
+        "fibre": 2.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0029",
@@ -532,7 +744,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 64,
+        "proteine": 5.5,
+        "carboidrati": 6.5,
+        "grassi": 0.6,
+        "fibre": 6.3
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0030",
@@ -549,7 +769,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 51,
+        "proteine": 5.2,
+        "carboidrati": 4.5,
+        "grassi": 0.4,
+        "fibre": 5.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0031",
@@ -569,7 +797,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 33,
+        "proteine": 2.7,
+        "carboidrati": 2.5,
+        "grassi": 0.2,
+        "fibre": 5.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0032",
@@ -591,7 +827,15 @@
         "ART0012"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 35,
+        "proteine": 3.4,
+        "carboidrati": 2.9,
+        "grassi": 0.7,
+        "fibre": 1.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0033",
@@ -611,7 +855,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 22,
+        "proteine": 1.8,
+        "carboidrati": 2.2,
+        "grassi": 0.4,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0034",
@@ -630,7 +882,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 13,
+        "proteine": 0.8,
+        "carboidrati": 1.8,
+        "grassi": 0.1,
+        "fibre": 1.3
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0035",
@@ -647,7 +907,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 22,
+        "proteine": 1.8,
+        "carboidrati": 2.2,
+        "grassi": 0.2,
+        "fibre": 2.3
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0036",
@@ -668,7 +936,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 30,
+        "proteine": 2.6,
+        "carboidrati": 3.9,
+        "grassi": 0.3,
+        "fibre": 0.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0037",
@@ -688,7 +964,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 15,
+        "proteine": 1.3,
+        "carboidrati": 1.8,
+        "grassi": 0.1,
+        "fibre": 1.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0038",
@@ -705,7 +989,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 19,
+        "proteine": 1.2,
+        "carboidrati": 2.8,
+        "grassi": 0.2,
+        "fibre": 1.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0039",
@@ -723,7 +1015,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 16,
+        "proteine": 1.5,
+        "carboidrati": 1.7,
+        "grassi": 0.1,
+        "fibre": 1.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0040",
@@ -740,7 +1040,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 23,
+        "proteine": 1.0,
+        "carboidrati": 2.6,
+        "grassi": 0.4,
+        "fibre": 2.6
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0041",
@@ -757,7 +1065,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 26,
+        "proteine": 0.9,
+        "carboidrati": 4.2,
+        "grassi": 0.3,
+        "fibre": 1.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0042",
@@ -774,7 +1090,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 16,
+        "proteine": 0.7,
+        "carboidrati": 1.8,
+        "grassi": 0.5,
+        "fibre": 0.8
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0043",
@@ -794,7 +1118,15 @@
         "ART0024"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 24,
+        "proteine": 2.1,
+        "carboidrati": 2.4,
+        "grassi": 0.1,
+        "fibre": 2.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0058",
@@ -820,7 +1152,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 82,
+        "proteine": 16.5,
+        "carboidrati": 0.6,
+        "grassi": 1.5,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0045",
@@ -837,7 +1177,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 86,
+        "proteine": 3.2,
+        "carboidrati": 18.7,
+        "grassi": 1.4,
+        "fibre": 2.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0046",
@@ -857,7 +1205,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 19,
+        "proteine": 1.4,
+        "carboidrati": 1.6,
+        "grassi": 0.1,
+        "fibre": 3.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0047",
@@ -875,7 +1231,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 29,
+        "proteine": 1.1,
+        "carboidrati": 3.5,
+        "grassi": 0.1,
+        "fibre": 5.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0048",
@@ -894,7 +1258,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 33,
+        "proteine": 3.0,
+        "carboidrati": 3.1,
+        "grassi": 0.4,
+        "fibre": 3.1
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0049",
@@ -913,7 +1285,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 30,
+        "proteine": 3.2,
+        "carboidrati": 2.7,
+        "grassi": 0.2,
+        "fibre": 2.4
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0050",
@@ -932,7 +1312,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 24,
+        "proteine": 2.1,
+        "carboidrati": 2.5,
+        "grassi": 0.1,
+        "fibre": 2.6
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0051",
@@ -949,7 +1337,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 24,
+        "proteine": 3.7,
+        "carboidrati": 0.8,
+        "grassi": 0.2,
+        "fibre": 2.3
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0052",
@@ -969,7 +1365,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 35,
+        "proteine": 2.1,
+        "carboidrati": 5.2,
+        "grassi": 0.1,
+        "fibre": 2.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0053",
@@ -988,7 +1392,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 15,
+        "proteine": 1.2,
+        "carboidrati": 1.5,
+        "grassi": 0.1,
+        "fibre": 2.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0054",
@@ -1007,7 +1419,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 35,
+        "proteine": 2.9,
+        "carboidrati": 4.4,
+        "grassi": 1.5,
+        "fibre": 4.1
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0055",
@@ -1026,7 +1446,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 29,
+        "proteine": 2.0,
+        "carboidrati": 3.8,
+        "grassi": 0.1,
+        "fibre": 2.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0056",
@@ -1044,7 +1472,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 13,
+        "proteine": 0.6,
+        "carboidrati": 1.7,
+        "grassi": 0.1,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0057",
@@ -1072,33 +1508,15 @@
         "ART0027"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
-    },
-    {
-      "id": "PRD0058",
-      "nome": "Branzino",
-      "categoria": "pesce",
-      "macro": "proteine",
-      "mesi": [
-        "gen",
-        "feb",
-        "mar",
-        "apr",
-        "mag",
-        "giu",
-        "lug",
-        "ago",
-        "set",
-        "ott",
-        "nov",
-        "dic"
-      ],
-      "tipo": [
-        "acquistabile"
-      ],
-      "articoli_collegati": [],
-      "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 54,
+        "proteine": 3.0,
+        "carboidrati": 8.8,
+        "grassi": 0.6,
+        "fibre": 3.6
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0059",
@@ -1124,7 +1542,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 121,
+        "proteine": 20.7,
+        "carboidrati": 1.0,
+        "grassi": 3.8,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0060",
@@ -1150,7 +1576,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 86,
+        "proteine": 14.7,
+        "carboidrati": 0.0,
+        "grassi": 3.0,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0061",
@@ -1176,7 +1610,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 71,
+        "proteine": 13.6,
+        "carboidrati": 2.9,
+        "grassi": 0.6,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0062",
@@ -1202,7 +1644,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 83,
+        "proteine": 16.9,
+        "carboidrati": 0.8,
+        "grassi": 1.4,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0063",
@@ -1228,7 +1678,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 185,
+        "proteine": 18.4,
+        "carboidrati": 1.0,
+        "grassi": 12.0,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0064",
@@ -1250,7 +1708,15 @@
         "ART0020"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 170,
+        "proteine": 17.0,
+        "carboidrati": 0.5,
+        "grassi": 11.1,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0065",
@@ -1270,7 +1736,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 225,
+        "proteine": 20.3,
+        "carboidrati": 1.5,
+        "grassi": 15.4,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0066",
@@ -1290,7 +1764,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 68,
+        "proteine": 12.6,
+        "carboidrati": 0.6,
+        "grassi": 1.7,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0067",
@@ -1310,7 +1792,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 57,
+        "proteine": 10.6,
+        "carboidrati": 1.4,
+        "grassi": 1.0,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0068",
@@ -1329,7 +1819,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 159,
+        "proteine": 21.5,
+        "carboidrati": 0.1,
+        "grassi": 8.1,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0069",
@@ -1351,7 +1849,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 65,
+        "proteine": 9.8,
+        "carboidrati": 3.9,
+        "grassi": 1.2,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0070",
@@ -1373,7 +1879,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 84,
+        "proteine": 11.7,
+        "carboidrati": 3.4,
+        "grassi": 2.7,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0071",
@@ -1394,7 +1908,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 72,
+        "proteine": 14.0,
+        "carboidrati": 0.7,
+        "grassi": 1.5,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0072",
@@ -1417,7 +1939,15 @@
         "ART0011"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 71,
+        "proteine": 17.0,
+        "carboidrati": 0.0,
+        "grassi": 0.3,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0073",
@@ -1445,7 +1975,15 @@
         "ART0010"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 356,
+        "proteine": 8.5,
+        "carboidrati": 74.0,
+        "grassi": 2.3,
+        "fibre": 3.8
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0074",
@@ -1469,11 +2007,17 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0034"
-      ],
+      "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 330,
+        "proteine": 13.3,
+        "carboidrati": 64.8,
+        "grassi": 2.2,
+        "fibre": 7.1
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0075",
@@ -1499,7 +2043,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 353,
+        "proteine": 14.6,
+        "carboidrati": 69.3,
+        "grassi": 2.4,
+        "fibre": 6.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0076",
@@ -1525,7 +2077,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 346,
+        "proteine": 9.4,
+        "carboidrati": 73.7,
+        "grassi": 1.5,
+        "fibre": 9.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0077",
@@ -1551,7 +2111,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 376,
+        "proteine": 15.4,
+        "carboidrati": 57.8,
+        "grassi": 8.1,
+        "fibre": 12.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0078",
@@ -1577,7 +2145,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 355,
+        "proteine": 13.0,
+        "carboidrati": 72.0,
+        "grassi": 2.0,
+        "fibre": 7.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0079",
@@ -1603,7 +2179,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 77,
+        "proteine": 2.0,
+        "carboidrati": 17.5,
+        "grassi": 0.1,
+        "fibre": 2.1
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0080",
@@ -1623,7 +2207,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 86,
+        "proteine": 1.6,
+        "carboidrati": 20.1,
+        "grassi": 0.1,
+        "fibre": 3.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0081",
@@ -1640,7 +2232,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 174,
+        "proteine": 2.9,
+        "carboidrati": 36.7,
+        "grassi": 1.7,
+        "fibre": 4.7
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0082",
@@ -1668,7 +2268,15 @@
         "ART0015"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 374,
+        "proteine": 7.5,
+        "carboidrati": 81.0,
+        "grassi": 1.5,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0083",
@@ -1696,7 +2304,15 @@
         "ART0008"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 396,
+        "proteine": 14.0,
+        "carboidrati": 61.0,
+        "grassi": 8.0,
+        "fibre": 11.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0084",
@@ -1722,7 +2338,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 386,
+        "proteine": 8.4,
+        "carboidrati": 82.0,
+        "grassi": 2.1,
+        "fibre": 3.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0085",
@@ -1748,7 +2372,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 224,
+        "proteine": 7.5,
+        "carboidrati": 48.5,
+        "grassi": 1.3,
+        "fibre": 6.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0086",
@@ -1774,7 +2406,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 274,
+        "proteine": 9.2,
+        "carboidrati": 43.2,
+        "grassi": 5.5,
+        "fibre": 7.2
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0087",
@@ -1803,7 +2443,15 @@
         "ART0025"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 310,
+        "proteine": 8.5,
+        "carboidrati": 45.0,
+        "grassi": 9.5,
+        "fibre": 5.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0088",
@@ -1829,7 +2477,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 387,
+        "proteine": 14.0,
+        "carboidrati": 60.0,
+        "grassi": 7.4,
+        "fibre": 6.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0089",
@@ -1859,7 +2515,15 @@
         "ART0033"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 361,
+        "proteine": 6.5,
+        "carboidrati": 44.0,
+        "grassi": 16.5,
+        "fibre": 2.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0090",
@@ -1886,8 +2550,17 @@
       "articoli_collegati": [
         "ART0002"
       ],
+      "default_articolo_ref": "ART0002",
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 450,
+        "proteine": 9.5,
+        "carboidrati": 62.0,
+        "grassi": 16.0,
+        "fibre": 7.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0091",
@@ -1914,8 +2587,17 @@
       "articoli_collegati": [
         "ART0001"
       ],
+      "default_articolo_ref": "ART0001",
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 51,
+        "proteine": 9.0,
+        "carboidrati": 4.0,
+        "grassi": 0.0,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0092",
@@ -1942,8 +2624,17 @@
       "articoli_collegati": [
         "ART0007"
       ],
+      "default_articolo_ref": "ART0007",
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 90,
+        "proteine": 11.5,
+        "carboidrati": 3.0,
+        "grassi": 3.5,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0093",
@@ -1971,7 +2662,15 @@
         "ART0022"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 398,
+        "proteine": 33.0,
+        "carboidrati": 0.0,
+        "grassi": 29.0,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0094",
@@ -1995,9 +2694,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0005"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 143,
+        "proteine": 12.5,
+        "carboidrati": 0.7,
+        "grassi": 9.5,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -2023,9 +2728,15 @@
       "tipo": [
         "acquistabile"
       ],
-      "articoli_collegati": [
-        "ART0006"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 52,
+        "proteine": 10.9,
+        "carboidrati": 0.7,
+        "grassi": 0.2,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -2052,9 +2763,15 @@
         "acquistabile",
         "preparabile"
       ],
-      "articoli_collegati": [
-        "ART0026"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 110,
+        "proteine": 23.0,
+        "carboidrati": 0.0,
+        "grassi": 2.5,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -2081,9 +2798,15 @@
         "acquistabile",
         "preparabile"
       ],
-      "articoli_collegati": [
-        "ART0023"
-      ],
+      "articoli_collegati": [],
+      "valori_per_100g": {
+        "kcal": 186,
+        "proteine": 25.0,
+        "carboidrati": 0.0,
+        "grassi": 9.5,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard",
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
     },
@@ -2114,7 +2837,15 @@
         "ART0030"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 319,
+        "proteine": 22.7,
+        "carboidrati": 51.1,
+        "grassi": 1.0,
+        "fibre": 13.8
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0099",
@@ -2143,7 +2874,15 @@
         "ART0031"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 343,
+        "proteine": 20.9,
+        "carboidrati": 46.9,
+        "grassi": 6.3,
+        "fibre": 13.6
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0100",
@@ -2170,7 +2909,15 @@
       ],
       "articoli_collegati": [],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 312,
+        "proteine": 20.2,
+        "carboidrati": 47.7,
+        "grassi": 2.0,
+        "fibre": 17.3
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0101",
@@ -2198,7 +2945,15 @@
         "ART0013"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 899,
+        "proteine": 0.0,
+        "carboidrati": 0.0,
+        "grassi": 99.9,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0102",
@@ -2226,7 +2981,15 @@
         "ART0003"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 304,
+        "proteine": 0.6,
+        "carboidrati": 80.3,
+        "grassi": 0.0,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0103",
@@ -2253,8 +3016,17 @@
       "articoli_collegati": [
         "ART0016"
       ],
+      "default_articolo_ref": "ART0016",
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 360,
+        "proteine": 81.0,
+        "carboidrati": 4.6,
+        "grassi": 1.1,
+        "fibre": 0.0
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0104",
@@ -2281,8 +3053,17 @@
       "articoli_collegati": [
         "ART0009"
       ],
+      "default_articolo_ref": "ART0009",
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 596,
+        "proteine": 26.0,
+        "carboidrati": 17.0,
+        "grassi": 45.0,
+        "fibre": 8.9
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0105",
@@ -2311,7 +3092,15 @@
         "ART0019"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 38,
+        "proteine": 2.0,
+        "carboidrati": 6.3,
+        "grassi": 0.5,
+        "fibre": 1.5
+      },
+      "fonte_dati": "standard"
     },
     {
       "id": "PRD0106",
@@ -2333,7 +3122,49 @@
         "ART0029"
       ],
       "created_at": "2025-08-21T00:00:00Z",
-      "updated_at": "2025-08-21T00:00:00Z"
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 44,
+        "proteine": 1.8,
+        "carboidrati": 6.1,
+        "grassi": 1.1,
+        "fibre": 1.2
+      },
+      "fonte_dati": "standard"
+    },
+    {
+      "id": "PRD0107",
+      "nome": "Farina d'avena integrale",
+      "categoria": "cereali",
+      "macro": "carboidrati",
+      "mesi": [
+        "gen",
+        "feb",
+        "mar",
+        "apr",
+        "mag",
+        "giu",
+        "lug",
+        "ago",
+        "set",
+        "ott",
+        "nov",
+        "dic"
+      ],
+      "tipo": [
+        "acquistabile"
+      ],
+      "articoli_collegati": [],
+      "created_at": "2025-08-21T00:00:00Z",
+      "updated_at": "2025-08-21T00:00:00Z",
+      "valori_per_100g": {
+        "kcal": 385,
+        "proteine": 12.6,
+        "carboidrati": 72.3,
+        "grassi": 7.1,
+        "fibre": 7.6
+      },
+      "fonte_dati": "standard"
     }
   ]
 }

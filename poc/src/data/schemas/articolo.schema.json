@@ -85,20 +85,40 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "articolo_ref",
-          "quantita_g"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "articolo_ref": {
-            "type": "string",
-            "pattern": "^ART[0-9]{4}$"
+        "oneOf": [
+          {
+            "required": [
+              "articolo_ref",
+              "quantita_g"
+            ],
+            "properties": {
+              "articolo_ref": {
+                "type": "string",
+                "pattern": "^ART[0-9]{4}$"
+              },
+              "quantita_g": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
           },
-          "quantita_g": {
-            "type": "number"
+          {
+            "required": [
+              "prodotto_ref",
+              "quantita_g"
+            ],
+            "properties": {
+              "prodotto_ref": {
+                "type": "string",
+                "pattern": "^PRD[0-9]{4}$"
+              },
+              "quantita_g": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
           }
-        }
+        ]
       }
     },
     "ricetta": {

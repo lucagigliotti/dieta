@@ -73,6 +73,44 @@
         "pattern": "^ART[0-9]{4}$"
       }
     },
+    "default_articolo_ref": {
+      "type": ["string", "null"],
+      "pattern": "^ART[0-9]{4}$"
+    },
+    "valori_per_100g": {
+      "type": "object",
+      "required": [
+        "kcal",
+        "proteine",
+        "carboidrati",
+        "grassi",
+        "fibre"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kcal": {
+          "type": "number"
+        },
+        "proteine": {
+          "type": "number"
+        },
+        "carboidrati": {
+          "type": "number"
+        },
+        "grassi": {
+          "type": "number"
+        },
+        "fibre": {
+          "type": "number"
+        }
+      }
+    },
+    "fonte_dati": {
+      "type": "string",
+      "enum": [
+        "standard"
+      ]
+    },
     "note": {
       "type": "string"
     },

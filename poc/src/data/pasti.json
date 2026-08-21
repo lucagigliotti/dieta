@@ -7,12 +7,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0090",
-          "articolo_ref": "ART0002",
           "quantita_g": 50
         },
         {
@@ -22,12 +20,10 @@
         },
         {
           "prodotto_ref": "PRD0023",
-          "articolo_ref": "ART0004",
           "quantita_g": 120
         },
         {
           "prodotto_ref": "PRD0094",
-          "articolo_ref": "ART0005",
           "quantita_g": 120
         }
       ],
@@ -48,7 +44,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0092",
-          "articolo_ref": "ART0007",
           "quantita_g": 200
         },
         {
@@ -58,7 +53,6 @@
         },
         {
           "prodotto_ref": "PRD0104",
-          "articolo_ref": "ART0009",
           "quantita_g": 30
         }
       ],
@@ -115,12 +109,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0016",
-          "articolo_ref": "ART0014",
           "quantita_g": 150
         }
       ],
@@ -147,17 +139,14 @@
         },
         {
           "prodotto_ref": "PRD0103",
-          "articolo_ref": "ART0016",
           "quantita_g": 40
         },
         {
           "prodotto_ref": "PRD0023",
-          "articolo_ref": "ART0004",
           "quantita_g": 80
         },
         {
           "prodotto_ref": "PRD0027",
-          "articolo_ref": "ART0017",
           "quantita_g": 10
         }
       ],
@@ -178,12 +167,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0090",
-          "articolo_ref": "ART0002",
           "quantita_g": 40
         },
         {
@@ -193,17 +180,14 @@
         },
         {
           "prodotto_ref": "PRD0004",
-          "articolo_ref": "ART0018",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0094",
-          "articolo_ref": "ART0005",
           "quantita_g": 60
         },
         {
           "prodotto_ref": "PRD0095",
-          "articolo_ref": "ART0006",
           "quantita_g": 60
         }
       ],
@@ -224,7 +208,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0092",
-          "articolo_ref": "ART0007",
           "quantita_g": 200
         },
         {
@@ -265,7 +248,6 @@
         },
         {
           "prodotto_ref": "PRD0095",
-          "articolo_ref": "ART0006",
           "quantita_g": 90
         }
       ],
@@ -291,7 +273,6 @@
         },
         {
           "prodotto_ref": "PRD0001",
-          "articolo_ref": "ART0021",
           "quantita_g": 150
         }
       ],
@@ -312,7 +293,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0097",
-          "articolo_ref": "ART0023",
           "quantita_g": 150
         },
         {
@@ -359,12 +339,10 @@
         },
         {
           "prodotto_ref": "PRD0001",
-          "articolo_ref": "ART0021",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0094",
-          "articolo_ref": "ART0005",
           "quantita_g": 120
         }
       ],
@@ -390,7 +368,6 @@
         },
         {
           "prodotto_ref": "PRD0096",
-          "articolo_ref": "ART0026",
           "quantita_g": 200
         },
         {
@@ -405,7 +382,6 @@
         },
         {
           "prodotto_ref": "PRD0095",
-          "articolo_ref": "ART0006",
           "quantita_g": 90
         }
       ],
@@ -426,12 +402,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0023",
-          "articolo_ref": "ART0004",
           "quantita_g": 120
         }
       ],
@@ -452,12 +426,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0090",
-          "articolo_ref": "ART0002",
           "quantita_g": 40
         },
         {
@@ -467,17 +439,14 @@
         },
         {
           "prodotto_ref": "PRD0008",
-          "articolo_ref": "ART0028",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0094",
-          "articolo_ref": "ART0005",
           "quantita_g": 60
         },
         {
           "prodotto_ref": "PRD0095",
-          "articolo_ref": "ART0006",
           "quantita_g": 60
         }
       ],
@@ -498,12 +467,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0092",
-          "articolo_ref": "ART0007",
           "quantita_g": 200
         },
         {
           "prodotto_ref": "PRD0104",
-          "articolo_ref": "ART0009",
           "quantita_g": 30
         }
       ],
@@ -565,7 +532,6 @@
         },
         {
           "prodotto_ref": "PRD0016",
-          "articolo_ref": "ART0014",
           "quantita_g": 150
         }
       ],
@@ -586,7 +552,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0096",
-          "articolo_ref": "ART0026",
           "quantita_g": 207
         },
         {
@@ -627,17 +592,14 @@
         },
         {
           "prodotto_ref": "PRD0001",
-          "articolo_ref": "ART0021",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0094",
-          "articolo_ref": "ART0005",
           "quantita_g": 60
         },
         {
           "prodotto_ref": "PRD0095",
-          "articolo_ref": "ART0006",
           "quantita_g": 60
         }
       ],
@@ -658,7 +620,6 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0092",
-          "articolo_ref": "ART0007",
           "quantita_g": 200
         },
         {
@@ -720,7 +681,6 @@
         },
         {
           "prodotto_ref": "PRD0008",
-          "articolo_ref": "ART0028",
           "quantita_g": 150
         }
       ],
@@ -736,23 +696,19 @@
     },
     {
       "id": "PAS0023",
-      "nome": "Colazione sabato pre-allenamento — yogurt granola BBmix",
+      "nome": "Colazione sabato — yogurt granola BBmix",
       "tempo_prep_min": 3,
-      "note": "Colazione leggera pre-allenamento ore 6:00",
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0090",
-          "articolo_ref": "ART0002",
           "quantita_g": 40
         },
         {
           "prodotto_ref": "PRD0104",
-          "articolo_ref": "ART0009",
           "quantita_g": 30
         }
       ],
@@ -773,12 +729,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0104",
-          "articolo_ref": "ART0009",
           "quantita_g": 30
         },
         {
           "prodotto_ref": "PRD0016",
-          "articolo_ref": "ART0014",
           "quantita_g": 150
         }
       ],
@@ -815,12 +769,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0092",
-          "articolo_ref": "ART0007",
           "quantita_g": 200
         },
         {
           "prodotto_ref": "PRD0104",
-          "articolo_ref": "ART0009",
           "quantita_g": 30
         }
       ],
@@ -841,12 +793,10 @@
       "componenti": [
         {
           "prodotto_ref": "PRD0091",
-          "articolo_ref": "ART0001",
           "quantita_g": 150
         },
         {
           "prodotto_ref": "PRD0016",
-          "articolo_ref": "ART0014",
           "quantita_g": 150
         }
       ],
@@ -895,6 +845,30 @@
       },
       "created_at": "2025-08-21T00:00:00Z",
       "updated_at": "2025-08-21T00:00:00Z"
+    },
+    {
+      "id": "PAS0029",
+      "nome": "Pre-allenamento venerdì — yogurt greco pesca",
+      "tempo_prep_min": 2,
+      "componenti": [
+        {
+          "prodotto_ref": "PRD0091",
+          "quantita_g": 150
+        },
+        {
+          "prodotto_ref": "PRD0008",
+          "quantita_g": 150
+        }
+      ],
+      "valori_totali": {
+        "kcal": 149,
+        "proteine": 17.9,
+        "carboidrati": 21.0,
+        "grassi": 0.5,
+        "fibre": 2.3
+      },
+      "created_at": "2026-08-21T00:00:00Z",
+      "updated_at": "2026-08-21T00:00:00Z"
     }
   ]
 }

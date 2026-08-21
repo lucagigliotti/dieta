@@ -52,7 +52,7 @@
         },
         {
           "giorno": "martedi",
-          "tipo": "riposo_corsa",
+          "tipo": "riposo",
           "pasti": [
             {
               "momento": "colazione",
@@ -142,11 +142,11 @@
         },
         {
           "giorno": "venerdi",
-          "tipo": "riposo_corsa",
+          "tipo": "allenamento",
           "pasti": [
             {
               "momento": "colazione",
-              "pasto_ref": "PAS0019"
+              "pasto_ref": "PAS0011"
             },
             {
               "momento": "spuntino_mattina",
@@ -157,30 +157,35 @@
               "pasto_ref": "PAS0021"
             },
             {
-              "momento": "spuntino_pomeriggio",
-              "pasto_ref": "PAS0022"
+              "momento": "pre_allenamento",
+              "pasto_ref": "PAS0029"
             },
             {
               "momento": "cena",
-              "pasto_ref": "PAS0010"
+              "pasto_ref": "PAS0005"
             }
           ],
           "totale": {
-            "kcal": 2080,
-            "proteine_g": 165
+            "kcal": 1970,
+            "proteine_g": 162
           }
         },
         {
           "giorno": "sabato",
-          "tipo": "allenamento",
+          "tipo": "riposo",
           "pasti": [
             {
               "momento": "colazione",
               "pasto_ref": "PAS0023"
             },
             {
+              "momento": "spuntino_mattina",
+              "pasto_ref": "PAS0026"
+            },
+            {
               "momento": "pranzo",
-              "pasto_ref": "PAS0005"
+              "pasto_ref": null,
+              "note": "Pranzo libero — sabato o domenica mangi fuori, privilegia proteine e verdure quando possibile"
             },
             {
               "momento": "spuntino_pomeriggio",
@@ -195,8 +200,8 @@
             }
           ],
           "totale": {
-            "kcal": 2661,
-            "proteine_g": 143
+            "kcal": 2436,
+            "proteine_g": 132
           }
         },
         {
